@@ -1,0 +1,168 @@
+name: notifications
+
+x-app: &app
+  build: .
+  image: notification-lab:0.1
+
+  restart: unless-stopped
+  init: true
+
+  cpus: 1.0
+  mem_limit: 384m
+
+  environment:
+    DATABASE_URL: postgresql://notify:notify_dev_only@postgres:5432/notifications
+    AMQP_URL: amqp://notify:notify_dev_only@rabbitmq:5672/
+
+    DB_POOL_SIZE: "20"
+
+    MAX_QUEUED: "${MAX_QUEUED:-100000}"
+    QUEUE_MAX_LENGTH: "${QUEUE_MAX_LENGTH:-100000}"
+
+    PUBLISH_BATCH_SIZE: "100"
+
+services:
+  postgres:
+    image: postgres:17.6-bookworm
+
+    restart: unless-stopped
+
+    cpus: 2.0
+    mem_limit: 2g
+
+    environment:
+      POSTGRES_USER: notify
+      POSTGRES_PASSWORD: notify_dev_only
+      POSTGRES_DB: notifications
+
+    command:
+      - postgres
+      - -c
+      - max_connections=150
+      - -c
+      - shared_buffers=256MB
+
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -h 127.0.0.1 -U notify -d notifications
+
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  rabbitmq:
+    image: rabbitmq:4.1.0-management
+
+    hostname: rabbitmq
+    restart: unless-stopped
+
+    cpus: 1.0
+    mem_limit: 1g
+
+    environment:
+      RABBITMQ_DEFAULT_USER: notify
+      RABBITMQ_DEFAULT_PASS: notify_dev_only
+
+    ports:
+      - "127.0.0.1:${MGMT_PORT:-15672}:15672"
+
+    volumes:
+      - rabbit_data:/var/lib/rabbitmq
+
+    healthcheck:
+      test:
+        - CMD
+        - rabbitmq-diagnostics
+        - -q
+        - ping
+
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  api:
+    <<: *app
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"
+
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  publisher:
+    <<: *app
+
+    command:
+      - python
+      - publisher.py
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+      rabbitmq:
+        condition: service_healthy
+
+  nginx:
+    image: nginx:1.28.0-alpine
+
+    restart: unless-stopped
+
+    cpus: 1.0
+    mem_limit: 128m
+
+    ports:
+      - "127.0.0.1:${HTTP_PORT:-8080}:80"
+
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+
+    depends_on:
+      api:
+        condition: service_healthy
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - wget -q -O /dev/null http://127.0.0.1/health
+
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  k6:
+    image: grafana/k6:0.57.0
+
+    profiles:
+      - tools
+
+    user: "0:0"
+
+    cpus: 2.0
+    mem_limit: 2g
+
+    volumes:
+      - ./load.js:/scripts/load.js:ro
+      - ./results:/results
+
+    command:
+      - run
+      - /scripts/load.js
+
+volumes:
+  pg_data:
+  rabbit_data:
