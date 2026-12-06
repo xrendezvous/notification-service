@@ -1,4 +1,4 @@
-1. команди запуску
+1. команди запуску (команди для виконання в cmd)
 
 docker version
 docker compose version
@@ -98,7 +98,7 @@ python scripts\smoke.py
 docker compose up -d --wait --scale api=1 api
 
 
-6. запуск автоматизованого навантажувального тестування
+6. додатково: запуск автоматизованого навантажувального тестування
 
 зупинка основного стенду: 
 docker compose stop
