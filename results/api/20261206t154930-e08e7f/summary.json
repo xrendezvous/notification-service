@@ -1,0 +1,35 @@
+[
+  {
+    "api_replicas": 1,
+    "runs": 1,
+    "all_runs_met_target": false,
+    "median_accepted_rps": 94.38847299179339,
+    "median_p50_ms": 15,
+    "median_p95_ms": 676.2999999999997,
+    "median_p99_ms": 1023.1699999999989,
+    "median_error_rate": 0,
+    "median_dropped_iterations": 112
+  },
+  {
+    "api_replicas": 2,
+    "runs": 1,
+    "all_runs_met_target": true,
+    "median_accepted_rps": 94.07808018953801,
+    "median_p50_ms": 10,
+    "median_p95_ms": 42,
+    "median_p99_ms": 68,
+    "median_error_rate": 0,
+    "median_dropped_iterations": 0
+  },
+  {
+    "api_replicas": 3,
+    "runs": 1,
+    "all_runs_met_target": true,
+    "median_accepted_rps": 99.99297067914826,
+    "median_p50_ms": 9,
+    "median_p95_ms": 18.049999999999955,
+    "median_p99_ms": 39,
+    "median_error_rate": 0,
+    "median_dropped_iterations": 0
+  }
+]

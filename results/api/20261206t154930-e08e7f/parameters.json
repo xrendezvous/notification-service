@@ -1,0 +1,7 @@
+{
+  "rate": 100,
+  "seconds": 20,
+  "warmup": 5,
+  "repeats": 1,
+  "vus": 50
+}

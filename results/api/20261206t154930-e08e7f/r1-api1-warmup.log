@@ -1,0 +1,118 @@
+ k6 Pulling 
+ 66a3d608f3fa Pulling fs layer 
+ f073781953be Pulling fs layer 
+ f860ff442d92 Pulling fs layer 
+ 4f4fb700ef54 Pulling fs layer 
+ 4f4fb700ef54 Waiting 
+ f073781953be Downloading [==================================================>]     933B/933B
+ f073781953be Verifying Checksum 
+ f073781953be Download complete 
+ 66a3d608f3fa Downloading [>                                                  ]  48.51kB/3.626MB
+ f860ff442d92 Downloading [>                                                  ]  309.8kB/30.89MB
+ 66a3d608f3fa Downloading [========>                                          ]  638.3kB/3.626MB
+ f860ff442d92 Downloading [=>                                                 ]  621.1kB/30.89MB
+ 66a3d608f3fa Downloading [==============>                                    ]  1.081MB/3.626MB
+ f860ff442d92 Downloading [==>                                                ]  1.252MB/30.89MB
+ 66a3d608f3fa Downloading [=========================>                         ]  1.867MB/3.626MB
+ f860ff442d92 Downloading [===>                                               ]  1.879MB/30.89MB
+ 66a3d608f3fa Downloading [=====================================>             ]  2.752MB/3.626MB
+ f860ff442d92 Downloading [====>                                              ]  2.523MB/30.89MB
+ 66a3d608f3fa Downloading [================================================>  ]  3.538MB/3.626MB
+ 66a3d608f3fa Download complete 
+ 66a3d608f3fa Extracting [>                                                  ]  65.54kB/3.626MB
+ 4f4fb700ef54 Downloading [==================================================>]      32B/32B
+ 4f4fb700ef54 Verifying Checksum 
+ 4f4fb700ef54 Download complete 
+ f860ff442d92 Downloading [=====>                                             ]  3.469MB/30.89MB
+ 66a3d608f3fa Extracting [==========>                                        ]  786.4kB/3.626MB
+ f860ff442d92 Downloading [=======>                                           ]  4.403MB/30.89MB
+ 66a3d608f3fa Extracting [==================================>                ]   2.49MB/3.626MB
+ 66a3d608f3fa Extracting [==================================================>]  3.626MB/3.626MB
+ f860ff442d92 Downloading [========>                                          ]  5.335MB/30.89MB
+ f860ff442d92 Downloading [==========>                                        ]  6.602MB/30.89MB
+ f860ff442d92 Downloading [===========>                                       ]  7.229MB/30.89MB
+ 66a3d608f3fa Pull complete 
+ f073781953be Extracting [==================================================>]     933B/933B
+ f073781953be Extracting [==================================================>]     933B/933B
+ f860ff442d92 Downloading [==============>                                    ]  8.802MB/30.89MB
+ f073781953be Pull complete 
+ f860ff442d92 Downloading [================>                                  ]  10.39MB/30.89MB
+ f860ff442d92 Downloading [===================>                               ]  11.98MB/30.89MB
+ f860ff442d92 Downloading [=====================>                             ]  13.58MB/30.89MB
+ f860ff442d92 Downloading [========================>                          ]  14.86MB/30.89MB
+ f860ff442d92 Downloading [==========================>                        ]  16.44MB/30.89MB
+ f860ff442d92 Downloading [============================>                      ]   17.7MB/30.89MB
+ f860ff442d92 Downloading [==============================>                    ]  18.96MB/30.89MB
+ f860ff442d92 Downloading [================================>                  ]  19.91MB/30.89MB
+ f860ff442d92 Downloading [==================================>                ]  21.18MB/30.89MB
+ f860ff442d92 Downloading [====================================>              ]  22.76MB/30.89MB
+ f860ff442d92 Downloading [======================================>            ]  24.01MB/30.89MB
+ f860ff442d92 Downloading [========================================>          ]  25.27MB/30.89MB
+ f860ff442d92 Downloading [==========================================>        ]  26.21MB/30.89MB
+ f860ff442d92 Downloading [===========================================>       ]  27.15MB/30.89MB
+ f860ff442d92 Downloading [=============================================>     ]  28.39MB/30.89MB
+ f860ff442d92 Downloading [===============================================>   ]  29.66MB/30.89MB
+ f860ff442d92 Verifying Checksum 
+ f860ff442d92 Download complete 
+ f860ff442d92 Extracting [>                                                  ]  327.7kB/30.89MB
+ f860ff442d92 Extracting [======>                                            ]  3.932MB/30.89MB
+ f860ff442d92 Extracting [===========>                                       ]  6.881MB/30.89MB
+ f860ff442d92 Extracting [==============>                                    ]  8.847MB/30.89MB
+ f860ff442d92 Extracting [=================>                                 ]  10.81MB/30.89MB
+ f860ff442d92 Extracting [=======================>                           ]  14.42MB/30.89MB
+ f860ff442d92 Extracting [============================>                      ]  17.69MB/30.89MB
+ f860ff442d92 Extracting [=========================================>         ]  25.56MB/30.89MB
+ f860ff442d92 Extracting [==================================================>]  30.89MB/30.89MB
+ f860ff442d92 Pull complete 
+ 4f4fb700ef54 Extracting [==================================================>]      32B/32B
+ 4f4fb700ef54 Extracting [==================================================>]      32B/32B
+ 4f4fb700ef54 Pull complete 
+ k6 Pulled 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/load.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 50 max VUs, 20s max duration (incl. graceful stop):
+              * arrivals: 100.00 iterations/s for 5s (maxVUs: 50, gracefulStop: 15s)
+
+time="2026-12-06T15:50:25Z" level=warning msg="Insufficient VUs, reached 50 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=arrivals
+
+running (01.0s), 50/50 VUs, 6 complete and 0 interrupted iterations
+arrivals   [  20% ] 50/50 VUs  1.0s/5s  100.00 iters/s
+
+running (02.0s), 01/50 VUs, 91 complete and 0 interrupted iterations
+arrivals   [  40% ] 01/50 VUs  2.0s/5s  100.00 iters/s
+
+running (03.0s), 01/50 VUs, 191 complete and 0 interrupted iterations
+arrivals   [  60% ] 01/50 VUs  3.0s/5s  100.00 iters/s
+
+running (04.0s), 04/50 VUs, 288 complete and 0 interrupted iterations
+arrivals   [  80% ] 04/50 VUs  4.0s/5s  100.00 iters/s
+
+running (06.1s), 35/50 VUs, 357 complete and 0 interrupted iterations
+arrivals   [ 100% ] 35/50 VUs  5.0s/5s  100.00 iters/s
+{
+  "test_id": "20261206t154930-e08e7f-r1-api1-warmup",
+  "api_replicas": 1,
+  "target_rps": 100,
+  "scheduled_seconds": 5,
+  "requests": 395,
+  "request_rps": 62.70460728656654,
+  "accepted": 395,
+  "accepted_rps": 62.70460728656654,
+  "error_rate": 0,
+  "p50_ms": 34,
+  "p95_ms": 1450.6,
+  "p99_ms": 1554.54,
+  "dropped_iterations": 106
+}
+
+running (06.3s), 00/50 VUs, 395 complete and 0 interrupted iterations
+arrivals ✓ [ 100% ] 00/50 VUs  5s  100.00 iters/s

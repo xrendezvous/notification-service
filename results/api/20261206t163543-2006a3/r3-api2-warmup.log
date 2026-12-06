@@ -1,0 +1,96 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/load.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 500 max VUs, 35s max duration (incl. graceful stop):
+              * arrivals: 2000.00 iterations/s for 20s (maxVUs: 500, gracefulStop: 15s)
+
+time="2026-12-06T16:50:24Z" level=warning msg="Insufficient VUs, reached 500 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=arrivals
+
+running (00.6s), 500/500 VUs, 0 complete and 0 interrupted iterations
+arrivals   [   3% ] 500/500 VUs  00.6s/20s  2000.00 iters/s
+
+running (01.6s), 500/500 VUs, 4 complete and 0 interrupted iterations
+arrivals   [   8% ] 500/500 VUs  01.6s/20s  2000.00 iters/s
+
+running (02.6s), 500/500 VUs, 4 complete and 0 interrupted iterations
+arrivals   [  13% ] 500/500 VUs  02.6s/20s  2000.00 iters/s
+
+running (03.6s), 500/500 VUs, 329 complete and 0 interrupted iterations
+arrivals   [  18% ] 500/500 VUs  03.6s/20s  2000.00 iters/s
+
+running (04.6s), 500/500 VUs, 741 complete and 0 interrupted iterations
+arrivals   [  23% ] 500/500 VUs  04.6s/20s  2000.00 iters/s
+
+running (05.6s), 500/500 VUs, 1084 complete and 0 interrupted iterations
+arrivals   [  28% ] 500/500 VUs  05.6s/20s  2000.00 iters/s
+
+running (06.6s), 499/500 VUs, 1449 complete and 0 interrupted iterations
+arrivals   [  33% ] 499/500 VUs  06.6s/20s  2000.00 iters/s
+
+running (07.6s), 500/500 VUs, 1838 complete and 0 interrupted iterations
+arrivals   [  38% ] 500/500 VUs  07.6s/20s  2000.00 iters/s
+
+running (08.6s), 500/500 VUs, 2179 complete and 0 interrupted iterations
+arrivals   [  43% ] 500/500 VUs  08.6s/20s  2000.00 iters/s
+
+running (09.6s), 500/500 VUs, 2378 complete and 0 interrupted iterations
+arrivals   [  48% ] 500/500 VUs  09.6s/20s  2000.00 iters/s
+
+running (10.6s), 500/500 VUs, 2651 complete and 0 interrupted iterations
+arrivals   [  53% ] 500/500 VUs  10.6s/20s  2000.00 iters/s
+
+running (11.6s), 499/500 VUs, 3102 complete and 0 interrupted iterations
+arrivals   [  58% ] 499/500 VUs  11.6s/20s  2000.00 iters/s
+
+running (12.6s), 500/500 VUs, 3456 complete and 0 interrupted iterations
+arrivals   [  63% ] 500/500 VUs  12.6s/20s  2000.00 iters/s
+
+running (13.6s), 500/500 VUs, 3826 complete and 0 interrupted iterations
+arrivals   [  68% ] 500/500 VUs  13.6s/20s  2000.00 iters/s
+
+running (14.6s), 500/500 VUs, 4205 complete and 0 interrupted iterations
+arrivals   [  73% ] 500/500 VUs  14.6s/20s  2000.00 iters/s
+
+running (15.6s), 500/500 VUs, 4580 complete and 0 interrupted iterations
+arrivals   [  78% ] 500/500 VUs  15.6s/20s  2000.00 iters/s
+
+running (16.6s), 500/500 VUs, 4915 complete and 0 interrupted iterations
+arrivals   [  83% ] 500/500 VUs  16.6s/20s  2000.00 iters/s
+
+running (17.6s), 500/500 VUs, 5103 complete and 0 interrupted iterations
+arrivals   [  88% ] 500/500 VUs  17.6s/20s  2000.00 iters/s
+
+running (18.6s), 500/500 VUs, 5391 complete and 0 interrupted iterations
+arrivals   [  93% ] 500/500 VUs  18.6s/20s  2000.00 iters/s
+
+running (19.6s), 500/500 VUs, 5760 complete and 0 interrupted iterations
+arrivals   [  98% ] 500/500 VUs  19.6s/20s  2000.00 iters/s
+
+running (20.6s), 157/500 VUs, 6276 complete and 0 interrupted iterations
+arrivals ↓ [ 100% ] 500/500 VUs  20s  2000.00 iters/s
+{
+  "test_id": "20261206t163543-2006a3-r3-api2-warmup",
+  "api_replicas": 2,
+  "target_rps": 2000,
+  "scheduled_seconds": 20,
+  "requests": 6433,
+  "request_rps": 309.35145317080526,
+  "accepted": 4410,
+  "accepted_rps": 212.06900489402318,
+  "error_rate": 0.3144722524483134,
+  "p50_ms": 505.5,
+  "p95_ms": 3054.1000000000004,
+  "p99_ms": 3631.369999999999,
+  "dropped_iterations": 33567
+}
+
+running (20.8s), 000/500 VUs, 6433 complete and 0 interrupted iterations
+arrivals ✓ [ 100% ] 000/500 VUs  20s  2000.00 iters/s

@@ -1,0 +1,7 @@
+CONTAINER                                                REPOSITORY          TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
+notifybench-20261206t165821-9dea04-r2-api2-api-1         notification-lab    0.1                 linux/amd64         ce6165a20b1b        157MB               10 minutes ago
+notifybench-20261206t165821-9dea04-r2-api2-api-2         notification-lab    0.1                 linux/amd64         ce6165a20b1b        157MB               10 minutes ago
+notifybench-20261206t165821-9dea04-r2-api2-nginx-1       nginx               1.28.0-alpine       linux/amd64         c318e336065b        48.3MB              292 years ago
+notifybench-20261206t165821-9dea04-r2-api2-postgres-1    postgres            17.6-bookworm       linux/amd64         567d5d704a3e        437MB               292 years ago
+notifybench-20261206t165821-9dea04-r2-api2-publisher-1   notification-lab    0.1                 linux/amd64         ce6165a20b1b        157MB               10 minutes ago
+notifybench-20261206t165821-9dea04-r2-api2-rabbitmq-1    rabbitmq            4.1.0-management    linux/amd64         c5dc17752894        275MB               292 years ago

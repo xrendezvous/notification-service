@@ -1,0 +1,6 @@
+Timeout: 60.0 seconds ...
+Listing queues for vhost / ...
+name	messages_ready	messages_unacknowledged
+notifications.push	3577	0
+notifications.email	3565	0
+notifications.sms	3544	0

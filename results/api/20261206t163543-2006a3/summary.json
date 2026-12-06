@@ -1,0 +1,35 @@
+[
+  {
+    "api_replicas": 1,
+    "runs": 3,
+    "all_runs_met_target": false,
+    "median_accepted_rps": 72.76508053788014,
+    "median_p50_ms": 583,
+    "median_p95_ms": 3700.55,
+    "median_p99_ms": 4563.91,
+    "median_error_rate": 0.6238270093839249,
+    "median_dropped_iterations": 107746
+  },
+  {
+    "api_replicas": 2,
+    "runs": 3,
+    "all_runs_met_target": false,
+    "median_accepted_rps": 165.82431477287207,
+    "median_p50_ms": 642,
+    "median_p95_ms": 3163.8500000000004,
+    "median_p99_ms": 3983.7700000000004,
+    "median_error_rate": 0.5844873160531818,
+    "median_dropped_iterations": 94653
+  },
+  {
+    "api_replicas": 3,
+    "runs": 3,
+    "all_runs_met_target": false,
+    "median_accepted_rps": 275.2907631308329,
+    "median_p50_ms": 508,
+    "median_p95_ms": 3015.4500000000007,
+    "median_p99_ms": 3822,
+    "median_error_rate": 0.28320017274886633,
+    "median_dropped_iterations": 97377
+  }
+]

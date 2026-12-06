@@ -1,0 +1,198 @@
+{
+  "idempotency_key": "smoke-5becb6e39c604748b6f914feac5350b8",
+  "notification_id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
+  "responses": [
+    [
+      202,
+      {
+        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
+        "status": "queued",
+        "replayed": true
+      },
+      "737146f5df35"
+    ],
+    [
+      202,
+      {
+        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
+        "status": "queued",
+        "replayed": true
+      },
+      "f64653e88fec"
+    ],
+    [
+      202,
+      {
+        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
+        "status": "queued",
+        "replayed": true
+      },
+      "737146f5df35"
+    ],
+    [
+      202,
+      {
+        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
+        "status": "queued",
+        "replayed": true
+      },
+      "eb26f0589f82"
+    ],
+    [
+      202,
+      {
+        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
+        "status": "queued",
+        "replayed": true
+      },
+      "737146f5df35"
+    ],
+    [
+      202,
+      {
+        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
+        "status": "queued",
+        "replayed": true
+      },
+      "737146f5df35"
+    ],
+    [
+      202,
+      {
+        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
+        "status": "queued",
+        "replayed": true
+      },
+      "eb26f0589f82"
+    ],
+    [
+      202,
+      {
+        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
+        "status": "queued",
+        "replayed": true
+      },
+      "737146f5df35"
+    ],
+    [
+      202,
+      {
+        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
+        "status": "queued",
+        "replayed": true
+      },
+      "737146f5df35"
+    ],
+    [
+      202,
+      {
+        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
+        "status": "queued",
+        "replayed": true
+      },
+      "eb26f0589f82"
+    ],
+    [
+      202,
+      {
+        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
+        "status": "queued",
+        "replayed": true
+      },
+      "f64653e88fec"
+    ],
+    [
+      202,
+      {
+        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
+        "status": "queued",
+        "replayed": false
+      },
+      "f64653e88fec"
+    ],
+    [
+      202,
+      {
+        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
+        "status": "queued",
+        "replayed": true
+      },
+      "eb26f0589f82"
+    ],
+    [
+      202,
+      {
+        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
+        "status": "queued",
+        "replayed": true
+      },
+      "f64653e88fec"
+    ],
+    [
+      202,
+      {
+        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
+        "status": "queued",
+        "replayed": true
+      },
+      "eb26f0589f82"
+    ],
+    [
+      202,
+      {
+        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
+        "status": "queued",
+        "replayed": true
+      },
+      "f64653e88fec"
+    ],
+    [
+      202,
+      {
+        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
+        "status": "queued",
+        "replayed": true
+      },
+      "eb26f0589f82"
+    ],
+    [
+      202,
+      {
+        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
+        "status": "queued",
+        "replayed": true
+      },
+      "f64653e88fec"
+    ],
+    [
+      202,
+      {
+        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
+        "status": "queued",
+        "replayed": true
+      },
+      "737146f5df35"
+    ],
+    [
+      202,
+      {
+        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
+        "status": "queued",
+        "replayed": true
+      },
+      "f64653e88fec"
+    ]
+  ],
+  "notification": {
+    "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
+    "user_id": "user-1",
+    "channel": "email",
+    "message": "Test notification",
+    "status": "queued",
+    "attempts": 0,
+    "last_error": null,
+    "created_at": "2026-12-06T15:49:03.766001+00:00",
+    "updated_at": "2026-12-06T15:49:03.766001+00:00",
+    "completed_at": null
+  }
+}

@@ -1,0 +1,10 @@
+ status | count 
+--------+-------
+ queued |  8829
+(1 row)
+
+ pending | published 
+---------+-----------
+       0 |      8829
+(1 row)
+

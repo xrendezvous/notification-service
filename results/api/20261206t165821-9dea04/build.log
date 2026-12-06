@@ -1,0 +1,49 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 591B 0.1s done
+#1 DONE 0.1s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 357B 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12.10-slim-bookworm
+#3 ...
+
+#4 [auth] library/python:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12.10-slim-bookworm
+#3 DONE 1.5s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [1/5] FROM docker.io/library/python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 95B done
+#7 DONE 0.0s
+
+#8 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#8 CACHED
+
+#9 [2/5] WORKDIR /app
+#9 CACHED
+
+#10 [3/5] COPY requirements.txt .
+#10 CACHED
+
+#11 [5/5] COPY api.py publisher.py .
+#11 CACHED
+
+#12 exporting to image
+#12 exporting layers done
+#12 writing image sha256:ce6165a20b1ba40b4f3f7d9d58b1e3ff5dfbfe82a5a5601a730bbc30dab16260 done
+#12 naming to docker.io/library/notification-lab:0.1 done
+#12 DONE 0.0s
+
+#13 resolving provenance for metadata file
+#13 DONE 0.0s
+ notification-lab:0.1  Built
