@@ -117,6 +117,35 @@ services:
       rabbitmq:
         condition: service_healthy
 
+  worker:
+    <<: *app
+
+    command:
+      - python
+      - worker.py
+
+    environment:
+      DATABASE_URL: postgresql://notify:notify_dev_only@postgres:5432/notifications
+      AMQP_URL: amqp://notify:notify_dev_only@rabbitmq:5672/
+      QUEUE_MAX_LENGTH: "${QUEUE_MAX_LENGTH:-100000}"
+      WORKER_PREFETCH: "${WORKER_PREFETCH:-20}"
+      WORKER_DB_POOL: "5"
+      MAX_ATTEMPTS: "${MAX_ATTEMPTS:-4}"
+      RETRY_BASE_DELAY: "${RETRY_BASE_DELAY:-2}"
+      EMAIL_LATENCY_MS: "${EMAIL_LATENCY_MS:-50}"
+      EMAIL_FAIL_RATE: "${EMAIL_FAIL_RATE:-0.05}"
+      SMS_LATENCY_MS: "${SMS_LATENCY_MS:-100}"
+      SMS_FAIL_RATE: "${SMS_FAIL_RATE:-0.10}"
+      PUSH_LATENCY_MS: "${PUSH_LATENCY_MS:-20}"
+      PUSH_FAIL_RATE: "${PUSH_FAIL_RATE:-0.02}"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+      rabbitmq:
+        condition: service_healthy
+
   nginx:
     image: nginx:1.28.0-alpine
 
