@@ -110,7 +110,7 @@ def wait_drain(dc, env, timeout, destination, started):
         if elapsed - last_print >= 10:
             print(f"  draining: queued={state['queued']} outbox_pending={state['outbox_pending']}", flush=True)
             last_print = elapsed
-        if state["queued"] == 0:
+        if state["queued"] == 0 and state["outbox_pending"] == 0:
             drained = True
             break
         if elapsed > timeout:
@@ -165,6 +165,38 @@ def load_phase(args, folder, env, dc, session, label, phase, seconds, api):
     return test_id, result
 
 
+def verify_api_balance(dc, env, folder, label, expected):
+    if expected == 1:
+        return
+
+    run(dc + ["ps", "api"], env, folder / f"{label}-api-instances.txt")
+    for attempt in range(2):
+        instances = set()
+
+        for _ in range(80):
+            with urlopen(HEALTH_URL, timeout=10) as response:
+                instances.add(json.load(response)["instance"])
+
+            if len(instances) >= expected:
+                print(f"  PASS: Nginx reached {len(instances)}/{expected} API instances", flush=True)
+                return
+
+            time.sleep(0.2)
+
+        if attempt == 0:
+            print(f"  Only {len(instances)}/{expected} API instances reached. "
+                "Reloading Nginx...", flush=True)
+            run(dc + ["exec", "-T", "nginx", "nginx", "-s", "reload"], env, folder / f"{label}-nginx-reload.log")
+            time.sleep(3)
+
+    run(dc + ["exec", "-T", "nginx", "getent", "hosts", "api"], env, folder / f"{label}-api-dns.txt",
+        allowed=tuple(range(256)))
+
+    raise RuntimeError(f"Nginx reached only {len(instances)}/{expected} API instances. "
+        f"Check {label}-api-instances.txt and {label}-api-dns.txt")
+
+
+
 def run_config(args, folder, env, session, repeat, api, workers, max_attempts, records):
     label = f"r{repeat + 1}-api{api}-w{workers}"
     dc = ["docker", "compose", "-p", f"notifybench-{session}-{label}"]
@@ -186,12 +218,7 @@ def run_config(args, folder, env, session, repeat, api, workers, max_attempts, r
             wait_consumers(dc, env, consumers)
 
         load_phase(args, folder, env, dc, session, label, "warmup", args.warmup, api)
-        instances = set()
-        for _ in range(30):
-            with urlopen(HEALTH_URL, timeout=10) as response:
-                instances.add(json.load(response)["instance"])
-        if len(instances) != api:
-            raise RuntimeError(f"Nginx reached {len(instances)} API instances, expected {api}")
+        verify_api_balance(dc, env, folder, label, api)
 
         test_id, result = load_phase(args, folder, env, dc, session, label, "measure", args.seconds, api)
         row = json.loads((folder / f"{label}-measure.json").read_text(encoding="utf-8"))["result"]
@@ -225,7 +252,7 @@ def run_config(args, folder, env, session, repeat, api, workers, max_attempts, r
                        e2e_rps=round(db["db_rows"] / db["e2e_span_s"], 1) if db["e2e_span_s"] else None)
             row["e2e_ok"] = bool(drained and row["lost"] == 0 and db["db_queued"] == 0
                                  and db["db_bad_state"] == 0
-                                 and db["db_sent"] + db["db_failed"] == db["db_rows"])
+                                 and db["db_sent"] + db["db_failed"] == db["db_rows"] and state["outbox_pending"] == 0)
 
         sql = ("SELECT status, count(*) "
             "FROM notifications GROUP BY status; "
@@ -239,8 +266,7 @@ def run_config(args, folder, env, session, repeat, api, workers, max_attempts, r
                 "messages_unacknowledged", "consumers"], env, folder / f"{label}-queues.txt")
 
     finally:
-        run(dc + ["logs", "--no-color", "--tail", "200"], env, folder / f"{label}-services.log",
-            allowed=tuple(range(256)))
+        run(dc + ["logs", "--no-color", "--tail", "200"], env, folder / f"{label}-services.log")
         run(dc + ["down", "-v", "--remove-orphans"], env, folder / f"{label}-cleanup.log")
 
 

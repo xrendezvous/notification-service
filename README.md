@@ -98,27 +98,56 @@ python scripts\smoke.py
 docker compose up -d --wait --scale api=1 api
 
 
-6. додатково: запуск автоматизованого навантажувального тестування
+Експерименти
+
+1. базовий технічний прогін
 
 зупинка основного стенду: 
 docker compose stop
 
 тех прогін перед перевіркою: 
-python scripts\bench.py --rate 100 --seconds 20 --warmup 5 --repeats 1 --vus 50
+python scripts\bench.py --rate 100 --seconds 20 --warmup 5 --repeats 1 --vus 50 --api 1 --workers 1
+
+
+2. масштабування api
 
 три повтори: 
-python scripts\bench.py --rate 500 --seconds 60 --warmup 20 --repeats 3 --vus 200
+python scripts\bench.py --rate 500 --seconds 30 --warmup 10 --repeats 3 --vus 200 --api 1,2,3 --workers 0
 
 наступний рівень: 
-python scripts\bench.py --rate 1000 --seconds 60 --warmup 20 --repeats 3 --vus 300
+python scripts\bench.py --rate 1000 --seconds 30 --warmup 10 --repeats 3 --vus 300 --api 1,2,3 --workers 0
 
 далі: 
-python scripts\bench.py --rate 2000 --seconds 60 --warmup 20 --repeats 3 --vus 500
+python scripts\bench.py --rate 2000 --seconds 30 --warmup 10 --repeats 3 --vus 500 --api 1,2,3 --workers 0
 
 перевірка цільових 5000 rps: 
-python scripts\bench.py --rate 5000 --seconds 60 --warmup 20 --repeats 3 --vus 1000
+python scripts\bench.py --rate 5000 --seconds 30 --warmup 10 --repeats 3 --vus 1000 --api 1,2,3 --workers 0
 
-кожен виклик bench.py створює окрему папку в results
-треба в основному дивитися на такі файли:
-runs.csv, summary.json, parameters.json, *-measure.json,
-*-resources.jsonl, *-database.txt, *-queues.txt, *-services.log, python-packages.txt
+всі повідомлення не будуть доставлені, бо тут йде перевірка продуктивності прийому,
+самі дані залишаються в ізольованій PostgreSQL/outbox-системі до очищення тестового середовища
+
+
+3. масштабування воркерів
+
+python scripts\bench.py --rate 300 --seconds 20 --warmup 5 --repeats 3 --vus 100 --api 2 --workers 1,5 --workers-after-load --drain-timeout 600
+
+тут навантаження спочатку сформує backlog, а потім воркери почнуть його обробляти.
+Порівнюйте drain_seconds, drain_rate_per_s, e2e_p95_ms та кількість завершених сповіщень.
+Це дозволить показати вплив кількості воркерів на швидкість обробки без впливу паралельного створення нових завдань.
+
+
+4. переповнення черги
+
+python scripts\bench.py --rate 500 --seconds 20 --warmup 5 --repeats 1 --vus 100 --api 2 --workers 1 --workers-after-load --max-queued 100 --queue-max-length 30 --drain-timeout 600
+
+спец сценарій перевантаження, очікувані ознаки backlog, відхилені спроби публікації 
+при заповненні RabbitMQ та відповіді 503 після спрацьовування admission control.
+
+
+5. повний сценарій обробки сповіщень під навантаженням (API, publisher та воркери працюють водночас) 
+
+python scripts\bench.py --rate 500 --seconds 60 --warmup 20 --repeats 3 --vus 200 --api 2 --workers 5 --drain-timeout 900
+
+6. додатковий експеримент зі збоями
+
+python scripts\fault_test.py

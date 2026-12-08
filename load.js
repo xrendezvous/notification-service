@@ -32,7 +32,7 @@ export const options = {
 
   summaryTrendStats: ['avg', 'med', 'p(95)', 'p(99)', 'max'],
   thresholds: __ENV.WARMUP === '1' ? {} : {
-    accepted_latency_ms: ['p(95)<=100'],
+    http_req_duration: ['p(95)<=100'],
     api_errors: ['rate<=0.01'],
     dropped_iterations: ['count==0'],
   },
@@ -79,6 +79,7 @@ export default function () {
 export function handleSummary(data) {
   const metrics = data.metrics;
   const timing = metrics.accepted_latency_ms?.values || {};
+  const allTiming = metrics.http_req_duration?.values || {};
 
   const result = {
     test_id: testId,
@@ -88,9 +89,10 @@ export function handleSummary(data) {
     accepted: metrics.accepted?.values.count || 0,
     accepted_rps: metrics.accepted?.values.rate || 0,
     error_rate: metrics.api_errors?.values.rate ?? 1,
-    p50_ms: timing.med ?? null,
-    p95_ms: timing['p(95)'] ?? null,
-    p99_ms: timing['p(99)'] ?? null,
+    p50_ms: allTiming.med ?? null,
+    p95_ms: allTiming['p(95)'] ?? null,
+    p99_ms: allTiming['p(99)'] ?? null,
+    accepted_p95_ms: timing['p(95)'] ?? null,
 
     dropped_iterations: metrics.dropped_iterations?.values.count || 0,
     statuses: Object.fromEntries(
