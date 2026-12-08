@@ -6,6 +6,7 @@ import statistics
 import subprocess
 import threading
 import time
+import re
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
@@ -81,44 +82,56 @@ def pending(dc, env):
 
 
 def queue_stats(dc, env):
-    out = run(dc + ["exec", "-T", "rabbitmq", "rabbitmqctl", "-q", "list_queues", "name", "messages_ready",
-                    "messages_unacknowledged", "consumers", "--formatter", "json"],
-              env, allowed=tuple(range(256))).stdout
-    try:
-        return json.loads(out)
-    except ValueError:
-        return []
+    result = run(dc + ["exec", "-T", "rabbitmq", "rabbitmqctl", "-q", "list_queues", "name", "messages_ready",
+                       "messages_unacknowledged", "consumers", "--formatter", "json"], env)
+    output = result.stdout.strip()
+    start = output.find("[")
+    if start < 0:
+        raise RuntimeError("RabbitMQ did not return queue JSON: " + output[-1000:])
+
+    rows, _ = json.JSONDecoder().raw_decode(output[start:])
+    rows = [row for row in rows if row["name"] in {"notifications.email", "notifications.sms", "notifications.push"}]
+    if len(rows) != 3:
+        raise RuntimeError(f"Expected 3 notification queues, got {rows}")
+
+    return rows
 
 
 def wait_consumers(dc, env, expected, timeout=90):
     deadline = time.monotonic() + timeout
-    total = 0
+    last = "not checked"
     while time.monotonic() < deadline:
-        total = sum(q.get("consumers", 0) for q in queue_stats(dc, env))
-        if total == expected:
-            return
+        try:
+            rows = queue_stats(dc, env)
+            total = sum(q.get("consumers", 0) for q in rows)
+            last = f"consumers={total}"
+            if total == expected:
+                return
+
+        except (RuntimeError, ValueError) as exc:
+            last = str(exc)
         time.sleep(2)
-    raise RuntimeError(f"Expected {expected} RabbitMQ consumers, got {total}")
+    raise RuntimeError(f"Expected {expected} RabbitMQ consumers; last observation: {last}")
 
 
 def wait_drain(dc, env, timeout, destination, started):
-    series, last_print = [], -10.0
+    series = []
     while True:
         state = pending(dc, env)
+        queues = queue_stats(dc, env)
+        state["messages_ready"] = sum(q["messages_ready"] for q in queues)
+        state["messages_unacknowledged"] = sum(q["messages_unacknowledged"] for q in queues)
+
         elapsed = time.monotonic() - started
-        series.append({"t": round(elapsed, 1), **state})
-        if elapsed - last_print >= 10:
-            print(f"  draining: queued={state['queued']} outbox_pending={state['outbox_pending']}", flush=True)
-            last_print = elapsed
-        if state["queued"] == 0 and state["outbox_pending"] == 0:
-            drained = True
-            break
-        if elapsed > timeout:
-            drained = False
-            break
+        series.append({"t": round(elapsed, 2), **state})
+        destination.write_text(json.dumps(series, indent=2), encoding="utf-8")
+
+        drained = all(state[key] == 0 for key in ("queued", "outbox_pending", "messages_ready",
+                                                  "messages_unacknowledged"))
+        print(f"  draining: {state}", flush=True)
+        if drained or elapsed >= timeout:
+            return drained, state
         time.sleep(2)
-    destination.write_text(json.dumps(series, indent=2), encoding="utf-8")
-    return drained, state
 
 
 def reconcile_sql(prefix, max_attempts):
@@ -153,6 +166,7 @@ def load_phase(args, folder, env, dc, session, label, phase, seconds, api):
         "SECONDS": seconds,
         "VUS": args.vus,
         "TEST_ID": test_id,
+        "VERIFY_IDS": int(args.verify_ids and phase == "measure"),
         "RESULT_NAME": f"{session}/{label}-{phase}",
         "API_REPLICAS": api,
         "WARMUP": int(phase == "warmup")}
@@ -225,34 +239,65 @@ def run_config(args, folder, env, session, repeat, api, workers, max_attempts, r
         row.update({f"status_{code}": count for code, count in row.pop("statuses").items()})
         row.update(repeat=repeat + 1, api_replicas=api, workers=workers, publishers=args.publishers,
                    k6_exit_code=result.returncode)
+
         row["target_met"] = (result.returncode == 0 and row["p95_ms"] is not None
             and row["p95_ms"] <= 100 and row["error_rate"] <= 0.01 and row["dropped_iterations"] == 0
             and row["requests"] >= args.rate * args.seconds - 1)
+        row["load_profile_met"] = row["target_met"]
+        row["target_met"] = bool(row["load_profile_met"] and row["accepted_rps"] >= args.rate)
         row["backlog_after_load"] = pending(dc, env)["queued"]
         records.append(row)
 
         if workers:
+            started = time.monotonic()
+            initial = pending(dc, env)["queued"]
+            row["backlog_at_drain_start"] = initial
+
             if args.workers_after_load:
-                run(dc + ["up", "-d", "--wait", "--wait-timeout", "180", "--no-deps",
-                          "--scale", f"worker={workers}", "worker"], env, folder / f"{label}-workers-start.log")
+                run(dc + ["up", "-d", "--wait", "--wait-timeout", "180", "--no-deps", "--scale", f"worker={workers}",
+                          "worker"], env, folder / f"{label}-workers-start.log")
                 wait_consumers(dc, env, consumers)
 
-            started = time.monotonic()
             with monitor(dc, env, folder / f"{label}-drain-resources.jsonl"):
                 drained, state = wait_drain(dc, env, args.drain_timeout, folder / f"{label}-drain.json", started)
-            seconds = round(time.monotonic() - started, 1)
-            backlog = row["backlog_after_load"]
 
+            seconds = time.monotonic() - started
+            completed = max(0, initial - state["queued"])
             db = psql_json(dc, env, reconcile_sql(test_id + "-", max_attempts))
+
             row.update(db)
-            row.update(drained=drained, drain_seconds=seconds,
-                       drain_rate_per_s=round(backlog / seconds, 1) if backlog and seconds else None,
+            row.update(drained=drained, drain_seconds=round(seconds, 2), drain_completed=completed,
+                       drain_rate_per_s=(round(completed / seconds, 2) if seconds else None),
                        outbox_pending_after_drain=state["outbox_pending"],
-                       lost=max(0, row["accepted"] - db["db_rows"]),
-                       e2e_rps=round(db["db_rows"] / db["e2e_span_s"], 1) if db["e2e_span_s"] else None)
-            row["e2e_ok"] = bool(drained and row["lost"] == 0 and db["db_queued"] == 0
-                                 and db["db_bad_state"] == 0
-                                 and db["db_sent"] + db["db_failed"] == db["db_rows"] and state["outbox_pending"] == 0)
+                       count_shortfall=max(0, row["accepted"] - db["db_rows"]),
+                       e2e_rps=(round((db["db_sent"] + db["db_failed"]) / db["e2e_span_s"], 1)
+                                if drained and db["e2e_span_s"] else None))
+
+            row["e2e_counts_ok"] = bool(drained and row["count_shortfall"] == 0 and db["db_queued"] == 0
+                                        and db["db_bad_state"] == 0 and db["db_sent"] + db["db_failed"] == db["db_rows"])
+            row["e2e_ok"] = None
+
+        if args.verify_ids:
+            confirmed = re.findall(r"ACK ([A-Za-z0-9._:-]+) ([0-9a-f-]{36})", result.stdout)
+            actual = psql_json(dc, env, f"""
+                SELECT COALESCE(json_agg(json_build_object('key', idempotency_key, 'id', id::text)), '[]'::json)
+                FROM notifications
+                WHERE starts_with(idempotency_key, '{test_id}-')
+            """)
+
+            actual_pairs = {(item["key"], item["id"]) for item in actual}
+            missing = [pair for pair in confirmed
+                       if pair not in actual_pairs]
+
+            row["journal_complete"] = (len(confirmed) == row["accepted"])
+            row["confirmed_missing"] = len(missing)
+            row["ids_ok"] = bool(confirmed and row["journal_complete"] and not missing
+                                 and len(set(confirmed)) == len(confirmed) and len({nid for _, nid in confirmed}) == len(confirmed))
+
+            (folder / f"{label}-ids.json").write_text(json.dumps({"confirmed": confirmed, "database": actual,
+                                                                  "missing": missing,}, indent=2), encoding="utf-8")
+            if workers:
+                row["e2e_ok"] = (row["e2e_counts_ok"] and row["ids_ok"])
 
         sql = ("SELECT status, count(*) "
             "FROM notifications GROUP BY status; "
@@ -266,8 +311,12 @@ def run_config(args, folder, env, session, repeat, api, workers, max_attempts, r
                 "messages_unacknowledged", "consumers"], env, folder / f"{label}-queues.txt")
 
     finally:
-        run(dc + ["logs", "--no-color", "--tail", "200"], env, folder / f"{label}-services.log")
-        run(dc + ["down", "-v", "--remove-orphans"], env, folder / f"{label}-cleanup.log")
+        save_runs(folder, records)
+        try:
+            run(dc + ["logs", "--no-color", "--tail", "200"], env, folder / f"{label}-services.log",
+                allowed=tuple(range(256)))
+        finally:
+            run(dc + ["down", "-v", "--remove-orphans"], env, folder / f"{label}-cleanup.log", allowed=tuple(range(256)))
 
 
 def save_runs(folder, records):
@@ -297,6 +346,7 @@ def main():
     parser.add_argument("--drain-timeout", type=int, default=600)
     parser.add_argument("--max-queued", type=int, help="ліміт queued для API (за замовчуванням з запасом)")
     parser.add_argument("--queue-max-length", type=int, help="x-max-length черг RabbitMQ")
+    parser.add_argument("--verify-ids", action="store_true", help="Log accepted IDs and compare them with PostgreSQL")
 
     args = parser.parse_args()
     for name in ("rate", "seconds", "warmup", "repeats", "vus", "publishers", "drain_timeout"):
@@ -353,7 +403,8 @@ def main():
             "runs": len(group),
             "all_runs_met_target": all(r["target_met"] for r in group)}
         if workers:
-            item["all_e2e_ok"] = all(r.get("e2e_ok") for r in group)
+            item["all_e2e_counts_ok"] = all(r.get("e2e_counts_ok") for r in group)
+            item["all_e2e_ok"] = (all(r.get("e2e_ok") for r in group) if args.verify_ids else None)
 
         for metric in METRICS:
             values = [r[metric] for r in group if r.get(metric) is not None]

@@ -71,8 +71,10 @@ services:
       timeout: 5s
       retries: 30
 
+
   api:
     <<: *app
+    cpus: 2.0
 
     depends_on:
       postgres:

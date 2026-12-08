@@ -2,6 +2,8 @@ import json
 import os
 import subprocess
 import time
+import threading
+from http.client import HTTPException
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
@@ -27,7 +29,8 @@ ENV.update(
 DC = ['docker', 'compose', '-p', PROJECT]
 report = {'session': SESSION, 'project': PROJECT, 'events': [], 'pass': False}
 
-
+HTTP_LOG_LOCK = threading.Lock()
+ENV.update(WORKER_CHANNELS="email,sms,push", WORKER_CONCURRENCY="4", MAX_ATTEMPTS="4", LOG_DELIVERIES="1")
 def save():
     (OUT / 'fault-result.json').write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding='utf-8')
 
@@ -55,17 +58,78 @@ def compose(*args, check=True):
 
 
 def http(path, body=None, key=None):
-    headers = {'Content-Type': 'application/json'}
+    headers = {"Content-Type": "application/json"}
     if key:
-        headers['Idempotency-Key'] = key
-    payload = json.dumps(body).encode('utf-8') if body is not None else None
-    request = Request(BASE + path, headers=headers, data=payload)
+        headers["Idempotency-Key"] = key
+
+    payload = (json.dumps(body).encode("utf-8") if body is not None else None)
+    req = Request(BASE + path, headers=headers, data=payload)
+    started = time.monotonic()
+
     try:
-        response = urlopen(request, timeout=10)
-    except HTTPError as exc:
-        response = exc
-    with response:
-        return response.status, json.load(response)
+        try:
+            response = urlopen(req, timeout=10)
+        except HTTPError as exc:
+            response = exc
+        with response:
+            status = response.status
+            raw = response.read().decode("utf-8", errors="replace")
+
+        try:
+            data = json.loads(raw)
+            if not isinstance(data, dict):
+                data = {"unexpected_json": data}
+        except ValueError:
+            data = {"non_json_body": raw[:2000]}
+
+    except (OSError, HTTPException) as exc:
+        status = 0
+        data = {"transport_error": repr(exc)}
+
+    record = {
+        "time": datetime.now(timezone.utc).isoformat(),
+        "path": path,
+        "key": key,
+        "status": status,
+        "elapsed_s": round(time.monotonic() - started, 3),
+        "response": data,
+    }
+    with HTTP_LOG_LOCK:
+        with (OUT / "http-attempts.jsonl").open("a", encoding="utf-8") as stream:
+            stream.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+    return status, data
+
+
+def submit(i):
+    key = PREFIX + str(i)
+    body = {"user_id": f"fault-user-{i}", "channel": "email", "message": f"Crash test {i}"}
+    deadline = time.monotonic() + 40
+    attempts = 0
+    last = None
+
+    while time.monotonic() < deadline:
+        attempts += 1
+        status, result = http("/notifications", body, key)
+        last = (status, result)
+
+        if (status == 202 and isinstance(result.get("id"), str) and type(result.get("replayed")) is bool):
+            record = {
+                "key": key,
+                "id": result["id"],
+                "attempts": attempts,
+                "replayed": result["replayed"],
+            }
+            with HTTP_LOG_LOCK:
+                with (OUT / "accepted.jsonl").open("a", encoding="utf-8") as stream:
+                    stream.write(json.dumps(record) + "\n")
+            return key, result["id"], body
+
+        if status not in (0, 429, 502, 503, 504):
+            raise RuntimeError(f"POST {key}: {status} {result}")
+        time.sleep(min(2.0, 0.25 * attempts))
+
+    raise RuntimeError(f"POST {key} did not recover: {last}")
 
 
 def healthy(timeout=40):
@@ -108,40 +172,54 @@ def db_stats():
     """)
 
 
-def submit(i):
-    key = PREFIX + str(i)
-    body = {'user_id': f'fault-user-{i}', 'channel': 'email', 'message': f'Crash test {i}'}
-    status, result = http('/notifications', body, key)
-    if status != 202 or result.get('replayed') is not False or not result.get('id'):
-        raise RuntimeError(f'POST {key}: {status} {result}')
-    return key, result['id'], body
-
-
 def create_batch(start, count):
     with ThreadPoolExecutor(max_workers=12) as executor:
         return list(executor.map(submit, range(start, start + count)))
 
 
-def wait_active(timeout=30):
+def wait_active(worker_name, timeout=30):
     deadline = time.monotonic() + timeout
+    worker_sql = worker_name.replace("'", "''")
+
     while time.monotonic() < deadline:
-        state = db_stats()
-        if state['active'] >= 2:
+        owned = sql_json(f"""
+            SELECT COALESCE(json_agg(id::text), '[]'::json)
+            FROM notifications
+            WHERE starts_with(idempotency_key, '{PREFIX}')
+              AND status = 'queued'
+              AND processing_worker = '{worker_sql}'
+              AND processing_until > clock_timestamp()
+        """)
+
+        if owned:
+            state = db_stats()
+            state["victim_ids"] = owned
             return state
         time.sleep(0.5)
-    raise RuntimeError('No active worker tasks found before fault injection')
+    raise RuntimeError(f"Worker {worker_name} did not acquire a notification")
 
+
+def broker_empty():
+    output = compose("exec", "-T", "rabbitmq", "rabbitmqctl", "-q", "list_queues", "name", "messages_ready",
+                     "messages_unacknowledged", "--formatter", "json")
+    start = output.find("[")
+    if start < 0:
+        raise RuntimeError("No queue JSON: " + output[-1000:])
+
+    rows, _ = json.JSONDecoder().raw_decode(output[start:])
+    rows = [row for row in rows if row["name"] in {"notifications.email", "notifications.sms", "notifications.push"}]
+
+    return len(rows) == 3 and all(row["messages_ready"] == 0 and row["messages_unacknowledged"] == 0 for row in rows)
 
 def wait_drained(expected_ids, timeout=180):
     deadline = time.monotonic() + timeout
     last = {}
     while time.monotonic() < deadline:
         last = db_stats()
-        if (set(last['ids']) == expected_ids and
-                last['sent'] == len(expected_ids) and
-                last['failed'] == 0 and last['queued'] == 0 and
-                last['outbox_pending'] == 0):
+        if (set(last["ids"]) == expected_ids and last["sent"] == len(expected_ids) and last["failed"] == 0
+                and last["queued"] == 0 and last["active"] == 0 and last["outbox_pending"] == 0 and broker_empty()):
             return last
+
         time.sleep(2)
     raise RuntimeError('Messages not fully recovered; last state: ' + json.dumps(last))
 
@@ -171,8 +249,11 @@ def main():
         event('api_crash_pass', stopped=api[0], accepted_after_crash=len(after_api))
 
         created.extend(create_batch(20, 24))
-        state = wait_active()
-        event('worker_active_before_crash', active=state['active'], queued=state['queued'])
+        victim_name = run("docker", "inspect", "-f", "{{.Config.Hostname}}", workers[0])
+        state = wait_active(victim_name)
+        event("worker_active_before_crash", worker=victim_name, notification_ids=state["victim_ids"],
+              active=state["active"], queued=state["queued"])
+
         run('docker', 'stop', '-t', '0', workers[0])
         if running(workers[0]) or not running(workers[1]):
             raise RuntimeError('Worker instance failure was not isolated')
@@ -197,16 +278,20 @@ def main():
         report['error'] = str(exc)
         event('FAIL', error=str(exc))
         raise
+
     finally:
-        (OUT / 'services.log').write_text(
-            compose('logs', '--no-color', '--tail', '300', check=False), encoding='utf-8')
-        (OUT / 'queues.txt').write_text(
-            compose('exec', '-T', 'rabbitmq', 'rabbitmqctl', 'list_queues',
-                    'name', 'messages_ready', 'messages_unacknowledged',
-                    'consumers', check=False), encoding='utf-8')
-        compose('down', '-v', '--remove-orphans', check=False)
-        save()
-        print('Report:', OUT / 'fault-result.json', flush=True)
+        try:
+            (OUT / "services.log").write_text(compose("logs", "--no-color", "--timestamps", check=False),
+                                              encoding="utf-8")
+            (OUT / "queues.txt").write_text(compose("exec", "-T", "rabbitmq", "rabbitmqctl", "list_queues", "name",
+                                                    "messages_ready", "messages_unacknowledged", "consumers",
+                                                    check=False), encoding="utf-8")
+        finally:
+            try:
+                compose("down", "-v", "--remove-orphans", check=False)
+            finally:
+                save()
+                print("Report:", OUT / "fault-result.json", flush=True)
 
 
 if __name__ == '__main__':

@@ -89,6 +89,9 @@ export function handleSummary(data) {
     accepted: metrics.accepted?.values.count || 0,
     accepted_rps: metrics.accepted?.values.rate || 0,
     error_rate: metrics.api_errors?.values.rate ?? 1,
+    target_rps: rate,
+    scheduled_seconds: seconds,
+
     p50_ms: allTiming.med ?? null,
     p95_ms: allTiming['p(95)'] ?? null,
     p99_ms: allTiming['p(99)'] ?? null,

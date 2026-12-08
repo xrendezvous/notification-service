@@ -15,6 +15,8 @@ CREATE TABLE notifications (
 
     last_error TEXT,
     processing_until TIMESTAMPTZ,
+    processing_token UUID,
+    processing_worker TEXT,
 
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
