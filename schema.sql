@@ -14,6 +14,7 @@ CREATE TABLE notifications (
         CHECK (attempts BETWEEN 0 AND 4),
 
     last_error TEXT,
+    processing_until TIMESTAMPTZ,
 
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),

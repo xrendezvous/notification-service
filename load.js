@@ -73,8 +73,7 @@ export default function () {
 
   accepted.add(ok ? 1 : 0);
   errors.add(!ok);
-
-  if (ok) {latency.add(elapsed); console.log(`ACK ${key} ${body.id}`);}
+  if (ok) {latency.add(elapsed);}
 }
 
 export function handleSummary(data) {

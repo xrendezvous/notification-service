@@ -21,12 +21,17 @@ EMULATION_DEFAULTS = {"email": (50, 0.05), "sms": (100, 0.10), "push": (20, 0.02
 WORKER_ID = socket.gethostname()
 MAX_ATTEMPTS = int(os.getenv("MAX_ATTEMPTS", "4"))  
 RETRY_BASE_DELAY = float(os.getenv("RETRY_BASE_DELAY", "2"))  
-PREFETCH = int(os.getenv("WORKER_PREFETCH", "20"))
-LEASE_SECONDS = float(os.getenv("LEASE_SECONDS", "30"))  
-BUSY_REQUEUE_DELAY = 0.5 
+PREFETCH = int(os.getenv("WORKER_PREFETCH", "4"))
+CONCURRENCY = int(os.getenv("WORKER_CONCURRENCY", "5"))
+SHUTDOWN_WAIT = float(os.getenv("SHUTDOWN_WAIT", "20"))
+LOG_DELIVERIES = os.getenv("LOG_DELIVERIES", "0") == "1"
+
 if not 1 <= MAX_ATTEMPTS <= 4:
     raise ValueError("MAX_ATTEMPTS must be between 1 and 4 (limited by schema.sql)")
-
+if CONCURRENCY < 1:
+    raise ValueError("WORKER_CONCURRENCY must be positive")
+if os.getenv("EMULATION_SEED"):
+    random.seed(os.environ["EMULATION_SEED"])
 
 def emulation_for(channel):
     latency_ms, fail_rate = EMULATION_DEFAULTS[channel]
@@ -44,7 +49,6 @@ class DeliveryError(Exception):
 
 
 async def deliver(channel):
-    """Emulated delivery: configurable latency (+-50%) and failure probability per channel."""
     latency, fail_rate = EMULATION[channel]
     await asyncio.sleep(latency * random.uniform(0.5, 1.5))
     if random.random() < fail_rate:
@@ -53,17 +57,18 @@ async def deliver(channel):
 
 def parse(message):
     event = json.loads(message.body)
+    if event["event_type"] != "notification.requested" or event["schema_version"] != 1:
+        raise ValueError("unsupported event")
     channel = event["channel"]
-    if channel not in CHANNELS:
-        raise ValueError(f"unknown channel {channel!r}")
-    return event, UUID(event["notification_id"]), int(event["attempt_no"]), channel
+    if channel not in CHANNELS or channel != message.routing_key:
+        raise ValueError(f"channel mismatch {channel!r} / {message.routing_key!r}")
+    attempt = int(event["attempt_no"])
+    if not 1 <= attempt <= MAX_ATTEMPTS:
+        raise ValueError(f"bad attempt_no {attempt}")
+    return event, UUID(event["notification_id"]), attempt, channel
 
 
 async def claim(conn, notification_id, attempt):
-    """Take a lease on the notification, so that only one worker delivers it at a time.
-
-    Returns "claimed", "duplicate" (already processed, nothing to do) or "busy" (another worker holds the lease).
-    """
     claimed = await conn.fetchval(
         """
         UPDATE notifications
@@ -154,7 +159,7 @@ async def finalize(pool, event, notification_id, attempt, channel, error):
             return "retry"
 
 
-async def handle(pool, message):
+async def handle(pool, message, slots):
     try:
         try:
             event, notification_id, attempt, channel = parse(message)
@@ -164,7 +169,9 @@ async def handle(pool, message):
             await message.reject(requeue=False)
             return
 
-        result = await process(pool, event, notification_id, attempt, channel)
+        async with slots:
+            result = await process(pool, event, notification_id, attempt, channel)
+
         if result == "busy":
             stats["busy"] += 1
             await asyncio.sleep(BUSY_REQUEUE_DELAY)
@@ -172,7 +179,8 @@ async def handle(pool, message):
             return
         await message.ack()
         stats[result] += 1
-        log.debug("%s attempt=%d %s -> %s", channel, attempt, notification_id, result)
+        if LOG_DELIVERIES:
+            log.info("%s attempt=%d %s -> %s", channel, attempt, notification_id, result)
     except Exception:
         log.exception("Processing failed; message returned to the queue")
         stats["requeued"] += 1
@@ -202,13 +210,12 @@ async def main():
 
     pool = await asyncpg.create_pool(os.environ["DATABASE_URL"], min_size=1,
                                      max_size=int(os.getenv("WORKER_DB_POOL", "5")), command_timeout=10)
-    async with pool.acquire() as conn:
-        await conn.execute("ALTER TABLE notifications ADD COLUMN IF NOT EXISTS processing_until TIMESTAMPTZ")
+    slots = asyncio.Semaphore(CONCURRENCY)
     reporter = asyncio.create_task(report_stats())
     in_flight = set()
 
     async def on_message(message):
-        task = asyncio.create_task(handle(pool, message))
+        task = asyncio.create_task(handle(pool, message, slots))
         in_flight.add(task)
         task.add_done_callback(in_flight.discard)
 
@@ -236,15 +243,18 @@ async def main():
                     await queue.bind(exchange, routing_key=name)
                     consumers.append((queue, await queue.consume(on_message)))
 
-                log.info("Worker %s consuming %s (prefetch=%d, max attempts=%d)",
-                         WORKER_ID, channels, PREFETCH, MAX_ATTEMPTS)
+                log.info("Worker %s consuming %s (prefetch=%d, concurrency=%d, max attempts=%d)",
+                         WORKER_ID, channels, PREFETCH, CONCURRENCY, MAX_ATTEMPTS)
                 await stop.wait()
 
                 for queue, tag in consumers:
                     with suppress(Exception):
                         await queue.cancel(tag)
                 if in_flight:
-                    await asyncio.wait(set(in_flight), timeout=8)
+                    _, unfinished = await asyncio.wait(set(in_flight), timeout=SHUTDOWN_WAIT)
+                    for task in unfinished:
+                        task.cancel()
+                    await asyncio.gather(*unfinished, return_exceptions=True)
     finally:
         reporter.cancel()
         await pool.close()
