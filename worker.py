@@ -18,11 +18,14 @@ log = logging.getLogger("worker")
 CHANNELS = ("email", "sms", "push")
 EMULATION_DEFAULTS = {"email": (50, 0.05), "sms": (100, 0.10), "push": (20, 0.02)}
 
+
 WORKER_ID = socket.gethostname()
-MAX_ATTEMPTS = int(os.getenv("MAX_ATTEMPTS", "4"))  
-RETRY_BASE_DELAY = float(os.getenv("RETRY_BASE_DELAY", "2"))  
+MAX_ATTEMPTS = int(os.getenv("MAX_ATTEMPTS", "4"))
+RETRY_BASE_DELAY = float(os.getenv("RETRY_BASE_DELAY", "2"))
 PREFETCH = int(os.getenv("WORKER_PREFETCH", "4"))
 CONCURRENCY = int(os.getenv("WORKER_CONCURRENCY", "5"))
+LEASE_SECONDS = float(os.getenv("LEASE_SECONDS", "30"))
+BUSY_REQUEUE_DELAY = float(os.getenv("BUSY_REQUEUE_DELAY", "0.5"))
 SHUTDOWN_WAIT = float(os.getenv("SHUTDOWN_WAIT", "20"))
 LOG_DELIVERIES = os.getenv("LOG_DELIVERIES", "0") == "1"
 

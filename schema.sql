@@ -51,7 +51,6 @@ CREATE TABLE outbox (
         CHECK (publish_attempts >= 0),
 
     last_error TEXT,
-    processing_until TIMESTAMPTZ,
     UNIQUE (notification_id, attempt_no)
 );
 
