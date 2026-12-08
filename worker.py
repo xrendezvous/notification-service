@@ -22,6 +22,8 @@ WORKER_ID = socket.gethostname()
 MAX_ATTEMPTS = int(os.getenv("MAX_ATTEMPTS", "4"))  
 RETRY_BASE_DELAY = float(os.getenv("RETRY_BASE_DELAY", "2"))  
 PREFETCH = int(os.getenv("WORKER_PREFETCH", "20"))
+LEASE_SECONDS = float(os.getenv("LEASE_SECONDS", "30"))  
+BUSY_REQUEUE_DELAY = 0.5 
 if not 1 <= MAX_ATTEMPTS <= 4:
     raise ValueError("MAX_ATTEMPTS must be between 1 and 4 (limited by schema.sql)")
 
@@ -57,26 +59,60 @@ def parse(message):
     return event, UUID(event["notification_id"]), int(event["attempt_no"]), channel
 
 
-async def process(pool, event, notification_id, attempt, channel):
-    # Cheap pre-check, so duplicates published after a publisher crash are skipped without "sending".
-    async with pool.acquire() as conn:
-        row = await conn.fetchrow("SELECT status, attempts FROM notifications WHERE id = $1", notification_id)
+async def claim(conn, notification_id, attempt):
+    """Take a lease on the notification, so that only one worker delivers it at a time.
+
+    Returns "claimed", "duplicate" (already processed, nothing to do) or "busy" (another worker holds the lease).
+    """
+    claimed = await conn.fetchval(
+        """
+        UPDATE notifications
+        SET processing_until = clock_timestamp() + $3::double precision * interval '1 second'
+        WHERE id = $1 AND status = 'queued' AND attempts < $2
+          AND (processing_until IS NULL OR processing_until < clock_timestamp())
+        RETURNING 1
+        """, notification_id, attempt, LEASE_SECONDS)
+    if claimed:
+        return "claimed"
+    row = await conn.fetchrow("SELECT status, attempts FROM notifications WHERE id = $1", notification_id)
     if row is None or row["status"] != "queued" or row["attempts"] >= attempt:
         return "duplicate"
+    return "busy"
 
-    error = None
+
+async def release(pool, notification_id):
+    with suppress(Exception):
+        async with pool.acquire() as conn:
+            await conn.execute("UPDATE notifications SET processing_until = NULL WHERE id = $1", notification_id)
+
+
+async def process(pool, event, notification_id, attempt, channel):
+    async with pool.acquire() as conn:
+        state = await claim(conn, notification_id, attempt)
+    if state != "claimed":
+        return state
+
     try:
-        await deliver(channel)
-    except DeliveryError as exc:
-        error = str(exc)
+        error = None
+        stats["delivery_attempts"] += 1
+        try:
+            await deliver(channel)
+        except DeliveryError as exc:
+            error = str(exc)
+        return await finalize(pool, event, notification_id, attempt, channel, error)
+    except BaseException:
+        await release(pool, notification_id)
+        raise
 
+
+async def finalize(pool, event, notification_id, attempt, channel, error):
     async with pool.acquire() as conn:
         async with conn.transaction():
             if error is None:
                 updated = await conn.fetchval(
                     """
                     UPDATE notifications
-                    SET status = 'sent', attempts = $2, last_error = NULL,
+                    SET status = 'sent', attempts = $2, last_error = NULL, processing_until = NULL,
                         updated_at = now(), completed_at = now()
                     WHERE id = $1 AND status = 'queued' AND attempts < $2
                     RETURNING 1
@@ -87,7 +123,7 @@ async def process(pool, event, notification_id, attempt, channel):
                 updated = await conn.fetchval(
                     """
                     UPDATE notifications
-                    SET status = 'failed', attempts = $2, last_error = $3,
+                    SET status = 'failed', attempts = $2, last_error = $3, processing_until = NULL,
                         updated_at = now(), completed_at = now()
                     WHERE id = $1 AND status = 'queued' AND attempts < $2
                     RETURNING 1
@@ -97,7 +133,7 @@ async def process(pool, event, notification_id, attempt, channel):
             updated = await conn.fetchval(
                 """
                 UPDATE notifications
-                SET attempts = $2, last_error = $3, updated_at = now()
+                SET attempts = $2, last_error = $3, processing_until = NULL, updated_at = now()
                 WHERE id = $1 AND status = 'queued' AND attempts < $2
                 RETURNING 1
                 """, notification_id, attempt, error)
@@ -129,6 +165,11 @@ async def handle(pool, message):
             return
 
         result = await process(pool, event, notification_id, attempt, channel)
+        if result == "busy":
+            stats["busy"] += 1
+            await asyncio.sleep(BUSY_REQUEUE_DELAY)
+            await message.nack(requeue=True)
+            return
         await message.ack()
         stats[result] += 1
         log.debug("%s attempt=%d %s -> %s", channel, attempt, notification_id, result)
@@ -161,6 +202,8 @@ async def main():
 
     pool = await asyncpg.create_pool(os.environ["DATABASE_URL"], min_size=1,
                                      max_size=int(os.getenv("WORKER_DB_POOL", "5")), command_timeout=10)
+    async with pool.acquire() as conn:
+        await conn.execute("ALTER TABLE notifications ADD COLUMN IF NOT EXISTS processing_until TIMESTAMPTZ")
     reporter = asyncio.create_task(report_stats())
     in_flight = set()
 
