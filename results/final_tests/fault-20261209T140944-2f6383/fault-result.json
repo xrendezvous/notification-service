@@ -1,0 +1,125 @@
+fault-result.json
+{
+  "session": "20261209T140944-2f6383",
+  "project": "notifyfault-86d11ed2",
+  "events": [
+    {
+      "time": "2026-12-09T14:09:44.380775+00:00",
+      "event": "starting",
+      "base": "http://127.0.0.1:18081",
+      "api": 2,
+      "workers": 2
+    },
+    {
+      "time": "2026-12-09T14:10:06.422628+00:00",
+      "event": "ready",
+      "api": [
+        "00b58360f87b70c3c5ac4ca7606320a1fcc44b5d3a44b34c8e99ad011d8d50e1",
+        "a5aabd4e3dfbbeef118d5a2912d149146171c3e2106aa14eaa0bd15fbfe3a6dc"
+      ],
+      "workers": [
+        "03f43b438584a95587fa3e067bc97a256ac009eaa0bac15dbacc830fb6ad4fa5",
+        "afeb4a3dbf0b68e1bc2f45999bfd7afa3667bca0e52325491a1b772776e49f85"
+      ]
+    },
+    {
+      "time": "2026-12-09T14:10:06.664225+00:00",
+      "event": "before_api_crash",
+      "accepted": 10
+    },
+    {
+      "time": "2026-12-09T14:10:10.067200+00:00",
+      "event": "api_crash_pass",
+      "stopped": "00b58360f87b70c3c5ac4ca7606320a1fcc44b5d3a44b34c8e99ad011d8d50e1",
+      "accepted_after_crash": 10
+    },
+    {
+      "time": "2026-12-09T14:10:11.614407+00:00",
+      "event": "worker_active_before_crash",
+      "worker": "03f43b438584",
+      "notification_ids": [
+        "11c12d07-d70c-4791-94ed-161bc9cf1a54",
+        "18f52c02-f9eb-498a-b4f9-cf9d07d75a1b",
+        "1e3f5838-ae99-405a-a548-961b2f86ecb4",
+        "79a26fd1-bbda-455c-aac2-6ef455808ea5"
+      ],
+      "active": 8,
+      "queued": 44
+    },
+    {
+      "time": "2026-12-09T14:10:12.497421+00:00",
+      "event": "worker_killed",
+      "stopped": "03f43b438584a95587fa3e067bc97a256ac009eaa0bac15dbacc830fb6ad4fa5"
+    },
+    {
+      "time": "2026-12-09T14:10:12.509281+00:00",
+      "event": "idempotency_after_crash_pass",
+      "notification_id": "723f9c45-d31e-4960-b319-645661e21788"
+    },
+    {
+      "time": "2026-12-09T14:11:30.482355+00:00",
+      "event": "PASS",
+      "accepted": 44,
+      "sent": 44,
+      "lost": 0,
+      "failed": 0,
+      "queued": 0
+    }
+  ],
+  "pass": true,
+  "accepted": 44,
+  "database": {
+    "ids": [
+      "ab9ed37d-14a4-409a-8a53-63d7240834c6",
+      "af0abcf1-1f6a-4fe7-abfd-9c7038bccdc8",
+      "01d68a7e-6aed-46a7-af0b-9319b285642e",
+      "1e3f5838-ae99-405a-a548-961b2f86ecb4",
+      "6c174564-129a-4835-8fe1-5a1ca9635cfc",
+      "99f4ac02-2398-4f7d-bf9b-2a61ae5dd40d",
+      "6fd3d335-3edb-4bc6-8158-e76acd1a3193",
+      "11c12d07-d70c-4791-94ed-161bc9cf1a54",
+      "79a26fd1-bbda-455c-aac2-6ef455808ea5",
+      "18f52c02-f9eb-498a-b4f9-cf9d07d75a1b",
+      "9e4225f2-26f4-4fc7-b92f-34d37561fcd6",
+      "66975168-af4a-4e31-9876-4221325d50e5",
+      "3a00e08e-5f19-49d7-8300-4e5057ed845d",
+      "2fbe1483-78fc-4c66-979a-a4df7d933afa",
+      "48fc224b-2e7d-4f0f-9f73-c9f42b211f21",
+      "0affdd3e-3530-4699-9995-fbfb1b046eef",
+      "c544a12b-8266-4146-9f72-2454e1a83129",
+      "c519eb01-c05e-4727-9aa4-88fb8760b28f",
+      "b49eaec4-845b-456b-992f-9960e6bf9d4c",
+      "b1385778-1c64-4dbc-91b7-c4a578a3c2bb",
+      "29c94364-ff6a-4c47-933c-33641c9d105d",
+      "d54961fa-efce-4c6a-8af9-b63d8440a0ae",
+      "4a9e027c-668e-4c35-a778-c9910093ada5",
+      "8068d133-5859-441d-b958-3b1fc0ea825c",
+      "aca536fc-fc0a-4807-acf4-9d07374ea1d3",
+      "5469facd-37bb-4ef9-857f-8c80a38df354",
+      "e7ee8e30-dd7c-4330-9ac0-f7bcb0f5b66b",
+      "37119323-809d-4616-b1a9-fd5e1478d389",
+      "7f534c0c-e4e4-4d2d-9067-3cf0c6bcf7c8",
+      "a1d9b0de-d36f-4aa5-93bc-128a8ec8ecff",
+      "70bb7537-b9cc-47f1-ac81-70e71c0dac9d",
+      "3725583e-4353-46ac-8976-4af50cab2b7e",
+      "7f6b88f2-0a5c-49af-ae64-d51a1bd05f01",
+      "3b5a9a42-b2a7-4117-a2e6-ef831e74abf1",
+      "bb7652cd-ef24-4525-83c5-43efba72e70b",
+      "288fe26c-3031-45cb-bd12-fb704f678bb9",
+      "74b35d16-0486-4bee-a964-db33058acb6c",
+      "71846dea-f2e8-435c-9c64-46f2e48f3912",
+      "5d18468d-2e2f-4e42-85ef-ec14a17ad141",
+      "e8fdb783-c52b-44d6-80ec-bb4def2e5a35",
+      "9055ca26-8069-45c0-a726-14f93c72a4a8",
+      "fb0ea6e6-57ec-43f7-b2cf-35a2503e3d81",
+      "723f9c45-d31e-4960-b319-645661e21788",
+      "ac38ddc4-b545-4ca0-b3fb-5dd00cae12df"
+    ],
+    "total": 44,
+    "queued": 0,
+    "sent": 44,
+    "failed": 0,
+    "active": 0,
+    "outbox_pending": 0
+  }
+}

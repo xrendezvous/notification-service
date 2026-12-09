@@ -1,0 +1,49 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/load.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 200 max VUs, 25s max duration (incl. graceful stop):
+              * arrivals: 500.00 iterations/s for 10s (maxVUs: 200, gracefulStop: 15s)
+
+time="2026-12-09T13:23:30Z" level=warning msg="Insufficient VUs, reached 200 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=arrivals
+
+running (00.8s), 200/200 VUs, 7 complete and 0 interrupted iterations
+arrivals   [   8% ] 200/200 VUs  00.8s/10s  500.00 iters/s
+
+running (01.7s), 200/200 VUs, 204 complete and 0 interrupted iterations
+arrivals   [  17% ] 200/200 VUs  01.7s/10s  500.00 iters/s
+
+running (02.7s), 200/200 VUs, 322 complete and 0 interrupted iterations
+arrivals   [  27% ] 200/200 VUs  02.7s/10s  500.00 iters/s
+
+running (03.8s), 200/200 VUs, 531 complete and 0 interrupted iterations
+arrivals   [  38% ] 200/200 VUs  03.8s/10s  500.00 iters/s
+
+running (04.8s), 200/200 VUs, 747 complete and 0 interrupted iterations
+arrivals   [  48% ] 200/200 VUs  04.8s/10s  500.00 iters/s
+
+running (05.8s), 194/200 VUs, 1097 complete and 0 interrupted iterations
+arrivals   [  58% ] 194/200 VUs  05.8s/10s  500.00 iters/s
+
+running (09.7s), 200/200 VUs, 1470 complete and 0 interrupted iterations
+arrivals   [  68% ] 200/200 VUs  06.8s/10s  500.00 iters/s
+
+running (10.7s), 193/200 VUs, 1884 complete and 0 interrupted iterations
+arrivals   [  77% ] 193/200 VUs  07.7s/10s  500.00 iters/s
+
+running (11.7s), 195/200 VUs, 2245 complete and 0 interrupted iterations
+arrivals   [  87% ] 195/200 VUs  08.7s/10s  500.00 iters/s
+
+running (12.7s), 200/200 VUs, 2548 complete and 0 interrupted iterations
+arrivals   [  98% ] 200/200 VUs  09.8s/10s  500.00 iters/s
+{"test_id":"20261209t131624-bb0db3-r2-api1-w0-warmup","requests":2820,"request_rps":211.60638844459115,"accepted":2744,"accepted_rps":205.903521238283,"error_rate":0.02695035460992908,"target_rps":500,"scheduled_seconds":10,"p50_ms":208.273656,"p95_ms":3939.2009737999997,"p99_ms":6037.3768506999995,"accepted_p95_ms":3527.7,"dropped_iterations":2181,"statuses":{"0":0,"202":2744,"400":0,"404":0,"409":0,"422":0,"429":0,"500":0,"502":0,"503":76,"504":0,"other":0}}
+
+running (13.3s), 000/200 VUs, 2820 complete and 0 interrupted iterations
+arrivals ✓ [ 100% ] 000/200 VUs  10s  500.00 iters/s

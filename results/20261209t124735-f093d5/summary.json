@@ -1,0 +1,21 @@
+[
+  {
+    "api_replicas": 4,
+    "workers": 0,
+    "runs": 1,
+    "all_runs_met_target": false,
+    "median_accepted_rps": 451.1058905997381,
+    "median_p50_ms": 13.111216,
+    "median_p95_ms": 191.06067399999998,
+    "median_p99_ms": 667.7783144,
+    "median_error_rate": 6.732646603379788e-05,
+    "median_dropped_iterations": 147,
+    "median_backlog_after_load": 18879,
+    "median_drain_seconds": null,
+    "median_drain_rate_per_s": null,
+    "median_e2e_rps": null,
+    "median_e2e_p50_ms": null,
+    "median_e2e_p95_ms": null,
+    "median_e2e_p99_ms": null
+  }
+]

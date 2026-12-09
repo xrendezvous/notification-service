@@ -1,0 +1,886 @@
+nginx-1      | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+postgres-1   | The files belonging to this database system will be owned by user "postgres".
+publisher-1  | INFO:aio_pika.robust_connection:Connection to amqp://notify:******@rabbitmq:5672/ closed. Reconnecting after 5 seconds.
+postgres-1   | This user must also own the server process.
+postgres-1   | 
+nginx-1      | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+worker-4     | INFO:aio_pika.robust_connection:Connection to amqp://notify:******@rabbitmq:5672/ closed. Reconnecting after 5 seconds.
+worker-1     | INFO:aio_pika.robust_connection:Connection to amqp://notify:******@rabbitmq:5672/ closed. Reconnecting after 5 seconds.
+worker-4     | ERROR:worker:Cannot connect to RabbitMQ; retrying
+worker-4     | Traceback (most recent call last):
+api-1        | INFO:     Started server process [7]
+api-1        | INFO:     Waiting for application startup.
+api-1        | INFO:     Application startup complete.
+worker-2     | INFO:worker:Worker 1b2336d2e60e consuming ['email', 'sms', 'push'] (prefetch=4, concurrency=5, max attempts=4)
+worker-5     | INFO:aio_pika.robust_connection:Connection to amqp://notify:******@rabbitmq:5672/ closed. Reconnecting after 5 seconds.
+postgres-1   | The database cluster will be initialized with locale "en_US.utf8".
+worker-5     | ERROR:worker:Cannot connect to RabbitMQ; retrying
+postgres-1   | The default database encoding has accordingly been set to "UTF8".
+rabbitmq-1   | 2026-12-09 14:11:52.804401+00:00 [notice] <0.45.0> Application syslog exited with reason: stopped
+nginx-1      | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+nginx-1      | 10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf
+nginx-1      | 10-listen-on-ipv6-by-default.sh: info: Enabled listen on IPv6 in /etc/nginx/conf.d/default.conf
+worker-2     | INFO:worker:worker=1b2336d2e60e last 10s: {'delivery_attempts': 480, 'sent': 446, 'retry': 29}
+worker-3     | INFO:worker:Worker 3e8bc5d3054d consuming ['email', 'sms', 'push'] (prefetch=4, concurrency=5, max attempts=4)
+api-4        | INFO:     Started server process [7]
+api-4        | INFO:     Waiting for application startup.
+worker-1     | ERROR:worker:Cannot connect to RabbitMQ; retrying
+publisher-1  | ERROR:publisher:Publisher connection/transaction failed; retrying
+worker-1     | Traceback (most recent call last):
+api-1        | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+rabbitmq-1   | 2026-12-09 14:11:52.821108+00:00 [notice] <0.216.0> Logging: switching to configured handler(s); following messages may not be visible in this log output
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "pool", "entered": true, "enter_ms": 0.09, "body_ms": 93.91, "exit_ms": 6.63, "total_ms": 100.63, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "transaction", "entered": true, "enter_ms": 1.71, "body_ms": 122.85, "exit_ms": 10.0, "total_ms": 134.56, "error": null}
+api-3        | INFO:     Started server process [7]
+api-3        | INFO:     Waiting for application startup.
+api-3        | INFO:     Application startup complete.
+api-3        | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 92.15, "exit_ms": 10.67, "total_ms": 102.91, "error": null}
+worker-1     |   File "/usr/local/lib/python3.12/site-packages/aiormq/connection.py", line 457, in connect
+publisher-1  | Traceback (most recent call last):
+publisher-1  |   File "/usr/local/lib/python3.12/site-packages/aiormq/connection.py", line 457, in connect
+nginx-1      | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+nginx-1      | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+worker-2     | INFO:worker:worker=1b2336d2e60e last 10s: {'sent': 488, 'delivery_attempts': 516, 'retry': 29}
+worker-2     | INFO:worker:worker=1b2336d2e60e last 10s: {'delivery_attempts': 637, 'sent': 600, 'retry': 38}
+worker-2     | INFO:worker:worker=1b2336d2e60e last 10s: {'delivery_attempts': 568, 'sent': 540, 'retry': 27}
+worker-2     | INFO:worker:worker=1b2336d2e60e last 10s: {'sent': 561, 'delivery_attempts': 595, 'retry': 34}
+worker-2     | INFO:worker:worker=1b2336d2e60e last 10s: {'delivery_attempts': 537, 'sent': 507, 'retry': 30}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "pool", "entered": true, "enter_ms": 229.18, "body_ms": 378.74, "exit_ms": 465.64, "total_ms": 1073.56, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "transaction", "entered": true, "enter_ms": 155.21, "body_ms": 256.06, "exit_ms": 60.62, "total_ms": 471.89, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 63.96, "exit_ms": 81.7, "total_ms": 145.73, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "transaction", "entered": true, "enter_ms": 20.77, "body_ms": 62.62, "exit_ms": 48.1, "total_ms": 131.48, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "pool", "entered": true, "enter_ms": 0.09, "body_ms": 96.59, "exit_ms": 15.76, "total_ms": 112.44, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "transaction", "entered": true, "enter_ms": 26.93, "body_ms": 26.09, "exit_ms": 58.68, "total_ms": 111.7, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "pool", "entered": true, "enter_ms": 0.1, "body_ms": 92.08, "exit_ms": 48.18, "total_ms": 140.35, "error": null}
+rabbitmq-1   | [38;5;87m2026-12-09 14:11:52.852337+00:00 [notice] <0.216.0> Logging: configured log handlers are now ACTIVE[0m
+worker-2     | INFO:worker:worker=1b2336d2e60e last 10s: {'sent': 541, 'delivery_attempts': 575, 'retry': 33}
+worker-2     | INFO:worker:worker=1b2336d2e60e last 10s: {'sent': 491, 'delivery_attempts': 519, 'retry': 29}
+api-4        | INFO:     Application startup complete.
+postgres-1   | The default text search configuration will be set to "english".
+postgres-1   | 
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "transaction", "entered": true, "enter_ms": 3.83, "body_ms": 14.11, "exit_ms": 100.67, "total_ms": 118.61, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 253.2, "exit_ms": 390.6, "total_ms": 643.88, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "transaction", "entered": true, "enter_ms": 21.33, "body_ms": 307.86, "exit_ms": 250.89, "total_ms": 580.09, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "pool", "entered": true, "enter_ms": 0.09, "body_ms": 51.73, "exit_ms": 57.68, "total_ms": 109.5, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "transaction", "entered": true, "enter_ms": 3.51, "body_ms": 92.42, "exit_ms": 29.44, "total_ms": 125.36, "error": null}
+worker-5     | Traceback (most recent call last):
+worker-5     |   File "/usr/local/lib/python3.12/site-packages/aiormq/connection.py", line 457, in connect
+worker-5     |     reader, writer = await asyncio.open_connection(
+worker-5     |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+worker-5     |   File "/usr/local/lib/python3.12/asyncio/streams.py", line 48, in open_connection
+worker-3     | INFO:worker:worker=3e8bc5d3054d last 10s: {'delivery_attempts': 469, 'sent': 444, 'retry': 21}
+worker-3     | INFO:worker:worker=3e8bc5d3054d last 10s: {'delivery_attempts': 520, 'sent': 494, 'retry': 28}
+postgres-1   | Data page checksums are disabled.
+postgres-1   | 
+postgres-1   | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+postgres-1   | creating subdirectories ... ok
+postgres-1   | selecting dynamic shared memory implementation ... posix
+publisher-1  |     reader, writer = await asyncio.open_connection(
+nginx-1      | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+publisher-1  |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+publisher-1  |   File "/usr/local/lib/python3.12/asyncio/streams.py", line 48, in open_connection
+nginx-1      | /docker-entrypoint.sh: Configuration complete; ready for start up
+worker-2     | INFO:worker:worker=1b2336d2e60e last 10s: {'delivery_attempts': 642, 'sent': 606, 'retry': 35}
+api-2        | INFO:     Started server process [7]
+api-2        | INFO:     Waiting for application startup.
+api-2        | INFO:     Application startup complete.
+api-2        | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+worker-4     |   File "/usr/local/lib/python3.12/site-packages/aiormq/connection.py", line 457, in connect
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 88.49, "exit_ms": 13.2, "total_ms": 101.77, "error": null}
+worker-4     |     reader, writer = await asyncio.open_connection(
+worker-4     |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+worker-4     |   File "/usr/local/lib/python3.12/asyncio/streams.py", line 48, in open_connection
+worker-4     |     transport, _ = await loop.create_connection(
+worker-4     |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+worker-4     |   File "/usr/local/lib/python3.12/asyncio/base_events.py", line 1132, in create_connection
+worker-4     |     raise exceptions[0]
+worker-4     |   File "/usr/local/lib/python3.12/asyncio/base_events.py", line 1107, in create_connection
+worker-4     |     sock = await self._connect_sock(
+worker-4     |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+worker-4     |   File "/usr/local/lib/python3.12/asyncio/base_events.py", line 1010, in _connect_sock
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "pool", "entered": true, "enter_ms": 0.11, "body_ms": 65.56, "exit_ms": 46.28, "total_ms": 111.94, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "transaction", "entered": true, "enter_ms": 8.53, "body_ms": 13.33, "exit_ms": 106.6, "total_ms": 128.46, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "pool", "entered": true, "enter_ms": 50.57, "body_ms": 47.77, "exit_ms": 44.74, "total_ms": 143.08, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 88.66, "exit_ms": 11.5, "total_ms": 100.23, "error": null}
+worker-5     |     transport, _ = await loop.create_connection(
+worker-5     |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+worker-5     |   File "/usr/local/lib/python3.12/asyncio/base_events.py", line 1132, in create_connection
+worker-5     |     raise exceptions[0]
+worker-5     |   File "/usr/local/lib/python3.12/asyncio/base_events.py", line 1107, in create_connection
+worker-5     |     sock = await self._connect_sock(
+worker-5     |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+worker-4     |     await self.sock_connect(sock, address)
+worker-4     |   File "/usr/local/lib/python3.12/asyncio/selector_events.py", line 651, in sock_connect
+worker-4     |     return await fut
+worker-4     |            ^^^^^^^^^
+worker-4     |   File "/usr/local/lib/python3.12/asyncio/selector_events.py", line 691, in _sock_connect_cb
+worker-4     |     raise OSError(err, f'Connect call failed {address}')
+worker-4     | ConnectionRefusedError: [Errno 111] Connect call failed ('192.168.16.2', 5672)
+worker-4     | 
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 0.07, "body_ms": 93.59, "exit_ms": 9.9, "total_ms": 103.57, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "transaction", "entered": true, "enter_ms": 1.51, "body_ms": 125.11, "exit_ms": 14.83, "total_ms": 141.45, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "transaction", "entered": true, "enter_ms": 140.74, "body_ms": 154.62, "exit_ms": 242.98, "total_ms": 538.35, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 325.67, "body_ms": 536.7, "exit_ms": 426.85, "total_ms": 1289.22, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "transaction", "entered": true, "enter_ms": 23.98, "body_ms": 48.29, "exit_ms": 28.33, "total_ms": 100.61, "error": null}
+publisher-1  |     transport, _ = await loop.create_connection(
+publisher-1  |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rabbitmq-1   | 2026-12-09 14:11:52.880754+00:00 [info] <0.216.0> ra: starting system coordination[0m
+worker-3     | INFO:worker:worker=3e8bc5d3054d last 10s: {'delivery_attempts': 647, 'sent': 616, 'retry': 29}
+worker-3     | INFO:worker:worker=3e8bc5d3054d last 10s: {'delivery_attempts': 550, 'sent': 529, 'retry': 23}
+worker-3     | INFO:worker:worker=3e8bc5d3054d last 10s: {'delivery_attempts': 594, 'sent': 569, 'retry': 23}
+worker-3     | INFO:worker:worker=3e8bc5d3054d last 10s: {'delivery_attempts': 545, 'sent': 520, 'retry': 25}
+postgres-1   | selecting default "max_connections" ... 100
+worker-5     |   File "/usr/local/lib/python3.12/asyncio/base_events.py", line 1010, in _connect_sock
+worker-3     | INFO:worker:worker=3e8bc5d3054d last 10s: {'delivery_attempts': 581, 'sent': 553, 'retry': 27}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "pool", "entered": true, "enter_ms": 0.14, "body_ms": 70.0, "exit_ms": 41.82, "total_ms": 111.96, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "transaction", "entered": true, "enter_ms": 47.97, "body_ms": 9.45, "exit_ms": 44.59, "total_ms": 102.01, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "pool", "entered": true, "enter_ms": 0.15, "body_ms": 72.27, "exit_ms": 46.12, "total_ms": 118.53, "error": null}
+api-4        | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+rabbitmq-1   | 2026-12-09 14:11:52.880976+00:00 [info] <0.216.0> starting Ra system: coordination in directory: /var/lib/rabbitmq/mnesia/rabbit@rabbitmq/coordination/rabbit@rabbitmq[0m
+rabbitmq-1   | 2026-12-09 14:11:52.927354+00:00 [info] <0.223.0> ra_coordination_log_ets: in system coordination initialising. Mem table opts: [set,{write_concurrency,auto},public,{compressed,false}][0m
+worker-4     | The above exception was the direct cause of the following exception:
+worker-4     | 
+worker-4     | Traceback (most recent call last):
+worker-1     |     reader, writer = await asyncio.open_connection(
+worker-1     |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+worker-3     | INFO:worker:worker=3e8bc5d3054d last 10s: {'sent': 496, 'delivery_attempts': 522, 'retry': 27}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "transaction", "entered": true, "enter_ms": 17.1, "body_ms": 81.2, "exit_ms": 46.78, "total_ms": 145.08, "error": null}
+worker-3     | INFO:worker:worker=3e8bc5d3054d last 10s: {'delivery_attempts': 638, 'sent': 604, 'retry': 34}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "transaction", "entered": true, "enter_ms": 13.47, "body_ms": 12.05, "exit_ms": 95.08, "total_ms": 120.59, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 120.9, "exit_ms": 0.84, "total_ms": 121.82, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "pool", "entered": true, "enter_ms": 0.11, "body_ms": 66.31, "exit_ms": 47.75, "total_ms": 114.17, "error": null}
+rabbitmq-1   | 2026-12-09 14:11:53.118978+00:00 [info] <0.229.0> ra system 'coordination' running pre init for 0 registered servers[0m
+rabbitmq-1   | 2026-12-09 14:11:53.169848+00:00 [info] <0.230.0> ra: meta data store initialised for system coordination. 0 record(s) recovered[0m
+rabbitmq-1   | 2026-12-09 14:11:53.183272+00:00 [info] <0.233.0> segment_writer: upgrading segment file names to new format in dirctory /var/lib/rabbitmq/mnesia/rabbit@rabbitmq/coordination/rabbit@rabbitmq[0m
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 0.07, "body_ms": 61.25, "exit_ms": 38.84, "total_ms": 100.17, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 0.06, "body_ms": 97.21, "exit_ms": 6.57, "total_ms": 103.85, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "transaction", "entered": true, "enter_ms": 4.9, "body_ms": 43.56, "exit_ms": 51.81, "total_ms": 100.26, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 1.36, "body_ms": 96.59, "exit_ms": 35.91, "total_ms": 133.86, "error": null}
+worker-3     | INFO:worker:worker=3e8bc5d3054d last 10s: {'delivery_attempts': 775, 'sent': 736, 'retry': 37, 'failed': 1}
+postgres-1   | selecting default "shared_buffers" ... 128MB
+postgres-1   | selecting default time zone ... Etc/UTC
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "pool", "entered": true, "enter_ms": 0.09, "body_ms": 93.04, "exit_ms": 8.28, "total_ms": 101.42, "error": null}
+worker-2     | INFO:worker:worker=1b2336d2e60e last 10s: {'sent': 732, 'delivery_attempts': 772, 'retry': 40}
+worker-2     | INFO:worker:worker=1b2336d2e60e last 10s: {'retry': 46, 'delivery_attempts': 771, 'sent': 725}
+worker-2     | INFO:worker:worker=1b2336d2e60e last 10s: {'retry': 47, 'sent': 608, 'delivery_attempts': 655}
+worker-1     |   File "/usr/local/lib/python3.12/asyncio/streams.py", line 48, in open_connection
+worker-1     |     transport, _ = await loop.create_connection(
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 80.6, "exit_ms": 30.61, "total_ms": 111.3, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 89.16, "exit_ms": 14.46, "total_ms": 103.7, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "transaction", "entered": true, "enter_ms": 1.91, "body_ms": 95.94, "exit_ms": 22.65, "total_ms": 120.5, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "pool", "entered": true, "enter_ms": 0.17, "body_ms": 61.65, "exit_ms": 46.17, "total_ms": 107.99, "error": null}
+publisher-1  |   File "/usr/local/lib/python3.12/asyncio/base_events.py", line 1132, in create_connection
+publisher-1  |     raise exceptions[0]
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "transaction", "entered": true, "enter_ms": 32.87, "body_ms": 65.4, "exit_ms": 29.84, "total_ms": 128.11, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 101.72, "exit_ms": 63.3, "total_ms": 165.11, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "transaction", "entered": true, "enter_ms": 30.42, "body_ms": 47.34, "exit_ms": 24.82, "total_ms": 102.58, "error": null}
+worker-5     |     await self.sock_connect(sock, address)
+worker-5     |   File "/usr/local/lib/python3.12/asyncio/selector_events.py", line 651, in sock_connect
+worker-5     |     return await fut
+worker-5     |            ^^^^^^^^^
+worker-3     | INFO:worker:worker=3e8bc5d3054d last 10s: {'retry': 43, 'sent': 735, 'delivery_attempts': 778}
+worker-3     | INFO:worker:worker=3e8bc5d3054d last 10s: {'sent': 608, 'delivery_attempts': 655, 'retry': 48}
+worker-3     | INFO:worker:worker=3e8bc5d3054d last 10s: {'delivery_attempts': 507, 'sent': 452, 'retry': 55}
+rabbitmq-1   | [38;5;87m2026-12-09 14:11:53.223871+00:00 [notice] <0.235.0> WAL: ra_coordination_log_wal init, mem-tables table name: ra_coordination_log_open_mem_tables[0m
+worker-3     | INFO:worker:worker=3e8bc5d3054d last 10s: {'sent': 323, 'delivery_attempts': 362, 'retry': 39}
+worker-3     | INFO:worker:worker=3e8bc5d3054d last 10s: {'sent': 213, 'delivery_attempts': 238, 'retry': 28}
+worker-3     | INFO:worker:worker=3e8bc5d3054d last 10s: {'sent': 4, 'delivery_attempts': 3}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "pool", "entered": true, "enter_ms": 42.46, "body_ms": 116.57, "exit_ms": 42.9, "total_ms": 201.94, "error": null}
+worker-1     |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "transaction", "entered": true, "enter_ms": 18.52, "body_ms": 80.48, "exit_ms": 21.46, "total_ms": 120.46, "error": null}
+worker-5     |   File "/usr/local/lib/python3.12/asyncio/selector_events.py", line 691, in _sock_connect_cb
+worker-5     |     raise OSError(err, f'Connect call failed {address}')
+worker-5     | ConnectionRefusedError: [Errno 111] Connect call failed ('192.168.16.2', 5672)
+postgres-1   | creating configuration files ... ok
+postgres-1   | running bootstrap script ... ok
+postgres-1   | performing post-bootstrap initialization ... ok
+publisher-1  |   File "/usr/local/lib/python3.12/asyncio/base_events.py", line 1107, in create_connection
+publisher-1  |     sock = await self._connect_sock(
+publisher-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 0.92, "body_ms": 77.41, "exit_ms": 23.3, "total_ms": 101.62, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "pool", "entered": true, "enter_ms": 0.09, "body_ms": 14.04, "exit_ms": 87.66, "total_ms": 101.79, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "transaction", "entered": true, "enter_ms": 80.84, "body_ms": 15.62, "exit_ms": 28.63, "total_ms": 125.09, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "transaction", "entered": true, "enter_ms": 0.28, "body_ms": 16.12, "exit_ms": 85.47, "total_ms": 101.88, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "pool", "entered": true, "enter_ms": 0.07, "body_ms": 102.12, "exit_ms": 4.65, "total_ms": 106.84, "error": null}
+rabbitmq-1   | 2026-12-09 14:11:53.274091+00:00 [info] <0.216.0> ra: starting system quorum_queues[0m
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "pool", "entered": true, "enter_ms": 0.1, "body_ms": 38.63, "exit_ms": 82.57, "total_ms": 121.3, "error": null}
+postgres-1   | initdb: warning: enabling "trust" authentication for local connections
+postgres-1   | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+postgres-1   | syncing data to disk ... ok
+publisher-1  |   File "/usr/local/lib/python3.12/asyncio/base_events.py", line 1010, in _connect_sock
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "transaction", "entered": true, "enter_ms": 10.61, "body_ms": 60.65, "exit_ms": 40.22, "total_ms": 111.48, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 0.12, "body_ms": 111.86, "exit_ms": 77.64, "total_ms": 189.63, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "transaction", "entered": true, "enter_ms": 12.48, "body_ms": 23.93, "exit_ms": 87.27, "total_ms": 123.69, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 93.12, "exit_ms": 17.33, "total_ms": 110.54, "error": null}
+rabbitmq-1   | 2026-12-09 14:11:53.274186+00:00 [info] <0.216.0> starting Ra system: quorum_queues in directory: /var/lib/rabbitmq/mnesia/rabbit@rabbitmq/quorum/rabbit@rabbitmq[0m
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "transaction", "entered": true, "enter_ms": 6.33, "body_ms": 178.91, "exit_ms": 12.59, "total_ms": 197.84, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "transaction", "entered": true, "enter_ms": 78.1, "body_ms": 465.79, "exit_ms": 56.89, "total_ms": 600.78, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "pool", "entered": true, "enter_ms": 319.75, "body_ms": 346.65, "exit_ms": 463.48, "total_ms": 1129.88, "error": null}
+postgres-1   | 
+postgres-1   | 
+worker-1     |   File "/usr/local/lib/python3.12/asyncio/base_events.py", line 1132, in create_connection
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 0.07, "body_ms": 96.2, "exit_ms": 33.22, "total_ms": 129.49, "error": null}
+worker-1     |     raise exceptions[0]
+worker-1     |   File "/usr/local/lib/python3.12/asyncio/base_events.py", line 1107, in create_connection
+worker-1     |     sock = await self._connect_sock(
+worker-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+rabbitmq-1   | 2026-12-09 14:11:53.276813+00:00 [info] <0.239.0> ra_log_ets: in system quorum_queues initialising. Mem table opts: [set,{write_concurrency,auto},public,{compressed,true}][0m
+rabbitmq-1   | 2026-12-09 14:11:53.279114+00:00 [info] <0.243.0> ra system 'quorum_queues' running pre init for 0 registered servers[0m
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "transaction", "entered": true, "enter_ms": 20.28, "body_ms": 99.57, "exit_ms": 44.77, "total_ms": 164.63, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "pool", "entered": true, "enter_ms": 0.09, "body_ms": 164.96, "exit_ms": 86.39, "total_ms": 251.44, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "pool", "entered": true, "enter_ms": 0.05, "body_ms": 86.44, "exit_ms": 17.47, "total_ms": 103.97, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "transaction", "entered": true, "enter_ms": 23.63, "body_ms": 19.7, "exit_ms": 74.04, "total_ms": 117.38, "error": null}
+publisher-1  |     await self.sock_connect(sock, address)
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "pool", "entered": true, "enter_ms": 0.12, "body_ms": 204.04, "exit_ms": 51.28, "total_ms": 255.44, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "transaction", "entered": true, "enter_ms": 31.12, "body_ms": 36.58, "exit_ms": 42.24, "total_ms": 109.94, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "pool", "entered": true, "enter_ms": 0.07, "body_ms": 122.66, "exit_ms": 120.12, "total_ms": 242.85, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "transaction", "entered": true, "enter_ms": 2.62, "body_ms": 52.4, "exit_ms": 48.7, "total_ms": 103.72, "error": null}
+worker-4     |   File "/app/worker.py", line 334, in main
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "pool", "entered": true, "enter_ms": 0.09, "body_ms": 100.41, "exit_ms": 37.6, "total_ms": 138.1, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "transaction", "entered": true, "enter_ms": 44.77, "body_ms": 39.57, "exit_ms": 22.14, "total_ms": 106.47, "error": null}
+worker-4     |     connection = await aio_pika.connect_robust(os.environ["AMQP_URL"], timeout=5)
+worker-5     | 
+worker-5     | The above exception was the direct cause of the following exception:
+worker-5     | 
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "transaction", "entered": true, "enter_ms": 24.47, "body_ms": 41.52, "exit_ms": 35.53, "total_ms": 101.52, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 0.09, "body_ms": 32.52, "exit_ms": 123.83, "total_ms": 156.44, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "transaction", "entered": true, "enter_ms": 6.99, "body_ms": 33.63, "exit_ms": 108.71, "total_ms": 149.33, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 0.07, "body_ms": 87.29, "exit_ms": 27.08, "total_ms": 114.44, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "transaction", "entered": true, "enter_ms": 1.45, "body_ms": 22.74, "exit_ms": 83.45, "total_ms": 107.65, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "pool", "entered": true, "enter_ms": 0.14, "body_ms": 107.99, "exit_ms": 8.07, "total_ms": 116.21, "error": null}
+rabbitmq-1   | 2026-12-09 14:11:53.281114+00:00 [info] <0.244.0> ra: meta data store initialised for system quorum_queues. 0 record(s) recovered[0m
+worker-4     |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+worker-4     |   File "/usr/local/lib/python3.12/site-packages/aio_pika/robust_connection.py", line 334, in connect_robust
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "transaction", "entered": true, "enter_ms": 35.98, "body_ms": 118.59, "exit_ms": 30.3, "total_ms": 184.88, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "pool", "entered": true, "enter_ms": 445.88, "body_ms": 100.25, "exit_ms": 70.24, "total_ms": 616.37, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "transaction", "entered": true, "enter_ms": 18.57, "body_ms": 49.35, "exit_ms": 63.49, "total_ms": 131.41, "error": null}
+worker-2     | INFO:worker:worker=1b2336d2e60e last 10s: {'sent': 461, 'delivery_attempts': 503, 'retry': 43}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "pool", "entered": true, "enter_ms": 0.33, "body_ms": 57.24, "exit_ms": 44.74, "total_ms": 102.31, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "pool", "entered": true, "enter_ms": 1.63, "body_ms": 93.91, "exit_ms": 35.21, "total_ms": 130.75, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "pool", "entered": true, "enter_ms": 0.09, "body_ms": 53.43, "exit_ms": 47.06, "total_ms": 100.58, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "transaction", "entered": true, "enter_ms": 21.91, "body_ms": 66.98, "exit_ms": 30.23, "total_ms": 119.12, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "pool", "entered": true, "enter_ms": 0.11, "body_ms": 76.14, "exit_ms": 43.25, "total_ms": 119.49, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "transaction", "entered": true, "enter_ms": 67.58, "body_ms": 22.0, "exit_ms": 15.87, "total_ms": 105.45, "error": null}
+worker-5     | Traceback (most recent call last):
+worker-5     |   File "/app/worker.py", line 334, in main
+publisher-1  |   File "/usr/local/lib/python3.12/asyncio/selector_events.py", line 651, in sock_connect
+publisher-1  |     return await fut
+worker-1     |   File "/usr/local/lib/python3.12/asyncio/base_events.py", line 1010, in _connect_sock
+worker-1     |     await self.sock_connect(sock, address)
+worker-1     |   File "/usr/local/lib/python3.12/asyncio/selector_events.py", line 651, in sock_connect
+postgres-1   | Success. You can now start the database server using:
+postgres-1   | 
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "pool", "entered": true, "enter_ms": 0.28, "body_ms": 67.63, "exit_ms": 39.98, "total_ms": 107.89, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "transaction", "entered": true, "enter_ms": 8.15, "body_ms": 82.46, "exit_ms": 24.65, "total_ms": 115.25, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "transaction", "entered": true, "enter_ms": 7.04, "body_ms": 27.78, "exit_ms": 127.79, "total_ms": 162.6, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "pool", "entered": true, "enter_ms": 0.09, "body_ms": 90.52, "exit_ms": 18.54, "total_ms": 109.15, "error": null}
+worker-5     |     connection = await aio_pika.connect_robust(os.environ["AMQP_URL"], timeout=5)
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "transaction", "entered": true, "enter_ms": 8.55, "body_ms": 45.75, "exit_ms": 48.03, "total_ms": 102.33, "error": null}
+worker-2     | INFO:worker:worker=1b2336d2e60e last 10s: {'sent': 316, 'delivery_attempts': 361, 'retry': 45}
+worker-1     |     return await fut
+worker-1     |            ^^^^^^^^^
+worker-1     |   File "/usr/local/lib/python3.12/asyncio/selector_events.py", line 691, in _sock_connect_cb
+worker-2     | INFO:worker:worker=1b2336d2e60e last 10s: {'sent': 207, 'delivery_attempts': 230, 'retry': 26}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "pool", "entered": true, "enter_ms": 0.11, "body_ms": 101.9, "exit_ms": 20.21, "total_ms": 122.22, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "pool", "entered": true, "enter_ms": 0.1, "body_ms": 45.15, "exit_ms": 57.5, "total_ms": 102.75, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "transaction", "entered": true, "enter_ms": 11.82, "body_ms": 15.87, "exit_ms": 76.59, "total_ms": 104.28, "error": null}
+worker-5     |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+worker-5     |   File "/usr/local/lib/python3.12/site-packages/aio_pika/robust_connection.py", line 334, in connect_robust
+worker-5     |     await connection.connect(timeout=timeout)
+worker-5     |   File "/usr/local/lib/python3.12/site-packages/aio_pika/robust_connection.py", line 180, in connect
+worker-5     |     await self.__fail_fast_future
+worker-5     |   File "/usr/local/lib/python3.12/site-packages/aio_pika/robust_connection.py", line 135, in __connection_factory
+worker-5     |     await Connection.connect(self, self.__connect_timeout)
+worker-5     |   File "/usr/local/lib/python3.12/site-packages/aio_pika/connection.py", line 125, in connect
+worker-5     |     self.transport = await UnderlayConnection.connect(
+worker-5     |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+worker-5     |   File "/usr/local/lib/python3.12/site-packages/aio_pika/abc.py", line 679, in connect
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 111.26, "exit_ms": 68.57, "total_ms": 179.92, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "transaction", "entered": true, "enter_ms": 62.4, "body_ms": 34.6, "exit_ms": 33.45, "total_ms": 130.45, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "transaction", "entered": true, "enter_ms": 11.89, "body_ms": 22.73, "exit_ms": 68.37, "total_ms": 102.99, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "transaction", "entered": true, "enter_ms": 1.52, "body_ms": 22.91, "exit_ms": 95.54, "total_ms": 119.97, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 0.06, "body_ms": 226.24, "exit_ms": 28.03, "total_ms": 254.33, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "transaction", "entered": true, "enter_ms": 31.09, "body_ms": 38.52, "exit_ms": 50.93, "total_ms": 120.54, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 89.73, "exit_ms": 58.95, "total_ms": 148.76, "error": null}
+worker-2     | INFO:worker:worker=1b2336d2e60e last 10s: {'sent': 3, 'delivery_attempts': 2}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "pool", "entered": true, "enter_ms": 0.09, "body_ms": 167.66, "exit_ms": 48.75, "total_ms": 216.51, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "transaction", "entered": true, "enter_ms": 55.49, "body_ms": 29.78, "exit_ms": 20.68, "total_ms": 105.94, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 61.73, "exit_ms": 39.88, "total_ms": 101.7, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "transaction", "entered": true, "enter_ms": 46.78, "body_ms": 25.56, "exit_ms": 28.88, "total_ms": 101.21, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "pool", "entered": true, "enter_ms": 0.23, "body_ms": 74.87, "exit_ms": 37.95, "total_ms": 113.06, "error": null}
+publisher-1  |            ^^^^^^^^^
+worker-4     |     await connection.connect(timeout=timeout)
+publisher-1  |   File "/usr/local/lib/python3.12/asyncio/selector_events.py", line 691, in _sock_connect_cb
+worker-4     |   File "/usr/local/lib/python3.12/site-packages/aio_pika/robust_connection.py", line 180, in connect
+publisher-1  |     raise OSError(err, f'Connect call failed {address}')
+publisher-1  | ConnectionRefusedError: [Errno 111] Connect call failed ('192.168.16.2', 5672)
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "transaction", "entered": true, "enter_ms": 4.37, "body_ms": 29.57, "exit_ms": 74.79, "total_ms": 108.72, "error": null}
+worker-5     |     connection = await cls.make_connection(
+worker-5     |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+worker-5     |   File "/usr/local/lib/python3.12/site-packages/aio_pika/abc.py", line 667, in make_connection
+worker-4     |     await self.__fail_fast_future
+worker-4     |   File "/usr/local/lib/python3.12/site-packages/aio_pika/robust_connection.py", line 135, in __connection_factory
+worker-4     |     await Connection.connect(self, self.__connect_timeout)
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "pool", "entered": true, "enter_ms": 0.09, "body_ms": 50.29, "exit_ms": 49.73, "total_ms": 100.11, "error": null}
+publisher-1  | 
+publisher-1  | The above exception was the direct cause of the following exception:
+rabbitmq-1   | 2026-12-09 14:11:53.281636+00:00 [info] <0.247.0> segment_writer: upgrading segment file names to new format in dirctory /var/lib/rabbitmq/mnesia/rabbit@rabbitmq/quorum/rabbit@rabbitmq[0m
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "pool", "entered": true, "enter_ms": 0.07, "body_ms": 109.82, "exit_ms": 165.8, "total_ms": 275.7, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "transaction", "entered": true, "enter_ms": 22.08, "body_ms": 44.72, "exit_ms": 37.74, "total_ms": 104.55, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 96.79, "exit_ms": 36.99, "total_ms": 133.85, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "transaction", "entered": true, "enter_ms": 0.94, "body_ms": 5.74, "exit_ms": 134.82, "total_ms": 141.49, "error": null}
+worker-4     |   File "/usr/local/lib/python3.12/site-packages/aio_pika/connection.py", line 125, in connect
+worker-4     |     self.transport = await UnderlayConnection.connect(
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "transaction", "entered": true, "enter_ms": 26.92, "body_ms": 53.24, "exit_ms": 37.43, "total_ms": 117.59, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 227.51, "body_ms": 54.17, "exit_ms": 41.28, "total_ms": 322.96, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 0.11, "body_ms": 52.4, "exit_ms": 64.57, "total_ms": 117.08, "error": null}
+publisher-1  | 
+rabbitmq-1   | [38;5;87m2026-12-09 14:11:53.286856+00:00 [notice] <0.249.0> WAL: ra_log_wal init, mem-tables table name: ra_log_open_mem_tables[0m
+publisher-1  | Traceback (most recent call last):
+worker-1     |     raise OSError(err, f'Connect call failed {address}')
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "pool", "entered": true, "enter_ms": 0.07, "body_ms": 83.66, "exit_ms": 34.88, "total_ms": 118.61, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "transaction", "entered": true, "enter_ms": 11.93, "body_ms": 114.25, "exit_ms": 20.65, "total_ms": 146.83, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "pool", "entered": true, "enter_ms": 0.12, "body_ms": 76.1, "exit_ms": 28.33, "total_ms": 104.55, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "transaction", "entered": true, "enter_ms": 28.82, "body_ms": 48.24, "exit_ms": 26.08, "total_ms": 103.13, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 91.47, "exit_ms": 28.4, "total_ms": 119.95, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "pool", "entered": true, "enter_ms": 0.09, "body_ms": 92.23, "exit_ms": 8.24, "total_ms": 100.56, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "transaction", "entered": true, "enter_ms": 3.52, "body_ms": 83.05, "exit_ms": 38.17, "total_ms": 124.74, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "pool", "entered": true, "enter_ms": 0.07, "body_ms": 82.26, "exit_ms": 21.33, "total_ms": 103.66, "error": null}
+publisher-1  |   File "/app/publisher.py", line 96, in main
+publisher-1  |     connection = await aio_pika.connect_robust(os.environ["AMQP_URL"], timeout=5)
+publisher-1  |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+publisher-1  |   File "/usr/local/lib/python3.12/site-packages/aio_pika/robust_connection.py", line 334, in connect_robust
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "transaction", "entered": true, "enter_ms": 11.55, "body_ms": 58.65, "exit_ms": 43.24, "total_ms": 113.43, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 70.62, "exit_ms": 33.04, "total_ms": 103.74, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "transaction", "entered": true, "enter_ms": 3.48, "body_ms": 56.64, "exit_ms": 52.89, "total_ms": 113.01, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "transaction", "entered": true, "enter_ms": 14.73, "body_ms": 35.34, "exit_ms": 104.13, "total_ms": 154.2, "error": null}
+rabbitmq-1   | 2026-12-09 14:11:53.292256+00:00 [info] <0.251.0> ra_system_recover: ra system 'quorum_queues' server recovery strategy rabbit_quorum_queue:system_recover[0m
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "transaction", "entered": true, "enter_ms": 12.16, "body_ms": 5.16, "exit_ms": 84.66, "total_ms": 101.98, "error": null}
+rabbitmq-1   | 2026-12-09 14:11:53.292433+00:00 [info] <0.251.0> [rabbit_quorum_queue:system_recover/1] rabbit not booted, skipping queue recovery[0m
+rabbitmq-1   | 2026-12-09 14:11:53.292903+00:00 [info] <0.216.0> ra: starting system coordination[0m
+rabbitmq-1   | 2026-12-09 14:11:53.292989+00:00 [info] <0.216.0> starting Ra system: coordination in directory: /var/lib/rabbitmq/mnesia/rabbit@rabbitmq/coordination/rabbit@rabbitmq[0m
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "transaction", "entered": true, "enter_ms": 7.19, "body_ms": 44.76, "exit_ms": 82.24, "total_ms": 134.19, "error": null}
+rabbitmq-1   | [38;5;87m2026-12-09 14:11:53.669200+00:00 [notice] <0.253.0> RabbitMQ metadata store: candidate -> leader in term: 1 machine version: 1, last applied 0[0m
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "pool", "entered": true, "enter_ms": 0.06, "body_ms": 100.18, "exit_ms": 60.72, "total_ms": 160.96, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 84.95, "exit_ms": 142.54, "total_ms": 227.57, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "transaction", "entered": true, "enter_ms": 24.07, "body_ms": 45.97, "exit_ms": 38.03, "total_ms": 108.07, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "transaction", "entered": true, "enter_ms": 0.6, "body_ms": 78.34, "exit_ms": 44.54, "total_ms": 123.48, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "pool", "entered": true, "enter_ms": 0.07, "body_ms": 123.79, "exit_ms": 2.41, "total_ms": 126.28, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 37.53, "exit_ms": 64.74, "total_ms": 102.34, "error": null}
+worker-4     |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+worker-4     |   File "/usr/local/lib/python3.12/site-packages/aio_pika/abc.py", line 679, in connect
+worker-1     | ConnectionRefusedError: [Errno 111] Connect call failed ('192.168.16.2', 5672)
+worker-1     | 
+worker-5     |     connection: aiormq.abc.AbstractConnection = await asyncio.wait_for(
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 0.07, "body_ms": 98.28, "exit_ms": 22.96, "total_ms": 121.31, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "transaction", "entered": true, "enter_ms": 30.51, "body_ms": 62.79, "exit_ms": 15.8, "total_ms": 109.1, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 0.07, "body_ms": 85.2, "exit_ms": 18.05, "total_ms": 103.33, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "transaction", "entered": true, "enter_ms": 0.46, "body_ms": 1.73, "exit_ms": 99.09, "total_ms": 101.28, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "pool", "entered": true, "enter_ms": 0.07, "body_ms": 102.23, "exit_ms": 11.64, "total_ms": 113.94, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 99.16, "exit_ms": 3.32, "total_ms": 102.55, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "transaction", "entered": true, "enter_ms": 9.91, "body_ms": 42.57, "exit_ms": 59.09, "total_ms": 111.56, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 0.11, "body_ms": 111.89, "exit_ms": 12.38, "total_ms": 124.38, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "transaction", "entered": true, "enter_ms": 29.56, "body_ms": 67.33, "exit_ms": 32.32, "total_ms": 129.21, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 69.63, "exit_ms": 50.35, "total_ms": 120.06, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "transaction", "entered": true, "enter_ms": 21.46, "body_ms": 49.95, "exit_ms": 40.23, "total_ms": 111.64, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "transaction", "entered": true, "enter_ms": 5.4, "body_ms": 7.11, "exit_ms": 139.26, "total_ms": 151.76, "error": null}
+worker-4     |     connection = await cls.make_connection(
+worker-4     |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+rabbitmq-1   | 2026-12-09 14:11:54.128737+00:00 [info] <0.216.0> [0m
+rabbitmq-1   | 2026-12-09 14:11:54.128737+00:00 [info] <0.216.0>  Starting RabbitMQ 4.1.0 on Erlang 27.3.4 [jit][0m
+rabbitmq-1   | 2026-12-09 14:11:54.128737+00:00 [info] <0.216.0>  Copyright (c) 2007-2025 Broadcom Inc and/or its subsidiaries[0m
+publisher-1  |     await connection.connect(timeout=timeout)
+rabbitmq-1   | 2026-12-09 14:11:54.128737+00:00 [info] <0.216.0>  Licensed under the MPL 2.0. Website: https://rabbitmq.com[0m
+worker-5     |                                                 ^^^^^^^^^^^^^^^^^^^^^^^
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 83.59, "exit_ms": 59.3, "total_ms": 142.97, "error": null}
+worker-5     |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+worker-5     |     return await fut
+worker-5     |            ^^^^^^^^^
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 76.28, "exit_ms": 31.19, "total_ms": 107.55, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "transaction", "entered": true, "enter_ms": 12.68, "body_ms": 40.23, "exit_ms": 62.41, "total_ms": 115.33, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 0.14, "body_ms": 29.46, "exit_ms": 87.13, "total_ms": 116.72, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "transaction", "entered": true, "enter_ms": 0.63, "body_ms": 15.0, "exit_ms": 85.77, "total_ms": 101.4, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 0.06, "body_ms": 92.39, "exit_ms": 10.26, "total_ms": 102.71, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "transaction", "entered": true, "enter_ms": 38.87, "body_ms": 54.91, "exit_ms": 29.33, "total_ms": 123.11, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "pool", "entered": true, "enter_ms": 3.18, "body_ms": 90.58, "exit_ms": 35.44, "total_ms": 129.19, "error": null}
+postgres-1   |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+postgres-1   | 
+postgres-1   | waiting for server to start....2026-12-09 14:11:47.919 UTC [47] LOG:  starting PostgreSQL 17.6 (Debian 17.6-2.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+postgres-1   | 2026-12-09 14:11:47.922 UTC [47] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+worker-1     | The above exception was the direct cause of the following exception:
+worker-1     | 
+worker-1     | Traceback (most recent call last):
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 0.37, "body_ms": 70.59, "exit_ms": 33.88, "total_ms": 104.84, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "transaction", "entered": true, "enter_ms": 0.41, "body_ms": 64.65, "exit_ms": 46.09, "total_ms": 111.15, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 0.07, "body_ms": 49.63, "exit_ms": 51.06, "total_ms": 100.76, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "transaction", "entered": true, "enter_ms": 5.08, "body_ms": 29.83, "exit_ms": 75.54, "total_ms": 110.44, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 0.06, "body_ms": 83.29, "exit_ms": 38.14, "total_ms": 121.49, "error": null}
+publisher-1  |   File "/usr/local/lib/python3.12/site-packages/aio_pika/robust_connection.py", line 180, in connect
+publisher-1  |     await self.__fail_fast_future
+publisher-1  |   File "/usr/local/lib/python3.12/site-packages/aio_pika/robust_connection.py", line 135, in __connection_factory
+publisher-1  |     await Connection.connect(self, self.__connect_timeout)
+worker-1     |   File "/app/worker.py", line 334, in main
+worker-1     |     connection = await aio_pika.connect_robust(os.environ["AMQP_URL"], timeout=5)
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "transaction", "entered": true, "enter_ms": 7.38, "body_ms": 55.25, "exit_ms": 42.79, "total_ms": 105.42, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "transaction", "entered": true, "enter_ms": 0.9, "body_ms": 15.37, "exit_ms": 93.49, "total_ms": 109.77, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 110.02, "exit_ms": 5.4, "total_ms": 115.49, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "pool", "entered": true, "enter_ms": 0.47, "body_ms": 93.26, "exit_ms": 7.34, "total_ms": 101.07, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "transaction", "entered": true, "enter_ms": 33.57, "body_ms": 47.85, "exit_ms": 23.74, "total_ms": 105.16, "error": null}
+rabbitmq-1   | 
+rabbitmq-1   |   ##  ##      RabbitMQ 4.1.0
+worker-4     |   File "/usr/local/lib/python3.12/site-packages/aio_pika/abc.py", line 667, in make_connection
+worker-1     |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+worker-1     |   File "/usr/local/lib/python3.12/site-packages/aio_pika/robust_connection.py", line 334, in connect_robust
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "transaction", "entered": true, "enter_ms": 6.58, "body_ms": 42.3, "exit_ms": 66.55, "total_ms": 115.43, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "transaction", "entered": true, "enter_ms": 7.64, "body_ms": 23.5, "exit_ms": 75.85, "total_ms": 106.99, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "transaction", "entered": true, "enter_ms": 22.67, "body_ms": 59.36, "exit_ms": 20.58, "total_ms": 102.61, "error": null}
+postgres-1   | 2026-12-09 14:11:47.929 UTC [50] LOG:  database system was shut down at 2026-12-09 14:11:47 UTC
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "pool", "entered": true, "enter_ms": 0.57, "body_ms": 102.91, "exit_ms": 2.73, "total_ms": 106.21, "error": null}
+postgres-1   | 2026-12-09 14:11:47.938 UTC [47] LOG:  database system is ready to accept connections
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 95.12, "exit_ms": 35.26, "total_ms": 130.46, "error": null}
+postgres-1   |  done
+postgres-1   | server started
+postgres-1   | CREATE DATABASE
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "transaction", "entered": true, "enter_ms": 2.25, "body_ms": 41.47, "exit_ms": 68.11, "total_ms": 111.82, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 77.29, "exit_ms": 22.78, "total_ms": 100.15, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 82.57, "exit_ms": 30.82, "total_ms": 113.47, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "pool", "entered": true, "enter_ms": 0.09, "body_ms": 93.05, "exit_ms": 27.15, "total_ms": 120.3, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "transaction", "entered": true, "enter_ms": 1.97, "body_ms": 7.29, "exit_ms": 90.91, "total_ms": 100.17, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "transaction", "entered": true, "enter_ms": 47.09, "body_ms": 37.16, "exit_ms": 26.47, "total_ms": 110.72, "error": null}
+rabbitmq-1   |   ##  ##
+rabbitmq-1   |   ##########  Copyright (c) 2007-2025 Broadcom Inc and/or its subsidiaries
+rabbitmq-1   |   ######  ##
+worker-1     |     await connection.connect(timeout=timeout)
+worker-1     |   File "/usr/local/lib/python3.12/site-packages/aio_pika/robust_connection.py", line 180, in connect
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 2.02, "body_ms": 107.63, "exit_ms": 11.7, "total_ms": 121.36, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "transaction", "entered": true, "enter_ms": 21.08, "body_ms": 23.83, "exit_ms": 59.17, "total_ms": 104.07, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 0.09, "body_ms": 104.34, "exit_ms": 81.18, "total_ms": 185.61, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 0.06, "body_ms": 45.1, "exit_ms": 62.32, "total_ms": 107.48, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "transaction", "entered": true, "enter_ms": 13.96, "body_ms": 50.85, "exit_ms": 46.99, "total_ms": 111.8, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 24.47, "body_ms": 87.49, "exit_ms": 40.52, "total_ms": 152.48, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 0.11, "body_ms": 100.0, "exit_ms": 5.4, "total_ms": 105.5, "error": null}
+worker-5     |   File "/usr/local/lib/python3.12/site-packages/aiormq/connection.py", line 920, in connect
+worker-5     |     await connection.connect(client_properties or {})
+worker-5     |   File "/usr/local/lib/python3.12/site-packages/aiormq/base.py", line 164, in wrap
+worker-5     |     return await self.create_task(func(self, *args, **kwargs))
+worker-5     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+worker-5     |   File "/usr/local/lib/python3.12/site-packages/aiormq/abc.py", line 44, in __inner
+publisher-1  |   File "/usr/local/lib/python3.12/site-packages/aio_pika/connection.py", line 125, in connect
+publisher-1  |     self.transport = await UnderlayConnection.connect(
+publisher-1  |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+publisher-1  |   File "/usr/local/lib/python3.12/site-packages/aio_pika/abc.py", line 679, in connect
+publisher-1  |     connection = await cls.make_connection(
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 0.07, "body_ms": 78.58, "exit_ms": 22.79, "total_ms": 101.44, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "transaction", "entered": true, "enter_ms": 87.35, "body_ms": 38.55, "exit_ms": 46.18, "total_ms": 172.09, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 0.07, "body_ms": 93.87, "exit_ms": 44.76, "total_ms": 138.7, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 0.07, "body_ms": 83.82, "exit_ms": 28.91, "total_ms": 112.8, "error": null}
+worker-4     |     connection: aiormq.abc.AbstractConnection = await asyncio.wait_for(
+worker-4     |                                                 ^^^^^^^^^^^^^^^^^^^^^^^
+worker-4     |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+worker-4     |     return await fut
+publisher-1  |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+publisher-1  |   File "/usr/local/lib/python3.12/site-packages/aio_pika/abc.py", line 667, in make_connection
+publisher-1  |     connection: aiormq.abc.AbstractConnection = await asyncio.wait_for(
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "transaction", "entered": true, "enter_ms": 15.2, "body_ms": 70.55, "exit_ms": 38.93, "total_ms": 124.68, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "transaction", "entered": true, "enter_ms": 20.62, "body_ms": 60.78, "exit_ms": 29.65, "total_ms": 111.04, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "transaction", "entered": true, "enter_ms": 2.15, "body_ms": 13.76, "exit_ms": 110.57, "total_ms": 126.48, "error": null}
+worker-5     |     return await self.task
+worker-5     |            ^^^^^^^^^^^^^^^
+worker-5     |   File "/usr/local/lib/python3.12/site-packages/aiormq/connection.py", line 464, in connect
+worker-1     |     await self.__fail_fast_future
+worker-1     |   File "/usr/local/lib/python3.12/site-packages/aio_pika/robust_connection.py", line 135, in __connection_factory
+worker-1     |     await Connection.connect(self, self.__connect_timeout)
+worker-1     |   File "/usr/local/lib/python3.12/site-packages/aio_pika/connection.py", line 125, in connect
+publisher-1  |                                                 ^^^^^^^^^^^^^^^^^^^^^^^
+publisher-1  |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "pool", "entered": true, "enter_ms": 0.07, "body_ms": 17.03, "exit_ms": 123.34, "total_ms": 140.43, "error": null}
+postgres-1   | 
+postgres-1   | 
+worker-4     |            ^^^^^^^^^
+worker-4     |   File "/usr/local/lib/python3.12/site-packages/aiormq/connection.py", line 920, in connect
+worker-4     |     await connection.connect(client_properties or {})
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "transaction", "entered": true, "enter_ms": 1.54, "body_ms": 42.57, "exit_ms": 68.93, "total_ms": 113.04, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 82.68, "exit_ms": 21.71, "total_ms": 104.46, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "transaction", "entered": true, "enter_ms": 17.56, "body_ms": 89.04, "exit_ms": 46.7, "total_ms": 153.29, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "transaction", "entered": true, "enter_ms": 30.69, "body_ms": 33.26, "exit_ms": 39.55, "total_ms": 103.49, "error": null}
+postgres-1   | /usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/001-schema.sql
+worker-5     |     raise AMQPConnectionError(*e.args) from e
+worker-4     |   File "/usr/local/lib/python3.12/site-packages/aiormq/base.py", line 164, in wrap
+worker-4     |     return await self.create_task(func(self, *args, **kwargs))
+worker-4     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+worker-4     |   File "/usr/local/lib/python3.12/site-packages/aiormq/abc.py", line 44, in __inner
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 0.11, "body_ms": 124.96, "exit_ms": 11.48, "total_ms": 136.54, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "pool", "entered": true, "enter_ms": 0.09, "body_ms": 88.24, "exit_ms": 41.73, "total_ms": 130.06, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "pool", "entered": true, "enter_ms": 0.1, "body_ms": 81.84, "exit_ms": 20.55, "total_ms": 102.49, "error": null}
+publisher-1  |     return await fut
+publisher-1  |            ^^^^^^^^^
+publisher-1  |   File "/usr/local/lib/python3.12/site-packages/aiormq/connection.py", line 920, in connect
+postgres-1   | CREATE TABLE
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 134.94, "exit_ms": 51.84, "total_ms": 186.86, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "pool", "entered": true, "enter_ms": 0.14, "body_ms": 96.5, "exit_ms": 23.43, "total_ms": 120.06, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "pool", "entered": true, "enter_ms": 0.1, "body_ms": 62.94, "exit_ms": 37.19, "total_ms": 100.22, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 86.53, "exit_ms": 16.69, "total_ms": 103.3, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "transaction", "entered": true, "enter_ms": 1.34, "body_ms": 56.19, "exit_ms": 56.86, "total_ms": 114.38, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 0.07, "body_ms": 86.31, "exit_ms": 31.75, "total_ms": 118.13, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 0.16, "body_ms": 92.2, "exit_ms": 10.24, "total_ms": 102.6, "error": null}
+publisher-1  |     await connection.connect(client_properties or {})
+publisher-1  |   File "/usr/local/lib/python3.12/site-packages/aiormq/base.py", line 164, in wrap
+publisher-1  |     return await self.create_task(func(self, *args, **kwargs))
+postgres-1   | CREATE INDEX
+postgres-1   | CREATE TABLE
+postgres-1   | CREATE INDEX
+rabbitmq-1   |   ##########  Licensed under the MPL 2.0. Website: https://rabbitmq.com
+rabbitmq-1   | 
+rabbitmq-1   |   Erlang:      27.3.4 [jit]
+rabbitmq-1   |   TLS Library: OpenSSL - OpenSSL 3.3.3 11 Feb 2025
+worker-1     |     self.transport = await UnderlayConnection.connect(
+publisher-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+publisher-1  |   File "/usr/local/lib/python3.12/site-packages/aiormq/abc.py", line 44, in __inner
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "transaction", "entered": true, "enter_ms": 25.31, "body_ms": 41.63, "exit_ms": 41.17, "total_ms": 108.11, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "pool", "entered": true, "enter_ms": 35.87, "body_ms": 69.85, "exit_ms": 27.24, "total_ms": 132.95, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "transaction", "entered": true, "enter_ms": 9.49, "body_ms": 38.86, "exit_ms": 67.83, "total_ms": 116.17, "error": null}
+postgres-1   | 
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "transaction", "entered": true, "enter_ms": 23.32, "body_ms": 11.47, "exit_ms": 78.58, "total_ms": 113.37, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 80.13, "exit_ms": 36.67, "total_ms": 116.88, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "transaction", "entered": true, "enter_ms": 34.03, "body_ms": 92.45, "exit_ms": 28.94, "total_ms": 155.43, "error": null}
+worker-5     | aiormq.exceptions.AMQPConnectionError: [Errno 111] Connect call failed ('192.168.16.2', 5672)
+worker-5     | INFO:worker:Worker cf04ddaf29ab consuming ['email', 'sms', 'push'] (prefetch=4, concurrency=5, max attempts=4)
+api-3        | WARNING:api:DB_TIMING {"instance": "db4f1c861ba6", "stage": "transaction", "entered": true, "enter_ms": 4.51, "body_ms": 20.29, "exit_ms": 86.9, "total_ms": 111.7, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 212.13, "exit_ms": 57.62, "total_ms": 269.83, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "transaction", "entered": true, "enter_ms": 20.76, "body_ms": 48.82, "exit_ms": 32.55, "total_ms": 102.14, "error": null}
+worker-4     |     return await self.task
+worker-4     |            ^^^^^^^^^^^^^^^
+worker-4     |   File "/usr/local/lib/python3.12/site-packages/aiormq/connection.py", line 464, in connect
+worker-4     |     raise AMQPConnectionError(*e.args) from e
+worker-4     | aiormq.exceptions.AMQPConnectionError: [Errno 111] Connect call failed ('192.168.16.2', 5672)
+rabbitmq-1   |   Release series support status: see https://www.rabbitmq.com/release-information
+rabbitmq-1   | 
+rabbitmq-1   |   Doc guides:  https://www.rabbitmq.com/docs
+rabbitmq-1   |   Support:     https://www.rabbitmq.com/docs/contact
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 76.22, "exit_ms": 50.3, "total_ms": 126.6, "error": null}
+rabbitmq-1   |   Tutorials:   https://www.rabbitmq.com/tutorials
+worker-4     | INFO:worker:Worker 84e2a312b4b5 consuming ['email', 'sms', 'push'] (prefetch=4, concurrency=5, max attempts=4)
+rabbitmq-1   |   Monitoring:  https://www.rabbitmq.com/docs/monitoring
+worker-1     |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+worker-1     |   File "/usr/local/lib/python3.12/site-packages/aio_pika/abc.py", line 679, in connect
+worker-1     |     connection = await cls.make_connection(
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "transaction", "entered": true, "enter_ms": 10.09, "body_ms": 47.71, "exit_ms": 47.42, "total_ms": 105.21, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 75.0, "exit_ms": 31.41, "total_ms": 106.48, "error": null}
+worker-5     | INFO:worker:worker=cf04ddaf29ab last 10s: {'delivery_attempts': 414, 'sent': 387, 'retry': 23}
+worker-5     | INFO:worker:worker=cf04ddaf29ab last 10s: {'delivery_attempts': 545, 'sent': 522, 'retry': 22}
+worker-5     | INFO:worker:worker=cf04ddaf29ab last 10s: {'sent': 592, 'delivery_attempts': 626, 'retry': 35}
+worker-5     | INFO:worker:worker=cf04ddaf29ab last 10s: {'delivery_attempts': 551, 'sent': 519, 'retry': 33}
+rabbitmq-1   |   Upgrading:   https://www.rabbitmq.com/docs/upgrade
+rabbitmq-1   | 
+rabbitmq-1   |   Logs: <stdout>
+rabbitmq-1   | 
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "pool", "entered": true, "enter_ms": 0.21, "body_ms": 72.78, "exit_ms": 28.9, "total_ms": 101.89, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "transaction", "entered": true, "enter_ms": 2.19, "body_ms": 2.2, "exit_ms": 98.45, "total_ms": 102.83, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "pool", "entered": true, "enter_ms": 0.07, "body_ms": 69.83, "exit_ms": 31.05, "total_ms": 100.95, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "transaction", "entered": true, "enter_ms": 63.74, "body_ms": 19.79, "exit_ms": 23.58, "total_ms": 107.1, "error": null}
+worker-5     | INFO:worker:worker=cf04ddaf29ab last 10s: {'delivery_attempts': 600, 'sent': 562, 'retry': 37}
+worker-5     | INFO:worker:worker=cf04ddaf29ab last 10s: {'delivery_attempts': 548, 'sent': 516, 'retry': 31}
+worker-5     | INFO:worker:worker=cf04ddaf29ab last 10s: {'sent': 548, 'delivery_attempts': 573, 'retry': 26}
+worker-5     | INFO:worker:worker=cf04ddaf29ab last 10s: {'delivery_attempts': 537, 'sent': 512, 'retry': 25}
+worker-5     | INFO:worker:worker=cf04ddaf29ab last 10s: {'retry': 27, 'sent': 593, 'delivery_attempts': 620}
+rabbitmq-1   |   Config file(s): /etc/rabbitmq/conf.d/10-defaults.conf
+rabbitmq-1   | 
+rabbitmq-1   |   Starting broker...2026-12-09 14:11:54.131357+00:00 [info] <0.216.0> [0m
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "pool", "entered": true, "enter_ms": 0.11, "body_ms": 72.41, "exit_ms": 47.2, "total_ms": 119.72, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "transaction", "entered": true, "enter_ms": 2.29, "body_ms": 63.09, "exit_ms": 157.45, "total_ms": 222.83, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "pool", "entered": true, "enter_ms": 0.1, "body_ms": 87.45, "exit_ms": 44.39, "total_ms": 131.94, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "transaction", "entered": true, "enter_ms": 47.75, "body_ms": 50.14, "exit_ms": 43.53, "total_ms": 141.41, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "pool", "entered": true, "enter_ms": 0.12, "body_ms": 176.21, "exit_ms": 82.05, "total_ms": 258.38, "error": null}
+postgres-1   | 
+worker-4     | INFO:worker:worker=84e2a312b4b5 last 10s: {'delivery_attempts': 393, 'sent': 366, 'retry': 22}
+worker-4     | INFO:worker:worker=84e2a312b4b5 last 10s: {'sent': 512, 'delivery_attempts': 538, 'retry': 27}
+worker-4     | INFO:worker:worker=84e2a312b4b5 last 10s: {'sent': 613, 'delivery_attempts': 638, 'retry': 27}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "transaction", "entered": true, "enter_ms": 5.78, "body_ms": 56.8, "exit_ms": 48.78, "total_ms": 111.37, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "pool", "entered": true, "enter_ms": 0.07, "body_ms": 111.69, "exit_ms": 15.51, "total_ms": 127.28, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "pool", "entered": true, "enter_ms": 0.21, "body_ms": 94.77, "exit_ms": 6.22, "total_ms": 101.21, "error": null}
+worker-1     |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+worker-1     |   File "/usr/local/lib/python3.12/site-packages/aio_pika/abc.py", line 667, in make_connection
+worker-1     |     connection: aiormq.abc.AbstractConnection = await asyncio.wait_for(
+worker-4     | INFO:worker:worker=84e2a312b4b5 last 10s: {'delivery_attempts': 545, 'sent': 521, 'retry': 22}
+worker-4     | INFO:worker:worker=84e2a312b4b5 last 10s: {'delivery_attempts': 603, 'sent': 573, 'retry': 31}
+worker-4     | INFO:worker:worker=84e2a312b4b5 last 10s: {'sent': 498, 'delivery_attempts': 530, 'retry': 30}
+worker-4     | INFO:worker:worker=84e2a312b4b5 last 10s: {'sent': 553, 'delivery_attempts': 583, 'retry': 30}
+worker-4     | INFO:worker:worker=84e2a312b4b5 last 10s: {'sent': 495, 'delivery_attempts': 519, 'retry': 25}
+worker-4     | INFO:worker:worker=84e2a312b4b5 last 10s: {'delivery_attempts': 609, 'sent': 581, 'retry': 29}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "transaction", "entered": true, "enter_ms": 20.34, "body_ms": 57.68, "exit_ms": 48.96, "total_ms": 126.98, "error": null}
+worker-5     | INFO:worker:worker=cf04ddaf29ab last 10s: {'delivery_attempts': 772, 'sent': 732, 'retry': 39}
+postgres-1   | waiting for server to shut down....2026-12-09 14:11:48.231 UTC [47] LOG:  received fast shutdown request
+worker-5     | INFO:worker:worker=cf04ddaf29ab last 10s: {'sent': 717, 'delivery_attempts': 772, 'retry': 56}
+worker-5     | INFO:worker:worker=cf04ddaf29ab last 10s: {'delivery_attempts': 671, 'sent': 636, 'retry': 36}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "transaction", "entered": true, "enter_ms": 49.83, "body_ms": 7.03, "exit_ms": 44.55, "total_ms": 101.41, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "transaction", "entered": true, "enter_ms": 0.84, "body_ms": 107.74, "exit_ms": 10.71, "total_ms": 119.28, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 15.46, "exit_ms": 108.63, "total_ms": 124.17, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "pool", "entered": true, "enter_ms": 0.09, "body_ms": 94.89, "exit_ms": 31.11, "total_ms": 126.08, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "transaction", "entered": true, "enter_ms": 3.25, "body_ms": 21.73, "exit_ms": 126.25, "total_ms": 151.22, "error": null}
+worker-1     |                                                 ^^^^^^^^^^^^^^^^^^^^^^^
+publisher-1  |     return await self.task
+worker-1     |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+worker-1     |     return await fut
+worker-1     |            ^^^^^^^^^
+worker-4     | INFO:worker:worker=84e2a312b4b5 last 10s: {'delivery_attempts': 778, 'sent': 745, 'retry': 31}
+worker-4     | INFO:worker:worker=84e2a312b4b5 last 10s: {'sent': 746, 'delivery_attempts': 778, 'retry': 32}
+worker-4     | INFO:worker:worker=84e2a312b4b5 last 10s: {'sent': 632, 'delivery_attempts': 672, 'retry': 41}
+rabbitmq-1   | 2026-12-09 14:11:54.131357+00:00 [info] <0.216.0>  node           : rabbit@rabbitmq[0m
+rabbitmq-1   | 2026-12-09 14:11:54.131357+00:00 [info] <0.216.0>  home dir       : /var/lib/rabbitmq[0m
+publisher-1  |            ^^^^^^^^^^^^^^^
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 72.55, "body_ms": 120.79, "exit_ms": 74.14, "total_ms": 267.47, "error": null}
+publisher-1  |   File "/usr/local/lib/python3.12/site-packages/aiormq/connection.py", line 464, in connect
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "transaction", "entered": true, "enter_ms": 15.04, "body_ms": 29.33, "exit_ms": 63.35, "total_ms": 107.72, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "pool", "entered": true, "enter_ms": 0.09, "body_ms": 78.14, "exit_ms": 77.71, "total_ms": 155.93, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "transaction", "entered": true, "enter_ms": 56.06, "body_ms": 56.61, "exit_ms": 34.78, "total_ms": 147.45, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "pool", "entered": true, "enter_ms": 21.96, "body_ms": 79.47, "exit_ms": 55.16, "total_ms": 156.59, "error": null}
+postgres-1   | 2026-12-09 14:11:48.235 UTC [47] LOG:  aborting any active transactions
+postgres-1   | 2026-12-09 14:11:48.237 UTC [47] LOG:  background worker "logical replication launcher" (PID 53) exited with exit code 1
+postgres-1   | 2026-12-09 14:11:48.238 UTC [48] LOG:  shutting down
+postgres-1   | 2026-12-09 14:11:48.240 UTC [48] LOG:  checkpoint starting: shutdown immediate
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "pool", "entered": true, "enter_ms": 24.31, "body_ms": 58.89, "exit_ms": 24.96, "total_ms": 108.17, "error": null}
+postgres-1   | 2026-12-09 14:11:48.379 UTC [48] LOG:  checkpoint complete: wrote 936 buffers (2.9%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.030 s, sync=0.098 s, total=0.141 s; sync files=315, longest=0.003 s, average=0.001 s; distance=4322 kB, estimate=4322 kB; lsn=0/191D9E8, redo lsn=0/191D9E8
+worker-1     |   File "/usr/local/lib/python3.12/site-packages/aiormq/connection.py", line 920, in connect
+worker-1     |     await connection.connect(client_properties or {})
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "transaction", "entered": true, "enter_ms": 16.26, "body_ms": 19.16, "exit_ms": 68.58, "total_ms": 104.0, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "443ce8b09e7b", "stage": "pool", "entered": true, "enter_ms": 0.14, "body_ms": 104.41, "exit_ms": 6.77, "total_ms": 111.32, "error": null}
+publisher-1  |     raise AMQPConnectionError(*e.args) from e
+publisher-1  | aiormq.exceptions.AMQPConnectionError: [Errno 111] Connect call failed ('192.168.16.2', 5672)
+worker-4     | INFO:worker:worker=84e2a312b4b5 last 10s: {'delivery_attempts': 513, 'sent': 457, 'retry': 56}
+worker-4     | INFO:worker:worker=84e2a312b4b5 last 10s: {'sent': 328, 'delivery_attempts': 364, 'retry': 36}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 90.54, "exit_ms": 16.03, "total_ms": 106.65, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "pool", "entered": true, "enter_ms": 0.07, "body_ms": 94.86, "exit_ms": 32.12, "total_ms": 127.05, "error": null}
+rabbitmq-1   | 2026-12-09 14:11:54.131357+00:00 [info] <0.216.0>  config file(s) : /etc/rabbitmq/conf.d/10-defaults.conf[0m
+rabbitmq-1   | 2026-12-09 14:11:54.131357+00:00 [info] <0.216.0>  cookie hash    : syUtrjw3Jp2gri/dVaFBnQ==[0m
+rabbitmq-1   | 2026-12-09 14:11:54.131357+00:00 [info] <0.216.0>  log(s)         : <stdout>[0m
+worker-5     | INFO:worker:worker=cf04ddaf29ab last 10s: {'delivery_attempts': 512, 'sent': 463, 'retry': 49}
+worker-4     | INFO:worker:worker=84e2a312b4b5 last 10s: {'sent': 247, 'delivery_attempts': 273, 'retry': 30}
+worker-4     | INFO:worker:worker=84e2a312b4b5 last 10s: {'delivery_attempts': 8, 'sent': 7, 'retry': 1}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 23.16, "body_ms": 53.17, "exit_ms": 36.93, "total_ms": 113.26, "error": null}
+worker-1     |   File "/usr/local/lib/python3.12/site-packages/aiormq/base.py", line 164, in wrap
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "transaction", "entered": true, "enter_ms": 15.0, "body_ms": 32.69, "exit_ms": 52.32, "total_ms": 100.01, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "transaction", "entered": true, "enter_ms": 2.41, "body_ms": 39.38, "exit_ms": 89.63, "total_ms": 131.42, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "pool", "entered": true, "enter_ms": 0.07, "body_ms": 52.91, "exit_ms": 55.35, "total_ms": 108.32, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "pool", "entered": true, "enter_ms": 0.09, "body_ms": 79.99, "exit_ms": 28.29, "total_ms": 108.37, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "transaction", "entered": true, "enter_ms": 3.86, "body_ms": 89.72, "exit_ms": 36.42, "total_ms": 130.01, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 73.56, "exit_ms": 38.59, "total_ms": 112.23, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "pool", "entered": true, "enter_ms": 0.07, "body_ms": 47.07, "exit_ms": 68.89, "total_ms": 116.03, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "transaction", "entered": true, "enter_ms": 48.04, "body_ms": 33.58, "exit_ms": 30.44, "total_ms": 112.06, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "pool", "entered": true, "enter_ms": 0.07, "body_ms": 112.39, "exit_ms": 19.38, "total_ms": 131.84, "error": null}
+postgres-1   | 2026-12-09 14:11:48.395 UTC [47] LOG:  database system is shut down
+postgres-1   |  done
+postgres-1   | server stopped
+postgres-1   | 
+worker-1     |     return await self.create_task(func(self, *args, **kwargs))
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "pool", "entered": true, "enter_ms": 0.09, "body_ms": 19.07, "exit_ms": 86.46, "total_ms": 105.62, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "transaction", "entered": true, "enter_ms": 84.72, "body_ms": 18.62, "exit_ms": 24.34, "total_ms": 127.69, "error": null}
+worker-5     | INFO:worker:worker=cf04ddaf29ab last 10s: {'delivery_attempts': 366, 'sent': 321, 'retry': 44}
+worker-5     | INFO:worker:worker=cf04ddaf29ab last 10s: {'sent': 228, 'delivery_attempts': 253, 'retry': 29}
+worker-5     | INFO:worker:worker=cf04ddaf29ab last 10s: {'delivery_attempts': 6, 'sent': 6}
+rabbitmq-1   | 2026-12-09 14:11:54.131357+00:00 [info] <0.216.0>  data dir       : /var/lib/rabbitmq/mnesia/rabbit@rabbitmq[0m
+rabbitmq-1   | 2026-12-09 14:11:55.128612+00:00 [info] <0.216.0> Running boot step pre_boot defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:55.128809+00:00 [info] <0.216.0> Running boot step rabbit_global_counters defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:55.130072+00:00 [info] <0.216.0> Running boot step rabbit_osiris_metrics defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:55.130296+00:00 [info] <0.216.0> Running boot step rabbit_core_metrics defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:55.133871+00:00 [info] <0.216.0> Running boot step rabbit_alarm defined by app rabbit[0m
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "transaction", "entered": true, "enter_ms": 16.06, "body_ms": 42.8, "exit_ms": 44.67, "total_ms": 103.53, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 0.12, "body_ms": 76.74, "exit_ms": 24.98, "total_ms": 101.83, "error": null}
+postgres-1   | PostgreSQL init process complete; ready for start up.
+postgres-1   | 
+postgres-1   | 2026-12-09 14:11:48.493 UTC [1] LOG:  starting PostgreSQL 17.6 (Debian 17.6-2.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+publisher-1  | INFO:publisher:Publisher ready
+worker-1     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+worker-1     |   File "/usr/local/lib/python3.12/site-packages/aiormq/abc.py", line 44, in __inner
+worker-1     |     return await self.task
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "transaction", "entered": true, "enter_ms": 16.9, "body_ms": 13.73, "exit_ms": 93.35, "total_ms": 123.98, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "pool", "entered": true, "enter_ms": 0.09, "body_ms": 80.52, "exit_ms": 20.09, "total_ms": 100.7, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "transaction", "entered": true, "enter_ms": 7.15, "body_ms": 54.03, "exit_ms": 60.11, "total_ms": 121.29, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "pool", "entered": true, "enter_ms": 0.12, "body_ms": 58.26, "exit_ms": 42.02, "total_ms": 100.4, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "transaction", "entered": true, "enter_ms": 2.52, "body_ms": 34.04, "exit_ms": 67.61, "total_ms": 104.18, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 104.57, "exit_ms": 11.41, "total_ms": 116.07, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "pool", "entered": true, "enter_ms": 0.35, "body_ms": 60.23, "exit_ms": 55.1, "total_ms": 115.68, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "transaction", "entered": true, "enter_ms": 11.54, "body_ms": 38.53, "exit_ms": 61.48, "total_ms": 111.56, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "transaction", "entered": true, "enter_ms": 10.96, "body_ms": 52.74, "exit_ms": 38.4, "total_ms": 102.09, "error": null}
+postgres-1   | 2026-12-09 14:11:48.493 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "transaction", "entered": true, "enter_ms": 31.12, "body_ms": 32.47, "exit_ms": 37.66, "total_ms": 101.25, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "pool", "entered": true, "enter_ms": 88.33, "body_ms": 141.69, "exit_ms": 53.5, "total_ms": 283.53, "error": null}
+worker-1     |            ^^^^^^^^^^^^^^^
+worker-1     |   File "/usr/local/lib/python3.12/site-packages/aiormq/connection.py", line 464, in connect
+worker-1     |     raise AMQPConnectionError(*e.args) from e
+postgres-1   | 2026-12-09 14:11:48.493 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+postgres-1   | 2026-12-09 14:11:48.498 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgres-1   | 2026-12-09 14:11:48.505 UTC [65] LOG:  database system was shut down at 2026-12-09 14:11:48 UTC
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 0.06, "body_ms": 102.56, "exit_ms": 4.43, "total_ms": 107.05, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "transaction", "entered": true, "enter_ms": 9.89, "body_ms": 65.77, "exit_ms": 29.61, "total_ms": 105.27, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 0.09, "body_ms": 105.58, "exit_ms": 17.94, "total_ms": 123.61, "error": null}
+postgres-1   | 2026-12-09 14:11:48.513 UTC [1] LOG:  database system is ready to accept connections
+rabbitmq-1   | 2026-12-09 14:11:55.166537+00:00 [info] <0.285.0> Memory high watermark set to 6822 MiB (7153591910 bytes) of 11370 MiB (11922653184 bytes) total[0m
+rabbitmq-1   | 2026-12-09 14:11:55.174518+00:00 [info] <0.287.0> Enabling free disk space monitoring (disk free space: 992639864832, total memory: 11922653184)[0m
+rabbitmq-1   | 2026-12-09 14:11:55.174747+00:00 [info] <0.287.0> Disk free limit set to 50MB[0m
+rabbitmq-1   | 2026-12-09 14:11:55.179403+00:00 [info] <0.216.0> Running boot step code_server_cache defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:55.179730+00:00 [info] <0.216.0> Running boot step file_handle_cache defined by app rabbit[0m
+api-1        | WARNING:api:DB_TIMING {"instance": "806b7ce25257", "stage": "transaction", "entered": true, "enter_ms": 26.15, "body_ms": 58.13, "exit_ms": 41.1, "total_ms": 125.38, "error": null}
+worker-1     | aiormq.exceptions.AMQPConnectionError: [Errno 111] Connect call failed ('192.168.16.2', 5672)
+worker-1     | INFO:worker:Worker 5cafcf521e96 consuming ['email', 'sms', 'push'] (prefetch=4, concurrency=5, max attempts=4)
+worker-1     | INFO:worker:worker=5cafcf521e96 last 10s: {'delivery_attempts': 371, 'sent': 343, 'retry': 23}
+worker-1     | INFO:worker:worker=5cafcf521e96 last 10s: {'sent': 528, 'delivery_attempts': 548, 'retry': 22}
+worker-1     | INFO:worker:worker=5cafcf521e96 last 10s: {'sent': 608, 'delivery_attempts': 639, 'retry': 29}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 94.97, "exit_ms": 24.48, "total_ms": 119.53, "error": null}
+rabbitmq-1   | 2026-12-09 14:11:55.199400+00:00 [info] <0.290.0> Limiting to approx 1048479 file handles (943629 sockets)[0m
+rabbitmq-1   | 2026-12-09 14:11:55.199859+00:00 [info] <0.291.0> FHC read buffering: OFF[0m
+rabbitmq-1   | 2026-12-09 14:11:55.199980+00:00 [info] <0.291.0> FHC write buffering: ON[0m
+worker-1     | INFO:worker:worker=5cafcf521e96 last 10s: {'sent': 510, 'delivery_attempts': 534, 'retry': 24}
+api-2        | WARNING:api:DB_TIMING {"instance": "9f1c771b26db", "stage": "transaction", "entered": true, "enter_ms": 3.03, "body_ms": 13.12, "exit_ms": 84.06, "total_ms": 100.2, "error": null}
+worker-1     | INFO:worker:worker=5cafcf521e96 last 10s: {'sent': 579, 'delivery_attempts': 607, 'retry': 29}
+worker-1     | INFO:worker:worker=5cafcf521e96 last 10s: {'delivery_attempts': 531, 'sent': 503, 'retry': 28}
+worker-1     | INFO:worker:worker=5cafcf521e96 last 10s: {'sent': 561, 'delivery_attempts': 587, 'retry': 27}
+worker-1     | INFO:worker:worker=5cafcf521e96 last 10s: {'delivery_attempts': 522, 'sent': 488, 'retry': 33}
+worker-1     | INFO:worker:worker=5cafcf521e96 last 10s: {'sent': 567, 'delivery_attempts': 604, 'retry': 36}
+rabbitmq-1   | 2026-12-09 14:11:55.200899+00:00 [info] <0.216.0> Running boot step worker_pool defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:55.201111+00:00 [info] <0.272.0> Will use 16 processes for default worker pool[0m
+worker-1     | INFO:worker:worker=5cafcf521e96 last 10s: {'sent': 741, 'delivery_attempts': 780, 'retry': 39}
+rabbitmq-1   | 2026-12-09 14:11:55.201273+00:00 [info] <0.272.0> Starting worker pool 'worker_pool' with 16 processes in it[0m
+rabbitmq-1   | 2026-12-09 14:11:55.203389+00:00 [info] <0.216.0> Running boot step rabbit_registry defined by app rabbit[0m
+worker-1     | INFO:worker:worker=5cafcf521e96 last 10s: {'sent': 731, 'delivery_attempts': 774, 'retry': 43}
+worker-1     | INFO:worker:worker=5cafcf521e96 last 10s: {'sent': 631, 'delivery_attempts': 679, 'retry': 48}
+rabbitmq-1   | 2026-12-09 14:11:55.203874+00:00 [info] <0.216.0> Running boot step database defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:55.204703+00:00 [info] <0.216.0> Peer discovery: configured backend: rabbit_peer_discovery_classic_config[0m
+worker-1     | INFO:worker:worker=5cafcf521e96 last 10s: {'sent': 476, 'delivery_attempts': 529, 'retry': 54}
+worker-1     | INFO:worker:worker=5cafcf521e96 last 10s: {'sent': 326, 'delivery_attempts': 359, 'retry': 33}
+rabbitmq-1   | [38;5;87m2026-12-09 14:11:55.207959+00:00 [notice] <0.273.0> Feature flags: attempt to enable `rabbitmq_4.0.0`...[0m
+rabbitmq-1   | [38;5;87m2026-12-09 14:11:55.235207+00:00 [notice] <0.273.0> Feature flags: `rabbitmq_4.0.0` enabled[0m
+rabbitmq-1   | [38;5;87m2026-12-09 14:11:55.235355+00:00 [notice] <0.273.0> Feature flags: attempt to enable `rabbitmq_4.1.0`...[0m
+rabbitmq-1   | [38;5;87m2026-12-09 14:11:55.263949+00:00 [notice] <0.273.0> Feature flags: `rabbitmq_4.1.0` enabled[0m
+worker-1     | INFO:worker:worker=5cafcf521e96 last 10s: {'sent': 259, 'delivery_attempts': 287, 'retry': 31}
+rabbitmq-1   | [38;5;87m2026-12-09 14:11:55.264205+00:00 [notice] <0.273.0> Feature flags: attempt to enable `quorum_queue_non_voters`...[0m
+rabbitmq-1   | [38;5;87m2026-12-09 14:11:55.306705+00:00 [notice] <0.273.0> Feature flags: `quorum_queue_non_voters` enabled[0m
+rabbitmq-1   | [38;5;87m2026-12-09 14:11:55.307709+00:00 [notice] <0.273.0> Feature flags: attempt to enable `detailed_queues_endpoint`...[0m
+rabbitmq-1   | [38;5;87m2026-12-09 14:11:55.349228+00:00 [notice] <0.273.0> Feature flags: `detailed_queues_endpoint` enabled[0m
+rabbitmq-1   | [38;5;87m2026-12-09 14:11:55.349388+00:00 [notice] <0.273.0> Feature flags: attempt to enable `rabbit_exchange_type_local_random`...[0m
+rabbitmq-1   | [38;5;87m2026-12-09 14:11:55.386144+00:00 [notice] <0.273.0> Feature flags: `rabbit_exchange_type_local_random` enabled[0m
+rabbitmq-1   | [38;5;87m2026-12-09 14:11:55.386325+00:00 [notice] <0.273.0> Feature flags: attempt to enable `message_containers_deaths_v2`...[0m
+rabbitmq-1   | [38;5;87m2026-12-09 14:11:55.419767+00:00 [notice] <0.273.0> Feature flags: `message_containers_deaths_v2` enabled[0m
+worker-1     | INFO:worker:worker=5cafcf521e96 last 10s: {'retry': 2, 'delivery_attempts': 10, 'sent': 9}
+rabbitmq-1   | 2026-12-09 14:11:55.420255+00:00 [info] <0.216.0> DB: virgin node -> run peer discovery[0m
+rabbitmq-1   | [38;5;214m2026-12-09 14:11:55.420382+00:00 [warning] <0.216.0> Classic peer discovery backend: list of nodes does not contain the local node [][0m
+rabbitmq-1   | [38;5;87m2026-12-09 14:11:55.460342+00:00 [notice] <0.45.0> Application mnesia exited with reason: stopped[0m
+rabbitmq-1   | 2026-12-09 14:11:56.095362+00:00 [info] <0.216.0> Waiting for Mnesia tables for 30000 ms, 9 retries left[0m
+rabbitmq-1   | 2026-12-09 14:11:56.095595+00:00 [info] <0.216.0> Successfully synced tables from a peer[0m
+rabbitmq-1   | 2026-12-09 14:11:56.095961+00:00 [info] <0.216.0> Waiting for Mnesia tables for 30000 ms, 9 retries left[0m
+rabbitmq-1   | 2026-12-09 14:11:56.096156+00:00 [info] <0.216.0> Successfully synced tables from a peer[0m
+rabbitmq-1   | 2026-12-09 14:11:56.111918+00:00 [info] <0.216.0> Waiting for Mnesia tables for 30000 ms, 9 retries left[0m
+rabbitmq-1   | 2026-12-09 14:11:56.112354+00:00 [info] <0.216.0> Successfully synced tables from a peer[0m
+rabbitmq-1   | 2026-12-09 14:11:56.112818+00:00 [info] <0.216.0> Running boot step tracking_metadata_store defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:56.113065+00:00 [info] <0.500.0> Setting up a table for connection tracking on this node: tracked_connection[0m
+rabbitmq-1   | 2026-12-09 14:11:56.113361+00:00 [info] <0.500.0> Setting up a table for per-vhost connection counting on this node: tracked_connection_per_vhost[0m
+rabbitmq-1   | 2026-12-09 14:11:56.113504+00:00 [info] <0.500.0> Setting up a table for per-user connection counting on this node: tracked_connection_per_user[0m
+rabbitmq-1   | 2026-12-09 14:11:56.113616+00:00 [info] <0.500.0> Setting up a table for channel tracking on this node: tracked_channel[0m
+rabbitmq-1   | 2026-12-09 14:11:56.113755+00:00 [info] <0.500.0> Setting up a table for channel tracking on this node: tracked_channel_per_user[0m
+rabbitmq-1   | 2026-12-09 14:11:56.113885+00:00 [info] <0.216.0> Running boot step networking_metadata_store defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:56.114167+00:00 [info] <0.216.0> Running boot step feature_flags defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:56.114546+00:00 [info] <0.216.0> Running boot step codec_correctness_check defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:56.114649+00:00 [info] <0.216.0> Running boot step external_infrastructure defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:56.114806+00:00 [info] <0.216.0> Running boot step rabbit_event defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:56.115529+00:00 [info] <0.216.0> Running boot step rabbit_auth_mechanism_amqplain defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:56.115798+00:00 [info] <0.216.0> Running boot step rabbit_auth_mechanism_anonymous defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:56.115902+00:00 [info] <0.216.0> Running boot step rabbit_auth_mechanism_cr_demo defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:56.116015+00:00 [info] <0.216.0> Running boot step rabbit_auth_mechanism_plain defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:56.116084+00:00 [info] <0.216.0> Running boot step rabbit_exchange_type_direct defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:56.116153+00:00 [info] <0.216.0> Running boot step rabbit_exchange_type_fanout defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:56.116224+00:00 [info] <0.216.0> Running boot step rabbit_exchange_type_headers defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:56.116296+00:00 [info] <0.216.0> Running boot step rabbit_exchange_type_local_random defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:56.116378+00:00 [info] <0.216.0> Running boot step rabbit_exchange_type_topic defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:56.116446+00:00 [info] <0.216.0> Running boot step rabbit_priority_queue defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:56.116510+00:00 [info] <0.216.0> Priority queues enabled, real BQ is rabbit_variable_queue[0m
+rabbitmq-1   | 2026-12-09 14:11:56.116613+00:00 [info] <0.216.0> Running boot step kernel_ready defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:56.116653+00:00 [info] <0.216.0> Running boot step pg_local_amqp_connection defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:56.150285+00:00 [info] <0.216.0> Running boot step pg_local_amqp_session defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:56.150699+00:00 [info] <0.216.0> Running boot step rabbit_sysmon_minder defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:56.151002+00:00 [info] <0.216.0> Running boot step rabbit_epmd_monitor defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:56.153699+00:00 [info] <0.509.0> epmd monitor knows us, inter-node communication (distribution) port: 25672[0m
+rabbitmq-1   | 2026-12-09 14:11:56.154015+00:00 [info] <0.216.0> Running boot step guid_generator defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:56.160245+00:00 [info] <0.216.0> Running boot step rabbit_node_monitor defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:56.161091+00:00 [info] <0.513.0> Starting rabbit_node_monitor (in ignore mode)[0m
+rabbitmq-1   | 2026-12-09 14:11:56.161555+00:00 [info] <0.216.0> Running boot step delegate_sup defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:56.164041+00:00 [info] <0.216.0> Running boot step rabbit_fifo_dlx_sup defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:56.164353+00:00 [info] <0.216.0> Running boot step core_initialized defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:56.164485+00:00 [info] <0.216.0> Running boot step rabbit_channel_tracking_handler defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:56.164706+00:00 [info] <0.216.0> Running boot step rabbit_classic_queue defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:56.165027+00:00 [info] <0.216.0> Running boot step rabbit_connection_tracking_handler defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:56.165146+00:00 [info] <0.216.0> Running boot step rabbit_definitions_hashing defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:56.165293+00:00 [info] <0.216.0> Running boot step rabbit_exchange_parameters defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:59.784678+00:00 [info] <0.216.0> Running boot step rabbit_policies defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:59.785519+00:00 [info] <0.216.0> Running boot step rabbit_policy defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:59.785695+00:00 [info] <0.216.0> Running boot step rabbit_quorum_memory_manager defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:59.785895+00:00 [info] <0.216.0> Running boot step rabbit_quorum_queue defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:59.786435+00:00 [info] <0.216.0> Running boot step rabbit_stream_coordinator defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:59.786815+00:00 [info] <0.216.0> Running boot step rabbit_vhost_limit defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:59.787023+00:00 [info] <0.216.0> Running boot step rabbit_mgmt_reset_handler defined by app rabbitmq_management[0m
+rabbitmq-1   | 2026-12-09 14:11:59.787126+00:00 [info] <0.216.0> Running boot step rabbit_mgmt_db_handler defined by app rabbitmq_management_agent[0m
+rabbitmq-1   | 2026-12-09 14:11:59.787253+00:00 [info] <0.216.0> Management plugin: using rates mode 'basic'[0m
+rabbitmq-1   | 2026-12-09 14:11:59.788186+00:00 [info] <0.216.0> Running boot step recovery defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:59.817673+00:00 [info] <0.216.0> Running boot step empty_db_check defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:59.817796+00:00 [info] <0.216.0> Will seed default virtual host and user...[0m
+rabbitmq-1   | 2026-12-09 14:11:59.817955+00:00 [info] <0.216.0> Adding vhost '/' (description: 'Default virtual host', tags: [])[0m
+rabbitmq-1   | 2026-12-09 14:11:59.842640+00:00 [info] <0.556.0> Making sure data directory '/var/lib/rabbitmq/mnesia/rabbit@rabbitmq/msg_stores/vhosts/628WB79CIFDYO9LJI6DKMI09L' for vhost '/' exists[0m
+rabbitmq-1   | 2026-12-09 14:11:59.845873+00:00 [info] <0.556.0> Setting segment_entry_count for vhost '/' with 0 queues to '2048'[0m
+rabbitmq-1   | 2026-12-09 14:11:59.863755+00:00 [info] <0.556.0> Starting message stores for vhost '/'[0m
+rabbitmq-1   | 2026-12-09 14:11:59.867109+00:00 [info] <0.556.0> Started message store of type transient for vhost '/'[0m
+rabbitmq-1   | [38;5;214m2026-12-09 14:11:59.868982+00:00 [warning] <0.570.0> Message store "628WB79CIFDYO9LJI6DKMI09L/msg_store_persistent": rebuilding indices from scratch[0m
+rabbitmq-1   | 2026-12-09 14:11:59.871139+00:00 [info] <0.556.0> Started message store of type persistent for vhost '/'[0m
+rabbitmq-1   | 2026-12-09 14:11:59.871458+00:00 [info] <0.556.0> Recovering 0 queues of type rabbit_classic_queue took 24ms[0m
+rabbitmq-1   | 2026-12-09 14:11:59.871547+00:00 [info] <0.556.0> Recovering 0 queues of type rabbit_quorum_queue took 0ms[0m
+rabbitmq-1   | 2026-12-09 14:11:59.871681+00:00 [info] <0.556.0> Recovering 0 queues of type rabbit_stream_queue took 0ms[0m
+rabbitmq-1   | 2026-12-09 14:11:59.879664+00:00 [info] <0.216.0> Created user 'notify'[0m
+rabbitmq-1   | 2026-12-09 14:11:59.884869+00:00 [info] <0.216.0> Successfully set user tags for user 'notify' to [administrator][0m
+rabbitmq-1   | 2026-12-09 14:11:59.888697+00:00 [info] <0.216.0> Successfully set permissions for user 'notify' in virtual host '/' to '.*', '.*', '.*'[0m
+rabbitmq-1   | 2026-12-09 14:11:59.888882+00:00 [info] <0.216.0> Running boot step rabbit_observer_cli defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:59.889152+00:00 [info] <0.216.0> Running boot step rabbit_core_metrics_gc defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:59.889497+00:00 [info] <0.216.0> Running boot step background_gc defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:59.890033+00:00 [info] <0.216.0> Running boot step routing_ready defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:59.890109+00:00 [info] <0.216.0> Running boot step pre_flight defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:59.890312+00:00 [info] <0.216.0> Running boot step notify_cluster defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:59.890439+00:00 [info] <0.216.0> Running boot step networking defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:59.890668+00:00 [info] <0.216.0> Running boot step rabbit_quorum_queue_periodic_membership_reconciliation defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:59.891326+00:00 [info] <0.216.0> Running boot step definition_import_worker_pool defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:59.891454+00:00 [info] <0.272.0> Starting worker pool 'definition_import_pool' with 16 processes in it[0m
+rabbitmq-1   | 2026-12-09 14:11:59.893591+00:00 [info] <0.216.0> Running boot step cluster_name defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:59.893819+00:00 [info] <0.216.0> Initialising internal cluster ID to 'rabbitmq-cluster-id-xDvATi8WtQj4nOe0QDksfA'[0m
+rabbitmq-1   | 2026-12-09 14:11:59.900594+00:00 [info] <0.216.0> Running boot step virtual_host_reconciliation defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:59.901268+00:00 [info] <0.216.0> Running boot step direct_client defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:59.901583+00:00 [info] <0.216.0> Running boot step cluster_tags defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 14:11:59.908257+00:00 [info] <0.216.0> Running boot step rabbit_management_load_definitions defined by app rabbitmq_management[0m
+rabbitmq-1   | 2026-12-09 14:11:59.908618+00:00 [info] <0.619.0> Resetting node maintenance status[0m
+rabbitmq-1   | [38;5;214m2026-12-09 14:12:00.371805+00:00 [warning] <0.641.0> Deprecated features: `management_metrics_collection`: Feature `management_metrics_collection` is deprecated.[0m
+rabbitmq-1   | [38;5;214m2026-12-09 14:12:00.371805+00:00 [warning] <0.641.0> By default, this feature can still be used for now.[0m
+rabbitmq-1   | [38;5;214m2026-12-09 14:12:00.371805+00:00 [warning] <0.641.0> Its use will not be permitted by default in a future minor RabbitMQ version and the feature will be removed from a future major RabbitMQ version; actual versions to be determined.[0m
+rabbitmq-1   | [38;5;214m2026-12-09 14:12:00.371805+00:00 [warning] <0.641.0> To continue using this feature when it is not permitted by default, set the following parameter in your configuration:[0m
+rabbitmq-1   | [38;5;214m2026-12-09 14:12:00.371805+00:00 [warning] <0.641.0>     "deprecated_features.permit.management_metrics_collection = true"[0m
+rabbitmq-1   | [38;5;214m2026-12-09 14:12:00.371805+00:00 [warning] <0.641.0> To test RabbitMQ as if the feature was removed, set this in your configuration:[0m
+rabbitmq-1   | [38;5;214m2026-12-09 14:12:00.371805+00:00 [warning] <0.641.0>     "deprecated_features.permit.management_metrics_collection = false"[0m
+rabbitmq-1   | 2026-12-09 14:12:00.520471+00:00 [info] <0.677.0> Management plugin: HTTP (non-TLS) listener started on port 15672[0m
+rabbitmq-1   | 2026-12-09 14:12:00.520978+00:00 [info] <0.705.0> Statistics database started.[0m
+rabbitmq-1   | 2026-12-09 14:12:00.521190+00:00 [info] <0.704.0> Starting worker pool 'management_worker_pool' with 3 processes in it[0m
+rabbitmq-1   | 2026-12-09 14:12:00.569842+00:00 [info] <0.716.0> Prometheus metrics: HTTP (non-TLS) listener started on port 15692[0m
+rabbitmq-1   | 2026-12-09 14:12:00.570387+00:00 [info] <0.619.0> Ready to start client connection listeners[0m
+rabbitmq-1   | 2026-12-09 14:12:00.573763+00:00 [info] <0.760.0> started TCP listener on [::]:5672[0m
+rabbitmq-1   | 2026-12-09 14:12:00.683337+00:00 [info] <0.764.0> accepting AMQP connection 192.168.16.12:55722 -> 192.168.16.2:5672[0m
+rabbitmq-1   | 2026-12-09 14:12:00.701819+00:00 [info] <0.764.0> connection 192.168.16.12:55722 -> 192.168.16.2:5672: user 'notify' authenticated and granted access to vhost '/'[0m
+rabbitmq-1   |  completed with 4 plugins.
+rabbitmq-1   | 2026-12-09 14:12:00.834616+00:00 [info] <0.619.0> Server startup complete; 4 plugins started.[0m
+rabbitmq-1   | 2026-12-09 14:12:00.834616+00:00 [info] <0.619.0>  * rabbitmq_prometheus[0m
+rabbitmq-1   | 2026-12-09 14:12:00.834616+00:00 [info] <0.619.0>  * rabbitmq_management[0m
+rabbitmq-1   | 2026-12-09 14:12:00.834616+00:00 [info] <0.619.0>  * rabbitmq_management_agent[0m
+rabbitmq-1   | 2026-12-09 14:12:00.834616+00:00 [info] <0.619.0>  * rabbitmq_web_dispatch[0m
+rabbitmq-1   | 2026-12-09 14:12:00.913020+00:00 [info] <0.10.0> Time to start RabbitMQ: 11223 ms[0m
+rabbitmq-1   | 2026-12-09 14:12:01.029198+00:00 [info] <0.796.0> accepting AMQP connection 192.168.16.13:56106 -> 192.168.16.2:5672[0m
+rabbitmq-1   | 2026-12-09 14:12:01.033385+00:00 [info] <0.796.0> connection 192.168.16.13:56106 -> 192.168.16.2:5672: user 'notify' authenticated and granted access to vhost '/'[0m
+rabbitmq-1   | 2026-12-09 14:12:01.419755+00:00 [info] <0.813.0> accepting AMQP connection 192.168.16.8:55668 -> 192.168.16.2:5672[0m
+rabbitmq-1   | 2026-12-09 14:12:01.422773+00:00 [info] <0.813.0> connection 192.168.16.8:55668 -> 192.168.16.2:5672: user 'notify' authenticated and granted access to vhost '/'[0m
+rabbitmq-1   | 2026-12-09 14:12:01.532769+00:00 [info] <0.831.0> accepting AMQP connection 192.168.16.9:58610 -> 192.168.16.2:5672[0m
+rabbitmq-1   | 2026-12-09 14:12:01.535811+00:00 [info] <0.831.0> connection 192.168.16.9:58610 -> 192.168.16.2:5672: user 'notify' authenticated and granted access to vhost '/'[0m
+rabbitmq-1   | 2026-12-09 14:12:01.811282+00:00 [info] <0.848.0> accepting AMQP connection 192.168.16.10:32836 -> 192.168.16.2:5672[0m
+rabbitmq-1   | 2026-12-09 14:12:01.814280+00:00 [info] <0.848.0> connection 192.168.16.10:32836 -> 192.168.16.2:5672: user 'notify' authenticated and granted access to vhost '/'[0m
+rabbitmq-1   | 2026-12-09 14:12:02.238512+00:00 [info] <0.865.0> accepting AMQP connection 192.168.16.11:54288 -> 192.168.16.2:5672[0m
+rabbitmq-1   | 2026-12-09 14:12:02.243966+00:00 [info] <0.865.0> connection 192.168.16.11:54288 -> 192.168.16.2:5672: user 'notify' authenticated and granted access to vhost '/'[0m

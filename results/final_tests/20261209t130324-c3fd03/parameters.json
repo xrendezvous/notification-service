@@ -1,0 +1,20 @@
+{
+  "rate": 500,
+  "seconds": 30,
+  "warmup": 10,
+  "repeats": 1,
+  "vus": 200,
+  "api": [
+    4
+  ],
+  "workers": [
+    0
+  ],
+  "publishers": 1,
+  "workers_after_load": false,
+  "drain_timeout": 300,
+  "max_queued": 100000,
+  "queue_max_length": 100000,
+  "verify_ids": false,
+  "max_attempts": 4
+}

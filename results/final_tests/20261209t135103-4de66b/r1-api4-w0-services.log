@@ -1,0 +1,2537 @@
+nginx-1      | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+api-2        | INFO:     Started server process [8]
+api-1        | INFO:     Started server process [7]
+api-3        | INFO:     Started server process [7]
+rabbitmq-1   | 2026-12-09 13:51:16.760161+00:00 [notice] <0.45.0> Application syslog exited with reason: stopped
+api-3        | INFO:     Waiting for application startup.
+api-1        | INFO:     Waiting for application startup.
+api-3        | INFO:     Application startup complete.
+api-1        | INFO:     Application startup complete.
+api-1        | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "pool", "entered": true, "enter_ms": 0.09, "body_ms": 56.49, "exit_ms": 264.51, "total_ms": 321.09, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "transaction", "entered": true, "enter_ms": 3.99, "body_ms": 328.07, "exit_ms": 259.54, "total_ms": 591.6, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "pool", "entered": true, "enter_ms": 0.06, "body_ms": 346.62, "exit_ms": 237.86, "total_ms": 584.55, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "transaction", "entered": true, "enter_ms": 12.31, "body_ms": 87.5, "exit_ms": 216.1, "total_ms": 315.9, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 56.02, "exit_ms": 73.94, "total_ms": 130.04, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "transaction", "entered": true, "enter_ms": 34.28, "body_ms": 34.87, "exit_ms": 55.59, "total_ms": 124.74, "error": null}
+api-2        | INFO:     Waiting for application startup.
+api-2        | INFO:     Application startup complete.
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-2        | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+nginx-1      | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+nginx-1      | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+nginx-1      | 10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf
+api-3        | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+publisher-1  | INFO:publisher:Publisher ready
+nginx-1      | 10-listen-on-ipv6-by-default.sh: info: Enabled listen on IPv6 in /etc/nginx/conf.d/default.conf
+nginx-1      | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "pool", "entered": true, "enter_ms": 0.09, "body_ms": 53.37, "exit_ms": 378.5, "total_ms": 431.96, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "c0dc391873b7", "stage": "transaction", "entered": true, "enter_ms": 2.81, "body_ms": 54.84, "exit_ms": 152.56, "total_ms": 210.21, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 47.49, "exit_ms": 55.6, "total_ms": 103.17, "error": null}
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+rabbitmq-1   | 2026-12-09 13:51:16.785867+00:00 [notice] <0.216.0> Logging: switching to configured handler(s); following messages may not be visible in this log output
+rabbitmq-1   | [38;5;87m2026-12-09 13:51:16.816541+00:00 [notice] <0.216.0> Logging: configured log handlers are now ACTIVE[0m
+postgres-1   | The files belonging to this database system will be owned by user "postgres".
+postgres-1   | This user must also own the server process.
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "transaction", "entered": true, "enter_ms": 3.22, "body_ms": 67.67, "exit_ms": 362.69, "total_ms": 433.59, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "pool", "entered": true, "enter_ms": 806.49, "body_ms": 359.58, "exit_ms": 238.21, "total_ms": 1404.29, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "transaction", "entered": true, "enter_ms": 6.85, "body_ms": 168.59, "exit_ms": 77.5, "total_ms": 252.94, "error": null}
+rabbitmq-1   | 2026-12-09 13:51:16.842368+00:00 [info] <0.216.0> ra: starting system coordination[0m
+rabbitmq-1   | 2026-12-09 13:51:16.842670+00:00 [info] <0.216.0> starting Ra system: coordination in directory: /var/lib/rabbitmq/mnesia/rabbit@rabbitmq/coordination/rabbit@rabbitmq[0m
+rabbitmq-1   | 2026-12-09 13:51:16.872030+00:00 [info] <0.223.0> ra_coordination_log_ets: in system coordination initialising. Mem table opts: [set,{write_concurrency,auto},public,{compressed,false}][0m
+rabbitmq-1   | 2026-12-09 13:51:17.064995+00:00 [info] <0.229.0> ra system 'coordination' running pre init for 0 registered servers[0m
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "transaction", "entered": true, "enter_ms": 27.43, "body_ms": 29.83, "exit_ms": 46.49, "total_ms": 103.76, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "pool", "entered": true, "enter_ms": 70.38, "body_ms": 97.25, "exit_ms": 71.88, "total_ms": 239.51, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "pool", "entered": true, "enter_ms": 0.07, "body_ms": 46.95, "exit_ms": 63.64, "total_ms": 110.66, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "transaction", "entered": true, "enter_ms": 38.7, "body_ms": 26.08, "exit_ms": 38.55, "total_ms": 103.32, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 65.26, "exit_ms": 59.57, "total_ms": 124.9, "error": null}
+postgres-1   | 
+postgres-1   | The database cluster will be initialized with locale "en_US.utf8".
+postgres-1   | The default database encoding has accordingly been set to "UTF8".
+rabbitmq-1   | 2026-12-09 13:51:17.120208+00:00 [info] <0.230.0> ra: meta data store initialised for system coordination. 0 record(s) recovered[0m
+rabbitmq-1   | 2026-12-09 13:51:17.136031+00:00 [info] <0.233.0> segment_writer: upgrading segment file names to new format in dirctory /var/lib/rabbitmq/mnesia/rabbit@rabbitmq/coordination/rabbit@rabbitmq[0m
+api-2        | WARNING:api:DB_TIMING {"instance": "c0dc391873b7", "stage": "pool", "entered": true, "enter_ms": 0.09, "body_ms": 210.79, "exit_ms": 184.77, "total_ms": 395.65, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "transaction", "entered": true, "enter_ms": 26.82, "body_ms": 50.64, "exit_ms": 53.44, "total_ms": 130.9, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "c0dc391873b7", "stage": "transaction", "entered": true, "enter_ms": 11.98, "body_ms": 183.15, "exit_ms": 76.74, "total_ms": 271.86, "error": null}
+postgres-1   | The default text search configuration will be set to "english".
+nginx-1      | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+nginx-1      | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+nginx-1      | /docker-entrypoint.sh: Configuration complete; ready for start up
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 59.47, "exit_ms": 46.07, "total_ms": 105.61, "error": null}
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "transaction", "entered": true, "enter_ms": 28.24, "body_ms": 34.4, "exit_ms": 38.89, "total_ms": 101.53, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "pool", "entered": true, "enter_ms": 0.12, "body_ms": 48.71, "exit_ms": 53.48, "total_ms": 102.3, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "transaction", "entered": true, "enter_ms": 18.79, "body_ms": 63.93, "exit_ms": 24.1, "total_ms": 106.82, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "pool", "entered": true, "enter_ms": 0.07, "body_ms": 66.72, "exit_ms": 45.77, "total_ms": 112.57, "error": null}
+postgres-1   | 
+api-2        | WARNING:api:DB_TIMING {"instance": "c0dc391873b7", "stage": "pool", "entered": true, "enter_ms": 805.93, "body_ms": 337.27, "exit_ms": 296.08, "total_ms": 1439.28, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "c0dc391873b7", "stage": "transaction", "entered": true, "enter_ms": 27.04, "body_ms": 36.79, "exit_ms": 55.11, "total_ms": 118.94, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "transaction", "entered": true, "enter_ms": 11.95, "body_ms": 27.68, "exit_ms": 74.77, "total_ms": 114.41, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "pool", "entered": true, "enter_ms": 0.07, "body_ms": 53.26, "exit_ms": 104.64, "total_ms": 157.97, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "transaction", "entered": true, "enter_ms": 16.78, "body_ms": 30.78, "exit_ms": 74.99, "total_ms": 122.55, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "pool", "entered": true, "enter_ms": 0.06, "body_ms": 136.09, "exit_ms": 50.99, "total_ms": 187.15, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "c0dc391873b7", "stage": "pool", "entered": true, "enter_ms": 65.62, "body_ms": 91.53, "exit_ms": 85.97, "total_ms": 243.12, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "c0dc391873b7", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 54.66, "exit_ms": 62.0, "total_ms": 116.74, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "c0dc391873b7", "stage": "pool", "entered": true, "enter_ms": 0.22, "body_ms": 56.1, "exit_ms": 50.59, "total_ms": 106.91, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "c0dc391873b7", "stage": "pool", "entered": true, "enter_ms": 0.25, "body_ms": 57.82, "exit_ms": 43.1, "total_ms": 101.16, "error": null}
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+rabbitmq-1   | [38;5;87m2026-12-09 13:51:17.179524+00:00 [notice] <0.235.0> WAL: ra_coordination_log_wal init, mem-tables table name: ra_coordination_log_open_mem_tables[0m
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rabbitmq-1   | 2026-12-09 13:51:17.228324+00:00 [info] <0.216.0> ra: starting system quorum_queues[0m
+rabbitmq-1   | 2026-12-09 13:51:17.228488+00:00 [info] <0.216.0> starting Ra system: quorum_queues in directory: /var/lib/rabbitmq/mnesia/rabbit@rabbitmq/quorum/rabbit@rabbitmq[0m
+rabbitmq-1   | 2026-12-09 13:51:17.230445+00:00 [info] <0.239.0> ra_log_ets: in system quorum_queues initialising. Mem table opts: [set,{write_concurrency,auto},public,{compressed,true}][0m
+rabbitmq-1   | 2026-12-09 13:51:17.232784+00:00 [info] <0.243.0> ra system 'quorum_queues' running pre init for 0 registered servers[0m
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "pool", "entered": true, "enter_ms": 0.15, "body_ms": 68.73, "exit_ms": 62.05, "total_ms": 130.93, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "transaction", "entered": true, "enter_ms": 19.12, "body_ms": 38.42, "exit_ms": 47.03, "total_ms": 104.57, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "transaction", "entered": true, "enter_ms": 17.61, "body_ms": 65.53, "exit_ms": 29.79, "total_ms": 112.93, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "c0dc391873b7", "stage": "transaction", "entered": true, "enter_ms": 11.9, "body_ms": 21.79, "exit_ms": 160.83, "total_ms": 194.52, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "pool", "entered": true, "enter_ms": 0.06, "body_ms": 66.11, "exit_ms": 72.09, "total_ms": 138.25, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "pool", "entered": true, "enter_ms": 545.02, "body_ms": 77.53, "exit_ms": 70.03, "total_ms": 692.59, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "transaction", "entered": true, "enter_ms": 20.04, "body_ms": 61.1, "exit_ms": 25.94, "total_ms": 107.08, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "pool", "entered": true, "enter_ms": 1154.77, "body_ms": 95.23, "exit_ms": 56.95, "total_ms": 1306.94, "error": null}
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-2        | WARNING:api:DB_TIMING {"instance": "c0dc391873b7", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 21.04, "exit_ms": 83.08, "total_ms": 104.21, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "c0dc391873b7", "stage": "pool", "entered": true, "enter_ms": 0.15, "body_ms": 60.37, "exit_ms": 43.04, "total_ms": 103.56, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "c0dc391873b7", "stage": "pool", "entered": true, "enter_ms": 0.06, "body_ms": 57.45, "exit_ms": 48.53, "total_ms": 106.03, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 49.28, "exit_ms": 52.45, "total_ms": 101.8, "error": null}
+postgres-1   | Data page checksums are disabled.
+api-2        | WARNING:api:DB_TIMING {"instance": "c0dc391873b7", "stage": "transaction", "entered": true, "enter_ms": 24.65, "body_ms": 37.47, "exit_ms": 38.0, "total_ms": 100.12, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "c0dc391873b7", "stage": "pool", "entered": true, "enter_ms": 0.09, "body_ms": 59.86, "exit_ms": 50.75, "total_ms": 110.71, "error": null}
+postgres-1   | 
+postgres-1   | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+api-4        |     return await compat.wait_for(
+rabbitmq-1   | 2026-12-09 13:51:17.234531+00:00 [info] <0.244.0> ra: meta data store initialised for system quorum_queues. 0 record(s) recovered[0m
+rabbitmq-1   | 2026-12-09 13:51:17.235017+00:00 [info] <0.247.0> segment_writer: upgrading segment file names to new format in dirctory /var/lib/rabbitmq/mnesia/rabbit@rabbitmq/quorum/rabbit@rabbitmq[0m
+rabbitmq-1   | [38;5;87m2026-12-09 13:51:17.238806+00:00 [notice] <0.249.0> WAL: ra_log_wal init, mem-tables table name: ra_log_open_mem_tables[0m
+api-2        | WARNING:api:DB_TIMING {"instance": "c0dc391873b7", "stage": "transaction", "entered": true, "enter_ms": 19.23, "body_ms": 51.73, "exit_ms": 31.31, "total_ms": 102.26, "error": null}
+rabbitmq-1   | 2026-12-09 13:51:17.243539+00:00 [info] <0.251.0> ra_system_recover: ra system 'quorum_queues' server recovery strategy rabbit_quorum_queue:system_recover[0m
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+rabbitmq-1   | 2026-12-09 13:51:17.243732+00:00 [info] <0.251.0> [rabbit_quorum_queue:system_recover/1] rabbit not booted, skipping queue recovery[0m
+postgres-1   | creating subdirectories ... ok
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "pool", "entered": true, "enter_ms": 8.47, "body_ms": 63.86, "exit_ms": 31.2, "total_ms": 103.53, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "transaction", "entered": true, "enter_ms": 33.41, "body_ms": 48.18, "exit_ms": 20.62, "total_ms": 102.21, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 57.11, "exit_ms": 59.16, "total_ms": 116.35, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "transaction", "entered": true, "enter_ms": 25.47, "body_ms": 41.35, "exit_ms": 48.99, "total_ms": 115.82, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "pool", "entered": true, "enter_ms": 735.1, "body_ms": 36.85, "exit_ms": 45.74, "total_ms": 817.68, "error": null}
+rabbitmq-1   | 2026-12-09 13:51:17.244303+00:00 [info] <0.216.0> ra: starting system coordination[0m
+rabbitmq-1   | 2026-12-09 13:51:17.244385+00:00 [info] <0.216.0> starting Ra system: coordination in directory: /var/lib/rabbitmq/mnesia/rabbit@rabbitmq/coordination/rabbit@rabbitmq[0m
+rabbitmq-1   | [38;5;87m2026-12-09 13:51:17.641401+00:00 [notice] <0.253.0> RabbitMQ metadata store: candidate -> leader in term: 1 machine version: 1, last applied 0[0m
+rabbitmq-1   | 2026-12-09 13:51:18.151657+00:00 [info] <0.216.0> [0m
+api-2        | WARNING:api:DB_TIMING {"instance": "c0dc391873b7", "stage": "pool", "entered": true, "enter_ms": 0.07, "body_ms": 53.44, "exit_ms": 49.08, "total_ms": 102.6, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "c0dc391873b7", "stage": "transaction", "entered": true, "enter_ms": 6.35, "body_ms": 25.84, "exit_ms": 75.74, "total_ms": 107.93, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "c0dc391873b7", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 34.83, "exit_ms": 92.03, "total_ms": 126.93, "error": null}
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+postgres-1   | selecting dynamic shared memory implementation ... posix
+postgres-1   | selecting default "max_connections" ... 100
+postgres-1   | selecting default "shared_buffers" ... 128MB
+postgres-1   | selecting default time zone ... Etc/UTC
+postgres-1   | creating configuration files ... ok
+api-2        | WARNING:api:DB_TIMING {"instance": "c0dc391873b7", "stage": "pool", "entered": true, "enter_ms": 0.12, "body_ms": 74.44, "exit_ms": 30.88, "total_ms": 105.44, "error": null}
+rabbitmq-1   | 2026-12-09 13:51:18.151657+00:00 [info] <0.216.0>  Starting RabbitMQ 4.1.0 on Erlang 27.3.4 [jit][0m
+api-4        |     raise TimeoutError from exc_val
+postgres-1   | running bootstrap script ... ok
+postgres-1   | performing post-bootstrap initialization ... ok
+postgres-1   | syncing data to disk ... ok
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "transaction", "entered": true, "enter_ms": 28.21, "body_ms": 36.74, "exit_ms": 40.02, "total_ms": 104.96, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "pool", "entered": true, "enter_ms": 0.06, "body_ms": 108.16, "exit_ms": 54.8, "total_ms": 163.02, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 50.81, "exit_ms": 55.66, "total_ms": 106.55, "error": null}
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "pool", "entered": true, "enter_ms": 0.09, "body_ms": 76.6, "exit_ms": 80.16, "total_ms": 156.84, "error": null}
+api-4        |     return await fut
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "transaction", "entered": true, "enter_ms": 38.9, "body_ms": 33.39, "exit_ms": 32.89, "total_ms": 105.18, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 55.81, "exit_ms": 47.4, "total_ms": 103.29, "error": null}
+api-4        |            ^^^^^^^^^
+rabbitmq-1   | 2026-12-09 13:51:18.151657+00:00 [info] <0.216.0>  Copyright (c) 2007-2025 Broadcom Inc and/or its subsidiaries[0m
+rabbitmq-1   | 2026-12-09 13:51:18.151657+00:00 [info] <0.216.0>  Licensed under the MPL 2.0. Website: https://rabbitmq.com[0m
+rabbitmq-1   | 
+rabbitmq-1   |   ##  ##      RabbitMQ 4.1.0
+rabbitmq-1   |   ##  ##
+api-2        | WARNING:api:DB_TIMING {"instance": "c0dc391873b7", "stage": "pool", "entered": true, "enter_ms": 0.06, "body_ms": 61.99, "exit_ms": 43.99, "total_ms": 106.03, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "c0dc391873b7", "stage": "pool", "entered": true, "enter_ms": 0.51, "body_ms": 68.52, "exit_ms": 34.31, "total_ms": 103.35, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "c0dc391873b7", "stage": "transaction", "entered": true, "enter_ms": 13.54, "body_ms": 29.88, "exit_ms": 58.72, "total_ms": 102.13, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "c0dc391873b7", "stage": "pool", "entered": true, "enter_ms": 0.07, "body_ms": 61.43, "exit_ms": 54.76, "total_ms": 116.26, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "c0dc391873b7", "stage": "transaction", "entered": true, "enter_ms": 26.27, "body_ms": 24.82, "exit_ms": 75.37, "total_ms": 126.46, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "transaction", "entered": true, "enter_ms": 18.62, "body_ms": 65.05, "exit_ms": 20.31, "total_ms": 103.99, "error": null}
+postgres-1   | 
+postgres-1   | 
+rabbitmq-1   |   ##########  Copyright (c) 2007-2025 Broadcom Inc and/or its subsidiaries
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "transaction", "entered": true, "enter_ms": 24.89, "body_ms": 56.16, "exit_ms": 34.37, "total_ms": 115.42, "error": null}
+rabbitmq-1   |   ######  ##
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "pool", "entered": true, "enter_ms": 543.43, "body_ms": 78.72, "exit_ms": 65.51, "total_ms": 687.65, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "c0dc391873b7", "stage": "transaction", "entered": true, "enter_ms": 0.37, "body_ms": 5.46, "exit_ms": 193.22, "total_ms": 199.05, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "c0dc391873b7", "stage": "pool", "entered": true, "enter_ms": 0.09, "body_ms": 199.34, "exit_ms": 5.32, "total_ms": 204.75, "error": null}
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+rabbitmq-1   |   ##########  Licensed under the MPL 2.0. Website: https://rabbitmq.com
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "pool", "entered": true, "enter_ms": 0.09, "body_ms": 72.88, "exit_ms": 66.38, "total_ms": 139.35, "error": null}
+postgres-1   | Success. You can now start the database server using:
+postgres-1   | 
+postgres-1   |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+postgres-1   | 
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "transaction", "entered": true, "enter_ms": 16.29, "body_ms": 65.89, "exit_ms": 47.49, "total_ms": 129.67, "error": null}
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+rabbitmq-1   | 
+rabbitmq-1   |   Erlang:      27.3.4 [jit]
+rabbitmq-1   |   TLS Library: OpenSSL - OpenSSL 3.3.3 11 Feb 2025
+rabbitmq-1   |   Release series support status: see https://www.rabbitmq.com/release-information
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "transaction", "entered": true, "enter_ms": 23.32, "body_ms": 26.78, "exit_ms": 50.41, "total_ms": 100.51, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 56.89, "exit_ms": 53.58, "total_ms": 110.55, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "transaction", "entered": true, "enter_ms": 19.74, "body_ms": 60.07, "exit_ms": 28.65, "total_ms": 108.46, "error": null}
+postgres-1   | initdb: warning: enabling "trust" authentication for local connections
+rabbitmq-1   | 
+rabbitmq-1   |   Doc guides:  https://www.rabbitmq.com/docs
+rabbitmq-1   |   Support:     https://www.rabbitmq.com/docs/contact
+rabbitmq-1   |   Tutorials:   https://www.rabbitmq.com/tutorials
+rabbitmq-1   |   Monitoring:  https://www.rabbitmq.com/docs/monitoring
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 61.17, "exit_ms": 74.89, "total_ms": 136.14, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "transaction", "entered": true, "enter_ms": 15.87, "body_ms": 19.77, "exit_ms": 80.72, "total_ms": 116.36, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "pool", "entered": true, "enter_ms": 134.41, "body_ms": 51.48, "exit_ms": 38.27, "total_ms": 224.16, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "transaction", "entered": true, "enter_ms": 26.56, "body_ms": 51.66, "exit_ms": 31.71, "total_ms": 109.92, "error": null}
+rabbitmq-1   |   Upgrading:   https://www.rabbitmq.com/docs/upgrade
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "pool", "entered": true, "enter_ms": 0.09, "body_ms": 70.05, "exit_ms": 79.09, "total_ms": 149.23, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "pool", "entered": true, "enter_ms": 183.6, "body_ms": 58.2, "exit_ms": 56.21, "total_ms": 298.0, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "transaction", "entered": true, "enter_ms": 33.23, "body_ms": 35.77, "exit_ms": 36.63, "total_ms": 105.63, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "pool", "entered": true, "enter_ms": 0.07, "body_ms": 53.87, "exit_ms": 65.5, "total_ms": 119.44, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "transaction", "entered": true, "enter_ms": 27.15, "body_ms": 44.45, "exit_ms": 28.59, "total_ms": 100.19, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "pool", "entered": true, "enter_ms": 0.07, "body_ms": 97.9, "exit_ms": 50.76, "total_ms": 148.72, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "pool", "entered": true, "enter_ms": 42.0, "body_ms": 65.7, "exit_ms": 36.04, "total_ms": 143.74, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "transaction", "entered": true, "enter_ms": 29.15, "body_ms": 62.93, "exit_ms": 18.86, "total_ms": 110.94, "error": null}
+rabbitmq-1   | 
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "transaction", "entered": true, "enter_ms": 21.15, "body_ms": 49.15, "exit_ms": 31.02, "total_ms": 101.31, "error": null}
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 82.88, "exit_ms": 66.64, "total_ms": 149.6, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "pool", "entered": true, "enter_ms": 0.07, "body_ms": 86.4, "exit_ms": 53.5, "total_ms": 139.97, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 59.82, "exit_ms": 49.72, "total_ms": 109.61, "error": null}
+rabbitmq-1   |   Logs: <stdout>
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "transaction", "entered": true, "enter_ms": 12.25, "body_ms": 14.98, "exit_ms": 87.5, "total_ms": 114.74, "error": null}
+rabbitmq-1   | 
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "pool", "entered": true, "enter_ms": 0.19, "body_ms": 88.12, "exit_ms": 67.28, "total_ms": 155.59, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "transaction", "entered": true, "enter_ms": 28.61, "body_ms": 41.31, "exit_ms": 34.2, "total_ms": 104.13, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 60.09, "exit_ms": 51.13, "total_ms": 111.29, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "transaction", "entered": true, "enter_ms": 2.68, "body_ms": 4.43, "exit_ms": 142.81, "total_ms": 149.91, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "01d99ef70ce8", "stage": "pool", "entered": true, "enter_ms": 0.09, "body_ms": 150.14, "exit_ms": 0.73, "total_ms": 150.96, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "transaction", "entered": true, "enter_ms": 32.49, "body_ms": 31.68, "exit_ms": 37.64, "total_ms": 101.81, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "pool", "entered": true, "enter_ms": 1644.03, "body_ms": 91.68, "exit_ms": 75.91, "total_ms": 1811.62, "error": null}
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rabbitmq-1   |   Config file(s): /etc/rabbitmq/conf.d/10-defaults.conf
+rabbitmq-1   | 
+rabbitmq-1   |   Starting broker...2026-12-09 13:51:18.154427+00:00 [info] <0.216.0> [0m
+rabbitmq-1   | 2026-12-09 13:51:18.154427+00:00 [info] <0.216.0>  node           : rabbit@rabbitmq[0m
+rabbitmq-1   | 2026-12-09 13:51:18.154427+00:00 [info] <0.216.0>  home dir       : /var/lib/rabbitmq[0m
+rabbitmq-1   | 2026-12-09 13:51:18.154427+00:00 [info] <0.216.0>  config file(s) : /etc/rabbitmq/conf.d/10-defaults.conf[0m
+rabbitmq-1   | 2026-12-09 13:51:18.154427+00:00 [info] <0.216.0>  cookie hash    : 3xNk4Jy12mPlP8VXSvZjfw==[0m
+rabbitmq-1   | 2026-12-09 13:51:18.154427+00:00 [info] <0.216.0>  log(s)         : <stdout>[0m
+rabbitmq-1   | 2026-12-09 13:51:18.154427+00:00 [info] <0.216.0>  data dir       : /var/lib/rabbitmq/mnesia/rabbit@rabbitmq[0m
+rabbitmq-1   | 2026-12-09 13:51:19.111219+00:00 [info] <0.216.0> Running boot step pre_boot defined by app rabbit[0m
+postgres-1   | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+postgres-1   | waiting for server to start....2026-12-09 13:51:12.876 UTC [48] LOG:  starting PostgreSQL 17.6 (Debian 17.6-2.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+postgres-1   | 2026-12-09 13:51:12.879 UTC [48] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-1        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-1        | Traceback (most recent call last):
+api-1        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-1        |     return await fut
+rabbitmq-1   | 2026-12-09 13:51:19.111356+00:00 [info] <0.216.0> Running boot step rabbit_global_counters defined by app rabbit[0m
+api-4        |     return await dependant.call(**values)
+rabbitmq-1   | 2026-12-09 13:51:19.111911+00:00 [info] <0.216.0> Running boot step rabbit_osiris_metrics defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:19.112077+00:00 [info] <0.216.0> Running boot step rabbit_core_metrics defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:19.113902+00:00 [info] <0.216.0> Running boot step rabbit_alarm defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:19.138202+00:00 [info] <0.285.0> Memory high watermark set to 6822 MiB (7153591910 bytes) of 11370 MiB (11922653184 bytes) total[0m
+postgres-1   | 2026-12-09 13:51:12.888 UTC [51] LOG:  database system was shut down at 2026-12-09 13:51:12 UTC
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rabbitmq-1   | 2026-12-09 13:51:19.145638+00:00 [info] <0.287.0> Enabling free disk space monitoring (disk free space: 992642027520, total memory: 11922653184)[0m
+rabbitmq-1   | 2026-12-09 13:51:19.145921+00:00 [info] <0.287.0> Disk free limit set to 50MB[0m
+rabbitmq-1   | 2026-12-09 13:51:19.150317+00:00 [info] <0.216.0> Running boot step code_server_cache defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:19.150518+00:00 [info] <0.216.0> Running boot step file_handle_cache defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:19.165457+00:00 [info] <0.290.0> Limiting to approx 1048479 file handles (943629 sockets)[0m
+rabbitmq-1   | 2026-12-09 13:51:19.165801+00:00 [info] <0.291.0> FHC read buffering: OFF[0m
+rabbitmq-1   | 2026-12-09 13:51:19.165978+00:00 [info] <0.291.0> FHC write buffering: ON[0m
+postgres-1   | 2026-12-09 13:51:12.898 UTC [48] LOG:  database system is ready to accept connections
+rabbitmq-1   | 2026-12-09 13:51:19.167267+00:00 [info] <0.216.0> Running boot step worker_pool defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:19.167523+00:00 [info] <0.270.0> Will use 16 processes for default worker pool[0m
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+postgres-1   |  done
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+postgres-1   | server started
+rabbitmq-1   | 2026-12-09 13:51:19.167649+00:00 [info] <0.270.0> Starting worker pool 'worker_pool' with 16 processes in it[0m
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+rabbitmq-1   | 2026-12-09 13:51:19.168561+00:00 [info] <0.216.0> Running boot step rabbit_registry defined by app rabbit[0m
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+postgres-1   | CREATE DATABASE
+postgres-1   | 
+postgres-1   | 
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+postgres-1   | /usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/001-schema.sql
+postgres-1   | CREATE TABLE
+rabbitmq-1   | 2026-12-09 13:51:19.168795+00:00 [info] <0.216.0> Running boot step database defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:19.169382+00:00 [info] <0.216.0> Peer discovery: configured backend: rabbit_peer_discovery_classic_config[0m
+rabbitmq-1   | [38;5;87m2026-12-09 13:51:19.171880+00:00 [notice] <0.271.0> Feature flags: attempt to enable `rabbitmq_4.0.0`...[0m
+rabbitmq-1   | [38;5;87m2026-12-09 13:51:19.188251+00:00 [notice] <0.271.0> Feature flags: `rabbitmq_4.0.0` enabled[0m
+rabbitmq-1   | [38;5;87m2026-12-09 13:51:19.188372+00:00 [notice] <0.271.0> Feature flags: attempt to enable `rabbitmq_4.1.0`...[0m
+rabbitmq-1   | [38;5;87m2026-12-09 13:51:19.206253+00:00 [notice] <0.271.0> Feature flags: `rabbitmq_4.1.0` enabled[0m
+rabbitmq-1   | [38;5;87m2026-12-09 13:51:19.206381+00:00 [notice] <0.271.0> Feature flags: attempt to enable `quorum_queue_non_voters`...[0m
+api-1        |            ^^^^^^^^^
+api-1        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-1        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-1        |          ^^^^^^^^^^^^^^^^^^^^^^^
+postgres-1   | CREATE INDEX
+postgres-1   | CREATE TABLE
+postgres-1   | CREATE INDEX
+postgres-1   | 
+postgres-1   | 
+postgres-1   | waiting for server to shut down...2026-12-09 13:51:13.190 UTC [48] LOG:  received fast shutdown request
+postgres-1   | .2026-12-09 13:51:13.193 UTC [48] LOG:  aborting any active transactions
+postgres-1   | 2026-12-09 13:51:13.196 UTC [48] LOG:  background worker "logical replication launcher" (PID 54) exited with exit code 1
+postgres-1   | 2026-12-09 13:51:13.197 UTC [49] LOG:  shutting down
+postgres-1   | 2026-12-09 13:51:13.199 UTC [49] LOG:  checkpoint starting: shutdown immediate
+rabbitmq-1   | [38;5;87m2026-12-09 13:51:19.222871+00:00 [notice] <0.271.0> Feature flags: `quorum_queue_non_voters` enabled[0m
+rabbitmq-1   | [38;5;87m2026-12-09 13:51:19.222996+00:00 [notice] <0.271.0> Feature flags: attempt to enable `detailed_queues_endpoint`...[0m
+api-1        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-1        |     await getter
+api-1        | asyncio.exceptions.CancelledError
+api-1        | 
+rabbitmq-1   | [38;5;87m2026-12-09 13:51:19.239105+00:00 [notice] <0.271.0> Feature flags: `detailed_queues_endpoint` enabled[0m
+api-4        |     return await compat.wait_for(
+rabbitmq-1   | [38;5;87m2026-12-09 13:51:19.239209+00:00 [notice] <0.271.0> Feature flags: attempt to enable `rabbit_exchange_type_local_random`...[0m
+postgres-1   | 2026-12-09 13:51:13.315 UTC [49] LOG:  checkpoint complete: wrote 936 buffers (2.9%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.030 s, sync=0.081 s, total=0.119 s; sync files=315, longest=0.004 s, average=0.001 s; distance=4322 kB, estimate=4322 kB; lsn=0/191D9E8, redo lsn=0/191D9E8
+postgres-1   | 2026-12-09 13:51:13.330 UTC [48] LOG:  database system is shut down
+postgres-1   |  done
+rabbitmq-1   | [38;5;87m2026-12-09 13:51:19.255022+00:00 [notice] <0.271.0> Feature flags: `rabbit_exchange_type_local_random` enabled[0m
+rabbitmq-1   | [38;5;87m2026-12-09 13:51:19.255177+00:00 [notice] <0.271.0> Feature flags: attempt to enable `message_containers_deaths_v2`...[0m
+rabbitmq-1   | [38;5;87m2026-12-09 13:51:19.272159+00:00 [notice] <0.271.0> Feature flags: `message_containers_deaths_v2` enabled[0m
+rabbitmq-1   | 2026-12-09 13:51:19.272562+00:00 [info] <0.216.0> DB: virgin node -> run peer discovery[0m
+rabbitmq-1   | [38;5;214m2026-12-09 13:51:19.272680+00:00 [warning] <0.216.0> Classic peer discovery backend: list of nodes does not contain the local node [][0m
+postgres-1   | server stopped
+postgres-1   | 
+postgres-1   | PostgreSQL init process complete; ready for start up.
+postgres-1   | 
+postgres-1   | 2026-12-09 13:51:13.430 UTC [1] LOG:  starting PostgreSQL 17.6 (Debian 17.6-2.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+rabbitmq-1   | [38;5;87m2026-12-09 13:51:19.297011+00:00 [notice] <0.45.0> Application mnesia exited with reason: stopped[0m
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+rabbitmq-1   | 2026-12-09 13:51:19.754620+00:00 [info] <0.216.0> Waiting for Mnesia tables for 30000 ms, 9 retries left[0m
+rabbitmq-1   | 2026-12-09 13:51:19.754939+00:00 [info] <0.216.0> Successfully synced tables from a peer[0m
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1        | The above exception was the direct cause of the following exception:
+api-1        | 
+api-1        | Traceback (most recent call last):
+api-1        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+rabbitmq-1   | 2026-12-09 13:51:19.755316+00:00 [info] <0.216.0> Waiting for Mnesia tables for 30000 ms, 9 retries left[0m
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+postgres-1   | 2026-12-09 13:51:13.430 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+postgres-1   | 2026-12-09 13:51:13.430 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+rabbitmq-1   | 2026-12-09 13:51:19.755880+00:00 [info] <0.216.0> Successfully synced tables from a peer[0m
+rabbitmq-1   | 2026-12-09 13:51:19.783761+00:00 [info] <0.216.0> Waiting for Mnesia tables for 30000 ms, 9 retries left[0m
+rabbitmq-1   | 2026-12-09 13:51:19.784266+00:00 [info] <0.216.0> Successfully synced tables from a peer[0m
+rabbitmq-1   | 2026-12-09 13:51:19.784966+00:00 [info] <0.216.0> Running boot step tracking_metadata_store defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:19.785184+00:00 [info] <0.500.0> Setting up a table for connection tracking on this node: tracked_connection[0m
+api-1        |     await app(scope, receive, sender)
+api-1        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-1        |     response = await f(request)
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+postgres-1   | 2026-12-09 13:51:13.434 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+api-1        |                ^^^^^^^^^^^^^^^^
+api-1        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+rabbitmq-1   | 2026-12-09 13:51:19.785453+00:00 [info] <0.500.0> Setting up a table for per-vhost connection counting on this node: tracked_connection_per_vhost[0m
+rabbitmq-1   | 2026-12-09 13:51:19.785610+00:00 [info] <0.500.0> Setting up a table for per-user connection counting on this node: tracked_connection_per_user[0m
+rabbitmq-1   | 2026-12-09 13:51:19.785713+00:00 [info] <0.500.0> Setting up a table for channel tracking on this node: tracked_channel[0m
+api-1        |     raw_response = await run_endpoint_function(
+api-1        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+postgres-1   | 2026-12-09 13:51:13.440 UTC [66] LOG:  database system was shut down at 2026-12-09 13:51:13 UTC
+postgres-1   | 2026-12-09 13:51:13.447 UTC [1] LOG:  database system is ready to accept connections
+api-1        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-1        |     return await dependant.call(**values)
+api-1        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rabbitmq-1   | 2026-12-09 13:51:19.785869+00:00 [info] <0.500.0> Setting up a table for channel tracking on this node: tracked_channel_per_user[0m
+rabbitmq-1   | 2026-12-09 13:51:19.786002+00:00 [info] <0.216.0> Running boot step networking_metadata_store defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:19.786161+00:00 [info] <0.216.0> Running boot step feature_flags defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:19.786533+00:00 [info] <0.216.0> Running boot step codec_correctness_check defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:19.786624+00:00 [info] <0.216.0> Running boot step external_infrastructure defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:19.786808+00:00 [info] <0.216.0> Running boot step rabbit_event defined by app rabbit[0m
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-1        |   File "/app/api.py", line 177, in create_notification
+api-1        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-1        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+rabbitmq-1   | 2026-12-09 13:51:19.787178+00:00 [info] <0.216.0> Running boot step rabbit_auth_mechanism_amqplain defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:19.787356+00:00 [info] <0.216.0> Running boot step rabbit_auth_mechanism_anonymous defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:19.787543+00:00 [info] <0.216.0> Running boot step rabbit_auth_mechanism_cr_demo defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:19.787646+00:00 [info] <0.216.0> Running boot step rabbit_auth_mechanism_plain defined by app rabbit[0m
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-1        |     return await anext(self.gen)
+api-1        |            ^^^^^^^^^^^^^^^^^^^^^
+api-1        |   File "/app/api.py", line 36, in timed_db_context
+api-1        |     async with context as resource:
+api-4        | Traceback (most recent call last):
+rabbitmq-1   | 2026-12-09 13:51:19.787746+00:00 [info] <0.216.0> Running boot step rabbit_exchange_type_direct defined by app rabbit[0m
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+rabbitmq-1   | 2026-12-09 13:51:19.787840+00:00 [info] <0.216.0> Running boot step rabbit_exchange_type_fanout defined by app rabbit[0m
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+rabbitmq-1   | 2026-12-09 13:51:19.787936+00:00 [info] <0.216.0> Running boot step rabbit_exchange_type_headers defined by app rabbit[0m
+api-1        |                ^^^^^^^
+api-1        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-1        |     self.connection = await self.pool._acquire(self.timeout)
+rabbitmq-1   | 2026-12-09 13:51:19.788263+00:00 [info] <0.216.0> Running boot step rabbit_exchange_type_local_random defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:19.788461+00:00 [info] <0.216.0> Running boot step rabbit_exchange_type_topic defined by app rabbit[0m
+api-1        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-1        |     return await compat.wait_for(
+api-1        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-1        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-1        |     async with timeouts.timeout(timeout):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+rabbitmq-1   | 2026-12-09 13:51:19.788643+00:00 [info] <0.216.0> Running boot step rabbit_priority_queue defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:19.788850+00:00 [info] <0.216.0> Priority queues enabled, real BQ is rabbit_variable_queue[0m
+rabbitmq-1   | 2026-12-09 13:51:19.789045+00:00 [info] <0.216.0> Running boot step kernel_ready defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:19.789183+00:00 [info] <0.216.0> Running boot step pg_local_amqp_connection defined by app rabbit[0m
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rabbitmq-1   | 2026-12-09 13:51:19.814623+00:00 [info] <0.216.0> Running boot step pg_local_amqp_session defined by app rabbit[0m
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+rabbitmq-1   | 2026-12-09 13:51:19.815049+00:00 [info] <0.216.0> Running boot step rabbit_sysmon_minder defined by app rabbit[0m
+api-1        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-1        |     raise TimeoutError from exc_val
+api-1        | TimeoutError
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+rabbitmq-1   | 2026-12-09 13:51:19.815508+00:00 [info] <0.216.0> Running boot step rabbit_epmd_monitor defined by app rabbit[0m
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 48.44, "exit_ms": 63.84, "total_ms": 112.35, "error": null}
+api-4        |     async with context as resource:
+rabbitmq-1   | 2026-12-09 13:51:19.817346+00:00 [info] <0.509.0> epmd monitor knows us, inter-node communication (distribution) port: 25672[0m
+rabbitmq-1   | 2026-12-09 13:51:19.817605+00:00 [info] <0.216.0> Running boot step guid_generator defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:19.822672+00:00 [info] <0.216.0> Running boot step rabbit_node_monitor defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:19.823300+00:00 [info] <0.513.0> Starting rabbit_node_monitor (in ignore mode)[0m
+api-1        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-1        | Traceback (most recent call last):
+api-1        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-1        |     return await fut
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1        |            ^^^^^^^^^
+api-1        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-1        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |     return await compat.wait_for(
+rabbitmq-1   | 2026-12-09 13:51:19.823692+00:00 [info] <0.216.0> Running boot step delegate_sup defined by app rabbit[0m
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+rabbitmq-1   | 2026-12-09 13:51:19.824879+00:00 [info] <0.216.0> Running boot step rabbit_fifo_dlx_sup defined by app rabbit[0m
+api-1        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-1        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+rabbitmq-1   | 2026-12-09 13:51:19.825127+00:00 [info] <0.216.0> Running boot step core_initialized defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:19.825320+00:00 [info] <0.216.0> Running boot step rabbit_channel_tracking_handler defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:19.825499+00:00 [info] <0.216.0> Running boot step rabbit_classic_queue defined by app rabbit[0m
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+rabbitmq-1   | 2026-12-09 13:51:19.825728+00:00 [info] <0.216.0> Running boot step rabbit_connection_tracking_handler defined by app rabbit[0m
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-1        |     await getter
+api-1        | asyncio.exceptions.CancelledError
+api-1        | 
+api-1        | The above exception was the direct cause of the following exception:
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-1        | 
+api-1        | Traceback (most recent call last):
+api-1        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+rabbitmq-1   | 2026-12-09 13:51:19.825859+00:00 [info] <0.216.0> Running boot step rabbit_definitions_hashing defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:19.825969+00:00 [info] <0.216.0> Running boot step rabbit_exchange_parameters defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:20.549948+00:00 [info] <0.216.0> Running boot step rabbit_policies defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:20.550750+00:00 [info] <0.216.0> Running boot step rabbit_policy defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:20.550954+00:00 [info] <0.216.0> Running boot step rabbit_quorum_memory_manager defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:20.551095+00:00 [info] <0.216.0> Running boot step rabbit_quorum_queue defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:20.551316+00:00 [info] <0.216.0> Running boot step rabbit_stream_coordinator defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:20.551635+00:00 [info] <0.216.0> Running boot step rabbit_vhost_limit defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:20.551831+00:00 [info] <0.216.0> Running boot step rabbit_mgmt_reset_handler defined by app rabbitmq_management[0m
+rabbitmq-1   | 2026-12-09 13:51:20.551943+00:00 [info] <0.216.0> Running boot step rabbit_mgmt_db_handler defined by app rabbitmq_management_agent[0m
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-1        |     await app(scope, receive, sender)
+api-1        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-1        |     response = await f(request)
+api-1        |                ^^^^^^^^^^^^^^^^
+api-1        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-1        |     raw_response = await run_endpoint_function(
+api-1        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rabbitmq-1   | 2026-12-09 13:51:20.552005+00:00 [info] <0.216.0> Management plugin: using rates mode 'basic'[0m
+api-1        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+rabbitmq-1   | 2026-12-09 13:51:20.553141+00:00 [info] <0.216.0> Running boot step recovery defined by app rabbit[0m
+api-1        |     return await dependant.call(**values)
+rabbitmq-1   | 2026-12-09 13:51:20.585993+00:00 [info] <0.216.0> Running boot step empty_db_check defined by app rabbit[0m
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+rabbitmq-1   | 2026-12-09 13:51:20.586139+00:00 [info] <0.216.0> Will seed default virtual host and user...[0m
+rabbitmq-1   | 2026-12-09 13:51:20.586371+00:00 [info] <0.216.0> Adding vhost '/' (description: 'Default virtual host', tags: [])[0m
+rabbitmq-1   | 2026-12-09 13:51:20.616311+00:00 [info] <0.556.0> Making sure data directory '/var/lib/rabbitmq/mnesia/rabbit@rabbitmq/msg_stores/vhosts/628WB79CIFDYO9LJI6DKMI09L' for vhost '/' exists[0m
+rabbitmq-1   | 2026-12-09 13:51:20.620318+00:00 [info] <0.556.0> Setting segment_entry_count for vhost '/' with 0 queues to '2048'[0m
+rabbitmq-1   | 2026-12-09 13:51:20.645946+00:00 [info] <0.556.0> Starting message stores for vhost '/'[0m
+rabbitmq-1   | 2026-12-09 13:51:20.649904+00:00 [info] <0.556.0> Started message store of type transient for vhost '/'[0m
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-1        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1        |   File "/app/api.py", line 177, in create_notification
+api-1        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rabbitmq-1   | [38;5;214m2026-12-09 13:51:20.651889+00:00 [warning] <0.570.0> Message store "628WB79CIFDYO9LJI6DKMI09L/msg_store_persistent": rebuilding indices from scratch[0m
+rabbitmq-1   | 2026-12-09 13:51:20.653959+00:00 [info] <0.556.0> Started message store of type persistent for vhost '/'[0m
+rabbitmq-1   | 2026-12-09 13:51:20.654204+00:00 [info] <0.556.0> Recovering 0 queues of type rabbit_classic_queue took 32ms[0m
+rabbitmq-1   | 2026-12-09 13:51:20.654279+00:00 [info] <0.556.0> Recovering 0 queues of type rabbit_quorum_queue took 0ms[0m
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+rabbitmq-1   | 2026-12-09 13:51:20.654394+00:00 [info] <0.556.0> Recovering 0 queues of type rabbit_stream_queue took 0ms[0m
+rabbitmq-1   | 2026-12-09 13:51:20.661897+00:00 [info] <0.216.0> Created user 'notify'[0m
+rabbitmq-1   | 2026-12-09 13:51:20.665590+00:00 [info] <0.216.0> Successfully set user tags for user 'notify' to [administrator][0m
+rabbitmq-1   | 2026-12-09 13:51:20.670871+00:00 [info] <0.216.0> Successfully set permissions for user 'notify' in virtual host '/' to '.*', '.*', '.*'[0m
+api-1        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rabbitmq-1   | 2026-12-09 13:51:20.671122+00:00 [info] <0.216.0> Running boot step rabbit_observer_cli defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:20.671294+00:00 [info] <0.216.0> Running boot step rabbit_core_metrics_gc defined by app rabbit[0m
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rabbitmq-1   | 2026-12-09 13:51:20.671590+00:00 [info] <0.216.0> Running boot step background_gc defined by app rabbit[0m
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-1        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-1        |     return await anext(self.gen)
+api-1        |            ^^^^^^^^^^^^^^^^^^^^^
+rabbitmq-1   | 2026-12-09 13:51:20.672022+00:00 [info] <0.216.0> Running boot step routing_ready defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:20.672117+00:00 [info] <0.216.0> Running boot step pre_flight defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:20.672269+00:00 [info] <0.216.0> Running boot step notify_cluster defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:20.672368+00:00 [info] <0.216.0> Running boot step networking defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:20.672481+00:00 [info] <0.216.0> Running boot step rabbit_quorum_queue_periodic_membership_reconciliation defined by app rabbit[0m
+api-1        |   File "/app/api.py", line 36, in timed_db_context
+api-1        |     async with context as resource:
+api-1        |                ^^^^^^^
+rabbitmq-1   | 2026-12-09 13:51:20.672662+00:00 [info] <0.216.0> Running boot step definition_import_worker_pool defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:20.672786+00:00 [info] <0.270.0> Starting worker pool 'definition_import_pool' with 16 processes in it[0m
+rabbitmq-1   | 2026-12-09 13:51:20.674835+00:00 [info] <0.216.0> Running boot step cluster_name defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:20.675086+00:00 [info] <0.216.0> Initialising internal cluster ID to 'rabbitmq-cluster-id-sbDIJK4Ude1S1_ABWDK8Dg'[0m
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+rabbitmq-1   | 2026-12-09 13:51:20.678384+00:00 [info] <0.216.0> Running boot step virtual_host_reconciliation defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:20.678893+00:00 [info] <0.216.0> Running boot step direct_client defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:20.679061+00:00 [info] <0.216.0> Running boot step cluster_tags defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:51:20.683585+00:00 [info] <0.216.0> Running boot step rabbit_management_load_definitions defined by app rabbitmq_management[0m
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |     return await compat.wait_for(
+rabbitmq-1   | 2026-12-09 13:51:20.683843+00:00 [info] <0.619.0> Resetting node maintenance status[0m
+rabbitmq-1   | [38;5;214m2026-12-09 13:51:21.127609+00:00 [warning] <0.641.0> Deprecated features: `management_metrics_collection`: Feature `management_metrics_collection` is deprecated.[0m
+rabbitmq-1   | [38;5;214m2026-12-09 13:51:21.127609+00:00 [warning] <0.641.0> By default, this feature can still be used for now.[0m
+api-1        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-1        |     self.connection = await self.pool._acquire(self.timeout)
+api-1        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-1        |     return await compat.wait_for(
+rabbitmq-1   | [38;5;214m2026-12-09 13:51:21.127609+00:00 [warning] <0.641.0> Its use will not be permitted by default in a future minor RabbitMQ version and the feature will be removed from a future major RabbitMQ version; actual versions to be determined.[0m
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+rabbitmq-1   | [38;5;214m2026-12-09 13:51:21.127609+00:00 [warning] <0.641.0> To continue using this feature when it is not permitted by default, set the following parameter in your configuration:[0m
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-1        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-1        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+rabbitmq-1   | [38;5;214m2026-12-09 13:51:21.127609+00:00 [warning] <0.641.0>     "deprecated_features.permit.management_metrics_collection = true"[0m
+rabbitmq-1   | [38;5;214m2026-12-09 13:51:21.127609+00:00 [warning] <0.641.0> To test RabbitMQ as if the feature was removed, set this in your configuration:[0m
+rabbitmq-1   | [38;5;214m2026-12-09 13:51:21.127609+00:00 [warning] <0.641.0>     "deprecated_features.permit.management_metrics_collection = false"[0m
+rabbitmq-1   | 2026-12-09 13:51:21.219272+00:00 [info] <0.677.0> Management plugin: HTTP (non-TLS) listener started on port 15672[0m
+api-1        |     async with timeouts.timeout(timeout):
+api-1        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-1        |     raise TimeoutError from exc_val
+api-4        |     return await fut
+api-1        | TimeoutError
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "pool", "entered": true, "enter_ms": 0.07, "body_ms": 47.43, "exit_ms": 67.61, "total_ms": 115.11, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "transaction", "entered": true, "enter_ms": 22.49, "body_ms": 54.93, "exit_ms": 22.65, "total_ms": 100.07, "error": null}
+api-1        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-1        | Traceback (most recent call last):
+rabbitmq-1   | 2026-12-09 13:51:21.219573+00:00 [info] <0.705.0> Statistics database started.[0m
+rabbitmq-1   | 2026-12-09 13:51:21.219782+00:00 [info] <0.704.0> Starting worker pool 'management_worker_pool' with 3 processes in it[0m
+api-1        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-1        |     return await fut
+api-1        |            ^^^^^^^^^
+api-1        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+rabbitmq-1   | 2026-12-09 13:51:21.260883+00:00 [info] <0.716.0> Prometheus metrics: HTTP (non-TLS) listener started on port 15692[0m
+rabbitmq-1   | 2026-12-09 13:51:21.261171+00:00 [info] <0.619.0> Ready to start client connection listeners[0m
+rabbitmq-1   | 2026-12-09 13:51:21.264086+00:00 [info] <0.760.0> started TCP listener on [::]:5672[0m
+rabbitmq-1   | 2026-12-09 13:51:21.435693+00:00 [info] <0.764.0> accepting AMQP connection 192.168.16.8:59638 -> 192.168.16.2:5672[0m
+api-4        |            ^^^^^^^^^
+rabbitmq-1   | 2026-12-09 13:51:21.452004+00:00 [info] <0.764.0> connection 192.168.16.8:59638 -> 192.168.16.2:5672: user 'notify' authenticated and granted access to vhost '/'[0m
+rabbitmq-1   |  completed with 4 plugins.
+rabbitmq-1   | 2026-12-09 13:51:21.457712+00:00 [info] <0.619.0> Server startup complete; 4 plugins started.[0m
+rabbitmq-1   | 2026-12-09 13:51:21.457712+00:00 [info] <0.619.0>  * rabbitmq_prometheus[0m
+rabbitmq-1   | 2026-12-09 13:51:21.457712+00:00 [info] <0.619.0>  * rabbitmq_management[0m
+api-1        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-1        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-1        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+rabbitmq-1   | 2026-12-09 13:51:21.457712+00:00 [info] <0.619.0>  * rabbitmq_management_agent[0m
+rabbitmq-1   | 2026-12-09 13:51:21.457712+00:00 [info] <0.619.0>  * rabbitmq_web_dispatch[0m
+rabbitmq-1   | 2026-12-09 13:51:21.487390+00:00 [info] <0.10.0> Time to start RabbitMQ: 9598 ms[0m
+api-1        |     await getter
+api-1        | asyncio.exceptions.CancelledError
+api-1        | 
+api-1        | The above exception was the direct cause of the following exception:
+api-1        | 
+api-1        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-1        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-1        |     await app(scope, receive, sender)
+api-1        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-1        |     response = await f(request)
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-1        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-1        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-1        |     raw_response = await run_endpoint_function(
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-1        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-1        |     return await dependant.call(**values)
+api-1        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-1        |   File "/app/api.py", line 177, in create_notification
+api-1        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-1        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-1        |     return await anext(self.gen)
+api-1        |            ^^^^^^^^^^^^^^^^^^^^^
+api-1        |   File "/app/api.py", line 36, in timed_db_context
+api-1        |     async with context as resource:
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-1        |                ^^^^^^^
+api-1        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-1        |     self.connection = await self.pool._acquire(self.timeout)
+api-1        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1        |     return await compat.wait_for(
+api-1        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-1        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-1        |     async with timeouts.timeout(timeout):
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-1        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-1        |     raise TimeoutError from exc_val
+api-1        | TimeoutError
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "pool", "entered": true, "enter_ms": 967.29, "body_ms": 102.6, "exit_ms": 47.41, "total_ms": 1117.29, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "transaction", "entered": true, "enter_ms": 22.25, "body_ms": 31.56, "exit_ms": 50.08, "total_ms": 103.9, "error": null}
+api-4        |     return await compat.wait_for(
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 120.47, "exit_ms": 26.46, "total_ms": 147.02, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "transaction", "entered": true, "enter_ms": 32.82, "body_ms": 25.95, "exit_ms": 43.24, "total_ms": 102.01, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "pool", "entered": true, "enter_ms": 79.32, "body_ms": 95.41, "exit_ms": 67.8, "total_ms": 242.53, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "transaction", "entered": true, "enter_ms": 19.12, "body_ms": 59.24, "exit_ms": 27.39, "total_ms": 105.75, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "pool", "entered": true, "enter_ms": 78.54, "body_ms": 89.63, "exit_ms": 54.51, "total_ms": 222.69, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "transaction", "entered": true, "enter_ms": 12.64, "body_ms": 7.81, "exit_ms": 177.99, "total_ms": 198.44, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "f775a7264d31", "stage": "pool", "entered": true, "enter_ms": 0.06, "body_ms": 198.74, "exit_ms": 4.68, "total_ms": 203.48, "error": null}
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |     return await compat.wait_for(
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |     return await compat.wait_for(
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |     return await compat.wait_for(
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |     return await compat.wait_for(
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |     return await compat.wait_for(
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |     return await compat.wait_for(
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |     return await compat.wait_for(
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |     return await compat.wait_for(
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |     return await compat.wait_for(
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |     return await compat.wait_for(
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |     return await compat.wait_for(
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |     return await compat.wait_for(
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |     return await compat.wait_for(
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |     return await compat.wait_for(
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |     return await compat.wait_for(
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |     return await compat.wait_for(
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |     return await compat.wait_for(
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |     return await compat.wait_for(
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | WARNING:api:DB_TIMING {"instance": "631d134de6da", "stage": "pool", "entered": true, "enter_ms": 0.12, "body_ms": 59.61, "exit_ms": 50.3, "total_ms": 110.03, "error": null}
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |     return await compat.wait_for(
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |     return await compat.wait_for(
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |     return await compat.wait_for(
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |     return await compat.wait_for(
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |     return await compat.wait_for(
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |     return await compat.wait_for(
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |     return await compat.wait_for(
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |     return await compat.wait_for(
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |     return await compat.wait_for(
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |     return await compat.wait_for(
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |     return await compat.wait_for(
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |     return await compat.wait_for(
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |     return await compat.wait_for(
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |     return await compat.wait_for(
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |     return await compat.wait_for(
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |     return await compat.wait_for(
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |     return await compat.wait_for(
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |     return await compat.wait_for(
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |     return await compat.wait_for(
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError
+api-4        | ERROR:api:Database operation failed: TimeoutError; method=POST; path=/notifications
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+api-4        |     return await fut
+api-4        |            ^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 847, in _acquire_impl
+api-4        |     ch = await self._queue.get()  # type: PoolConnectionHolder
+api-4        |          ^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/queues.py", line 158, in get
+api-4        |     await getter
+api-4        | asyncio.exceptions.CancelledError
+api-4        | 
+api-4        | The above exception was the direct cause of the following exception:
+api-4        | 
+api-4        | Traceback (most recent call last):
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+api-4        |     await app(scope, receive, sender)
+api-4        |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+api-4        |     response = await f(request)
+api-4        |                ^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+api-4        |     raw_response = await run_endpoint_function(
+api-4        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+api-4        |     return await dependant.call(**values)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 177, in create_notification
+api-4        |     async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+api-4        |     return await anext(self.gen)
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/app/api.py", line 36, in timed_db_context
+api-4        |     async with context as resource:
+api-4        |                ^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 1024, in __aenter__
+api-4        |     self.connection = await self.pool._acquire(self.timeout)
+api-4        |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/site-packages/asyncpg/pool.py", line 866, in _acquire
+api-4        |     return await compat.wait_for(
+api-4        |            ^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+api-4        |     async with timeouts.timeout(timeout):
+api-4        |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+api-4        |   File "/usr/local/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+api-4        |     raise TimeoutError from exc_val
+api-4        | TimeoutError

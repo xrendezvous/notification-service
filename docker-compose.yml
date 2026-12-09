@@ -21,7 +21,7 @@ services:
   postgres:
     image: postgres:17.6-bookworm
     restart: unless-stopped
-    cpus: 2.0
+    cpus: 4.0
     mem_limit: 2g
 
     environment:
@@ -52,7 +52,7 @@ services:
     image: rabbitmq:4.1.0-management
     hostname: rabbitmq
     restart: unless-stopped
-    cpus: 1.0
+    cpus: 2.0
     mem_limit: 1g
 
     environment:
@@ -163,9 +163,6 @@ services:
     user: "0:0"
     cpus: 2.0
     mem_limit: 2g
-
-    environment:
-      K6_NO_USAGE_REPORT: "true"
 
     volumes:
       - ./load.js:/scripts/load.js:ro

@@ -1,0 +1,11 @@
+ status | count 
+--------+-------
+ sent   |  7047
+ failed |     1
+(2 rows)
+
+ pending | published 
+---------+-----------
+       0 |      7482
+(1 row)
+

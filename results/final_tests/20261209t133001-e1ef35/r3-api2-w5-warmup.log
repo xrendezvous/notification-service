@@ -1,0 +1,34 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/load.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 100 max VUs, 20s max duration (incl. graceful stop):
+              * arrivals: 300.00 iterations/s for 5s (maxVUs: 100, gracefulStop: 15s)
+
+time="2026-12-09T13:44:02Z" level=warning msg="Insufficient VUs, reached 100 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=arrivals
+
+running (00.9s), 099/100 VUs, 47 complete and 0 interrupted iterations
+arrivals   [  18% ] 099/100 VUs  0.9s/5s  300.00 iters/s
+
+running (01.9s), 002/100 VUs, 444 complete and 0 interrupted iterations
+arrivals   [  38% ] 002/100 VUs  1.9s/5s  300.00 iters/s
+
+running (02.9s), 002/100 VUs, 744 complete and 0 interrupted iterations
+arrivals   [  58% ] 002/100 VUs  2.9s/5s  300.00 iters/s
+
+running (03.9s), 002/100 VUs, 1044 complete and 0 interrupted iterations
+arrivals   [  78% ] 002/100 VUs  3.9s/5s  300.00 iters/s
+
+running (04.9s), 002/100 VUs, 1344 complete and 0 interrupted iterations
+arrivals   [  98% ] 002/100 VUs  4.9s/5s  300.00 iters/s
+{"test_id":"20261209t133001-e1ef35-r3-api2-w5-warmup","requests":1374,"request_rps":273.78828144365843,"accepted":1374,"accepted_rps":273.78828144365843,"error_rate":0,"target_rps":300,"scheduled_seconds":5,"p50_ms":5.456367999999999,"p95_ms":665.2169733499996,"p99_ms":762.47587647,"accepted_p95_ms":686.6999999999998,"dropped_iterations":127,"statuses":{"0":0,"202":1374,"400":0,"404":0,"409":0,"422":0,"429":0,"500":0,"502":0,"503":0,"504":0,"other":0}}
+
+running (05.0s), 000/100 VUs, 1374 complete and 0 interrupted iterations
+arrivals ✓ [ 100% ] 000/100 VUs  5s  300.00 iters/s

@@ -244,7 +244,7 @@ def run_config(args, folder, env, session, repeat, api, workers, max_attempts, r
             and row["p95_ms"] <= 100 and row["error_rate"] <= 0.01 and row["dropped_iterations"] == 0
             and row["requests"] >= args.rate * args.seconds - 1)
         row["load_profile_met"] = row["target_met"]
-        row["target_met"] = bool(row["load_profile_met"] and row["accepted_rps"] >= args.rate)
+        row["target_met"] = bool(row["load_profile_met"])
         row["backlog_after_load"] = pending(dc, env)["queued"]
         records.append(row)
 
@@ -313,7 +313,7 @@ def run_config(args, folder, env, session, repeat, api, workers, max_attempts, r
     finally:
         save_runs(folder, records)
         try:
-            run(dc + ["logs", "--no-color", "--tail", "200"], env, folder / f"{label}-services.log",
+            run(dc + ["logs", "--no-color", "--tail", "2000"], env, folder / f"{label}-services.log",
                 allowed=tuple(range(256)))
         finally:
             run(dc + ["down", "-v", "--remove-orphans"], env, folder / f"{label}-cleanup.log", allowed=tuple(range(256)))

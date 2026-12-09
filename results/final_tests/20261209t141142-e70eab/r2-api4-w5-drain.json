@@ -1,0 +1,107 @@
+[
+  {
+    "t": 4.99,
+    "queued": 11017,
+    "outbox_pending": 38,
+    "messages_ready": 9674,
+    "messages_unacknowledged": 60
+  },
+  {
+    "t": 9.64,
+    "queued": 8856,
+    "outbox_pending": 48,
+    "messages_ready": 8006,
+    "messages_unacknowledged": 60
+  },
+  {
+    "t": 14.58,
+    "queued": 7138,
+    "outbox_pending": 45,
+    "messages_ready": 6450,
+    "messages_unacknowledged": 40
+  },
+  {
+    "t": 19.42,
+    "queued": 5866,
+    "outbox_pending": 45,
+    "messages_ready": 5205,
+    "messages_unacknowledged": 40
+  },
+  {
+    "t": 23.84,
+    "queued": 4598,
+    "outbox_pending": 55,
+    "messages_ready": 4021,
+    "messages_unacknowledged": 40
+  },
+  {
+    "t": 29.39,
+    "queued": 3564,
+    "outbox_pending": 46,
+    "messages_ready": 3054,
+    "messages_unacknowledged": 20
+  },
+  {
+    "t": 33.55,
+    "queued": 2739,
+    "outbox_pending": 40,
+    "messages_ready": 2436,
+    "messages_unacknowledged": 20
+  },
+  {
+    "t": 38.2,
+    "queued": 2132,
+    "outbox_pending": 38,
+    "messages_ready": 1747,
+    "messages_unacknowledged": 20
+  },
+  {
+    "t": 42.81,
+    "queued": 1462,
+    "outbox_pending": 56,
+    "messages_ready": 1126,
+    "messages_unacknowledged": 20
+  },
+  {
+    "t": 46.88,
+    "queued": 754,
+    "outbox_pending": 38,
+    "messages_ready": 449,
+    "messages_unacknowledged": 20
+  },
+  {
+    "t": 51.75,
+    "queued": 151,
+    "outbox_pending": 83,
+    "messages_ready": 0,
+    "messages_unacknowledged": 1
+  },
+  {
+    "t": 55.58,
+    "queued": 14,
+    "outbox_pending": 13,
+    "messages_ready": 0,
+    "messages_unacknowledged": 0
+  },
+  {
+    "t": 59.41,
+    "queued": 8,
+    "outbox_pending": 8,
+    "messages_ready": 0,
+    "messages_unacknowledged": 0
+  },
+  {
+    "t": 63.31,
+    "queued": 1,
+    "outbox_pending": 1,
+    "messages_ready": 0,
+    "messages_unacknowledged": 0
+  },
+  {
+    "t": 66.88,
+    "queued": 0,
+    "outbox_pending": 0,
+    "messages_ready": 0,
+    "messages_unacknowledged": 0
+  }
+]

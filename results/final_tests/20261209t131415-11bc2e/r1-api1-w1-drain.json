@@ -1,0 +1,30 @@
+[
+  {
+    "t": 4.11,
+    "queued": 250,
+    "outbox_pending": 10,
+    "messages_ready": 149,
+    "messages_unacknowledged": 4
+  },
+  {
+    "t": 10.25,
+    "queued": 72,
+    "outbox_pending": 9,
+    "messages_ready": 0,
+    "messages_unacknowledged": 1
+  },
+  {
+    "t": 15.14,
+    "queued": 2,
+    "outbox_pending": 2,
+    "messages_ready": 0,
+    "messages_unacknowledged": 0
+  },
+  {
+    "t": 19.75,
+    "queued": 0,
+    "outbox_pending": 0,
+    "messages_ready": 0,
+    "messages_unacknowledged": 0
+  }
+]

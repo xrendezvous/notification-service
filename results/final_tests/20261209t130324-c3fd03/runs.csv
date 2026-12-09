@@ -1,0 +1,2 @@
+test_id,requests,request_rps,accepted,accepted_rps,error_rate,target_rps,scheduled_seconds,p50_ms,p95_ms,p99_ms,accepted_p95_ms,dropped_iterations,status_0,status_202,status_400,status_404,status_409,status_422,status_429,status_500,status_502,status_503,status_504,status_other,repeat,api_replicas,workers,publishers,k6_exit_code,target_met,load_profile_met,backlog_after_load
+20261209t130324-c3fd03-r1-api4-w0-measure,15000,457.1940663756081,15000,457.1940663756081,0,500,30,7.295998,73.03206149999995,351.0340581400002,78,0,0,15000,0,0,0,0,0,0,0,0,0,0,1,4,0,1,0,True,True,19320

@@ -1,0 +1,395 @@
+api-4        | INFO:     Started server process [7]
+api-4        | INFO:     Waiting for application startup.
+nginx-1      | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+postgres-1   | The files belonging to this database system will be owned by user "postgres".
+rabbitmq-1   | 2026-12-09 13:21:53.822211+00:00 [notice] <0.45.0> Application syslog exited with reason: stopped
+postgres-1   | This user must also own the server process.
+postgres-1   | 
+api-4        | INFO:     Application startup complete.
+api-3        | INFO:     Started server process [7]
+api-4        | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+postgres-1   | The database cluster will be initialized with locale "en_US.utf8".
+nginx-1      | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+api-2        | INFO:     Started server process [7]
+api-2        | INFO:     Waiting for application startup.
+api-2        | INFO:     Application startup complete.
+api-4        | WARNING:api:DB_TIMING {"instance": "1afc021627ce", "stage": "pool", "entered": true, "enter_ms": 0.07, "body_ms": 50.37, "exit_ms": 129.5, "total_ms": 179.94, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "1afc021627ce", "stage": "transaction", "entered": true, "enter_ms": 115.76, "body_ms": 275.83, "exit_ms": 6.76, "total_ms": 398.34, "error": null}
+postgres-1   | The default database encoding has accordingly been set to "UTF8".
+postgres-1   | The default text search configuration will be set to "english".
+api-1        | INFO:     Started server process [7]
+api-1        | INFO:     Waiting for application startup.
+api-1        | INFO:     Application startup complete.
+api-1        | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+rabbitmq-1   | 2026-12-09 13:21:53.839401+00:00 [notice] <0.216.0> Logging: switching to configured handler(s); following messages may not be visible in this log output
+rabbitmq-1   | [38;5;87m2026-12-09 13:21:53.840886+00:00 [notice] <0.216.0> Logging: configured log handlers are now ACTIVE[0m
+publisher-1  | INFO:aio_pika.robust_connection:Connection to amqp://notify:******@rabbitmq:5672/ closed. Reconnecting after 5 seconds.
+nginx-1      | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+publisher-1  | ERROR:publisher:Publisher connection/transaction failed; retrying
+publisher-1  | Traceback (most recent call last):
+api-2        | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-2        | WARNING:api:DB_TIMING {"instance": "91c20c3930f1", "stage": "pool", "entered": true, "enter_ms": 0.11, "body_ms": 40.19, "exit_ms": 82.07, "total_ms": 122.37, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "91c20c3930f1", "stage": "transaction", "entered": true, "enter_ms": 62.35, "body_ms": 128.44, "exit_ms": 281.26, "total_ms": 472.06, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "91c20c3930f1", "stage": "pool", "entered": true, "enter_ms": 240.45, "body_ms": 485.83, "exit_ms": 400.81, "total_ms": 1127.08, "error": null}
+postgres-1   | 
+api-3        | INFO:     Waiting for application startup.
+publisher-1  |   File "/usr/local/lib/python3.12/site-packages/aiormq/connection.py", line 457, in connect
+publisher-1  |     reader, writer = await asyncio.open_connection(
+api-1        | WARNING:api:DB_TIMING {"instance": "d16030303264", "stage": "pool", "entered": true, "enter_ms": 0.09, "body_ms": 61.97, "exit_ms": 132.51, "total_ms": 194.56, "error": null}
+rabbitmq-1   | 2026-12-09 13:21:53.866276+00:00 [info] <0.216.0> ra: starting system coordination[0m
+api-1        | WARNING:api:DB_TIMING {"instance": "d16030303264", "stage": "transaction", "entered": true, "enter_ms": 65.32, "body_ms": 300.34, "exit_ms": 109.31, "total_ms": 474.96, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "d16030303264", "stage": "pool", "entered": true, "enter_ms": 574.48, "body_ms": 338.73, "exit_ms": 280.3, "total_ms": 1193.51, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "d16030303264", "stage": "transaction", "entered": true, "enter_ms": 12.2, "body_ms": 84.22, "exit_ms": 11.31, "total_ms": 107.73, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "d16030303264", "stage": "transaction", "entered": true, "enter_ms": 0.41, "body_ms": 1.43, "exit_ms": 106.31, "total_ms": 108.15, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "d16030303264", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 110.18, "exit_ms": 3.92, "total_ms": 114.18, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "d16030303264", "stage": "transaction", "entered": true, "enter_ms": 19.21, "body_ms": 28.95, "exit_ms": 58.53, "total_ms": 106.7, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "d16030303264", "stage": "pool", "entered": true, "enter_ms": 0.1, "body_ms": 86.15, "exit_ms": 50.86, "total_ms": 137.11, "error": null}
+api-3        | INFO:     Application startup complete.
+publisher-1  |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-3        | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+publisher-1  |   File "/usr/local/lib/python3.12/asyncio/streams.py", line 48, in open_connection
+api-3        | WARNING:api:DB_TIMING {"instance": "42eca6139573", "stage": "pool", "entered": true, "enter_ms": 0.06, "body_ms": 40.84, "exit_ms": 79.65, "total_ms": 120.56, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "42eca6139573", "stage": "transaction", "entered": true, "enter_ms": 65.03, "body_ms": 178.72, "exit_ms": 210.47, "total_ms": 454.22, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "42eca6139573", "stage": "pool", "entered": true, "enter_ms": 548.59, "body_ms": 454.95, "exit_ms": 88.07, "total_ms": 1091.61, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "42eca6139573", "stage": "transaction", "entered": true, "enter_ms": 12.15, "body_ms": 89.49, "exit_ms": 21.48, "total_ms": 123.12, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "91c20c3930f1", "stage": "transaction", "entered": true, "enter_ms": 14.05, "body_ms": 94.44, "exit_ms": 19.33, "total_ms": 127.82, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "42eca6139573", "stage": "transaction", "entered": true, "enter_ms": 1.94, "body_ms": 2.8, "exit_ms": 111.06, "total_ms": 115.8, "error": null}
+postgres-1   | Data page checksums are disabled.
+api-3        | WARNING:api:DB_TIMING {"instance": "42eca6139573", "stage": "pool", "entered": true, "enter_ms": 0.06, "body_ms": 93.5, "exit_ms": 8.43, "total_ms": 101.99, "error": null}
+nginx-1      | 10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf
+api-3        | WARNING:api:DB_TIMING {"instance": "42eca6139573", "stage": "transaction", "entered": true, "enter_ms": 72.11, "body_ms": 61.98, "exit_ms": 57.02, "total_ms": 191.12, "error": null}
+nginx-1      | 10-listen-on-ipv6-by-default.sh: info: Enabled listen on IPv6 in /etc/nginx/conf.d/default.conf
+api-3        | WARNING:api:DB_TIMING {"instance": "42eca6139573", "stage": "pool", "entered": true, "enter_ms": 0.09, "body_ms": 200.4, "exit_ms": 63.8, "total_ms": 264.28, "error": null}
+postgres-1   | 
+postgres-1   | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+postgres-1   | creating subdirectories ... ok
+postgres-1   | selecting dynamic shared memory implementation ... posix
+api-4        | WARNING:api:DB_TIMING {"instance": "1afc021627ce", "stage": "pool", "entered": true, "enter_ms": 346.39, "body_ms": 490.78, "exit_ms": 330.66, "total_ms": 1167.84, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "1afc021627ce", "stage": "transaction", "entered": true, "enter_ms": 13.32, "body_ms": 28.95, "exit_ms": 65.7, "total_ms": 107.96, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "1afc021627ce", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 78.47, "exit_ms": 28.54, "total_ms": 107.09, "error": null}
+nginx-1      | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+publisher-1  |     transport, _ = await loop.create_connection(
+publisher-1  |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+postgres-1   | selecting default "max_connections" ... 100
+api-2        | WARNING:api:DB_TIMING {"instance": "91c20c3930f1", "stage": "pool", "entered": true, "enter_ms": 0.09, "body_ms": 70.77, "exit_ms": 33.31, "total_ms": 104.18, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "d16030303264", "stage": "transaction", "entered": true, "enter_ms": 0.89, "body_ms": 9.32, "exit_ms": 110.51, "total_ms": 120.73, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "d16030303264", "stage": "pool", "entered": true, "enter_ms": 0.1, "body_ms": 121.38, "exit_ms": 18.71, "total_ms": 140.19, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "1afc021627ce", "stage": "transaction", "entered": true, "enter_ms": 0.77, "body_ms": 1.44, "exit_ms": 108.4, "total_ms": 110.61, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "d16030303264", "stage": "pool", "entered": true, "enter_ms": 0.07, "body_ms": 69.32, "exit_ms": 44.3, "total_ms": 113.69, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "1afc021627ce", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 110.94, "exit_ms": 5.13, "total_ms": 116.15, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "1afc021627ce", "stage": "pool", "entered": true, "enter_ms": 0.1, "body_ms": 195.0, "exit_ms": 147.07, "total_ms": 342.17, "error": null}
+rabbitmq-1   | 2026-12-09 13:21:53.866474+00:00 [info] <0.216.0> starting Ra system: coordination in directory: /var/lib/rabbitmq/mnesia/rabbit@rabbitmq/coordination/rabbit@rabbitmq[0m
+api-2        | WARNING:api:DB_TIMING {"instance": "91c20c3930f1", "stage": "transaction", "entered": true, "enter_ms": 0.4, "body_ms": 2.3, "exit_ms": 109.84, "total_ms": 112.54, "error": null}
+rabbitmq-1   | 2026-12-09 13:21:53.906415+00:00 [info] <0.225.0> ra_coordination_log_ets: in system coordination initialising. Mem table opts: [set,{write_concurrency,auto},public,{compressed,false}][0m
+api-2        | WARNING:api:DB_TIMING {"instance": "91c20c3930f1", "stage": "pool", "entered": true, "enter_ms": 0.1, "body_ms": 116.85, "exit_ms": 4.14, "total_ms": 121.09, "error": null}
+rabbitmq-1   | 2026-12-09 13:21:54.107975+00:00 [info] <0.231.0> ra system 'coordination' running pre init for 0 registered servers[0m
+api-3        | WARNING:api:DB_TIMING {"instance": "42eca6139573", "stage": "pool", "entered": true, "enter_ms": 351.39, "body_ms": 63.14, "exit_ms": 34.81, "total_ms": 449.34, "error": null}
+rabbitmq-1   | 2026-12-09 13:21:54.143640+00:00 [info] <0.232.0> ra: meta data store initialised for system coordination. 0 record(s) recovered[0m
+rabbitmq-1   | 2026-12-09 13:21:54.163634+00:00 [info] <0.235.0> segment_writer: upgrading segment file names to new format in dirctory /var/lib/rabbitmq/mnesia/rabbit@rabbitmq/coordination/rabbit@rabbitmq[0m
+api-1        | WARNING:api:DB_TIMING {"instance": "d16030303264", "stage": "pool", "entered": true, "enter_ms": 0.07, "body_ms": 80.12, "exit_ms": 24.52, "total_ms": 104.72, "error": null}
+api-1        | WARNING:api:DB_TIMING {"instance": "d16030303264", "stage": "transaction", "entered": true, "enter_ms": 0.52, "body_ms": 15.14, "exit_ms": 84.92, "total_ms": 100.58, "error": null}
+nginx-1      | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+nginx-1      | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+nginx-1      | /docker-entrypoint.sh: Configuration complete; ready for start up
+postgres-1   | selecting default "shared_buffers" ... 128MB
+postgres-1   | selecting default time zone ... Etc/UTC
+postgres-1   | creating configuration files ... ok
+postgres-1   | running bootstrap script ... ok
+api-1        | WARNING:api:DB_TIMING {"instance": "d16030303264", "stage": "pool", "entered": true, "enter_ms": 0.08, "body_ms": 93.25, "exit_ms": 44.22, "total_ms": 137.55, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "42eca6139573", "stage": "pool", "entered": true, "enter_ms": 0.16, "body_ms": 59.7, "exit_ms": 47.5, "total_ms": 107.37, "error": null}
+api-3        | WARNING:api:DB_TIMING {"instance": "42eca6139573", "stage": "transaction", "entered": true, "enter_ms": 15.23, "body_ms": 55.43, "exit_ms": 52.11, "total_ms": 122.76, "error": null}
+rabbitmq-1   | [38;5;87m2026-12-09 13:21:54.225838+00:00 [notice] <0.237.0> WAL: ra_coordination_log_wal init, mem-tables table name: ra_coordination_log_open_mem_tables[0m
+rabbitmq-1   | 2026-12-09 13:21:54.252233+00:00 [info] <0.216.0> ra: starting system quorum_queues[0m
+rabbitmq-1   | 2026-12-09 13:21:54.252386+00:00 [info] <0.216.0> starting Ra system: quorum_queues in directory: /var/lib/rabbitmq/mnesia/rabbit@rabbitmq/quorum/rabbit@rabbitmq[0m
+rabbitmq-1   | 2026-12-09 13:21:54.254387+00:00 [info] <0.241.0> ra_log_ets: in system quorum_queues initialising. Mem table opts: [set,{write_concurrency,auto},public,{compressed,true}][0m
+publisher-1  |   File "/usr/local/lib/python3.12/asyncio/base_events.py", line 1132, in create_connection
+publisher-1  |     raise exceptions[0]
+publisher-1  |   File "/usr/local/lib/python3.12/asyncio/base_events.py", line 1107, in create_connection
+publisher-1  |     sock = await self._connect_sock(
+publisher-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+postgres-1   | performing post-bootstrap initialization ... ok
+postgres-1   | syncing data to disk ... ok
+rabbitmq-1   | 2026-12-09 13:21:54.256065+00:00 [info] <0.245.0> ra system 'quorum_queues' running pre init for 0 registered servers[0m
+rabbitmq-1   | 2026-12-09 13:21:54.257563+00:00 [info] <0.246.0> ra: meta data store initialised for system quorum_queues. 0 record(s) recovered[0m
+api-2        | WARNING:api:DB_TIMING {"instance": "91c20c3930f1", "stage": "transaction", "entered": true, "enter_ms": 28.24, "body_ms": 63.8, "exit_ms": 44.39, "total_ms": 136.43, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "91c20c3930f1", "stage": "pool", "entered": true, "enter_ms": 0.13, "body_ms": 82.45, "exit_ms": 47.46, "total_ms": 130.04, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "91c20c3930f1", "stage": "pool", "entered": true, "enter_ms": 0.09, "body_ms": 84.26, "exit_ms": 15.97, "total_ms": 100.32, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "91c20c3930f1", "stage": "transaction", "entered": true, "enter_ms": 18.51, "body_ms": 48.54, "exit_ms": 62.54, "total_ms": 129.58, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "1afc021627ce", "stage": "transaction", "entered": true, "enter_ms": 77.88, "body_ms": 59.6, "exit_ms": 92.97, "total_ms": 230.44, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "1afc021627ce", "stage": "pool", "entered": true, "enter_ms": 0.09, "body_ms": 62.12, "exit_ms": 57.32, "total_ms": 119.53, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "1afc021627ce", "stage": "transaction", "entered": true, "enter_ms": 36.18, "body_ms": 49.94, "exit_ms": 24.34, "total_ms": 110.46, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "1afc021627ce", "stage": "pool", "entered": true, "enter_ms": 0.09, "body_ms": 131.68, "exit_ms": 38.76, "total_ms": 170.53, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "91c20c3930f1", "stage": "pool", "entered": true, "enter_ms": 0.1, "body_ms": 49.78, "exit_ms": 61.13, "total_ms": 111.01, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "91c20c3930f1", "stage": "pool", "entered": true, "enter_ms": 0.13, "body_ms": 65.74, "exit_ms": 47.44, "total_ms": 113.3, "error": null}
+postgres-1   | 
+postgres-1   | 
+publisher-1  |   File "/usr/local/lib/python3.12/asyncio/base_events.py", line 1010, in _connect_sock
+api-2        | WARNING:api:DB_TIMING {"instance": "91c20c3930f1", "stage": "pool", "entered": true, "enter_ms": 0.13, "body_ms": 55.36, "exit_ms": 52.86, "total_ms": 108.34, "error": null}
+api-2        | WARNING:api:DB_TIMING {"instance": "91c20c3930f1", "stage": "transaction", "entered": true, "enter_ms": 0.92, "body_ms": 42.76, "exit_ms": 120.7, "total_ms": 164.38, "error": null}
+api-4        | WARNING:api:DB_TIMING {"instance": "1afc021627ce", "stage": "pool", "entered": true, "enter_ms": 23.28, "body_ms": 83.45, "exit_ms": 14.09, "total_ms": 120.83, "error": null}
+rabbitmq-1   | 2026-12-09 13:21:54.257992+00:00 [info] <0.249.0> segment_writer: upgrading segment file names to new format in dirctory /var/lib/rabbitmq/mnesia/rabbit@rabbitmq/quorum/rabbit@rabbitmq[0m
+publisher-1  |     await self.sock_connect(sock, address)
+postgres-1   | Success. You can now start the database server using:
+postgres-1   | initdb: warning: enabling "trust" authentication for local connections
+postgres-1   | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+publisher-1  |   File "/usr/local/lib/python3.12/asyncio/selector_events.py", line 651, in sock_connect
+publisher-1  |     return await fut
+publisher-1  |            ^^^^^^^^^
+publisher-1  |   File "/usr/local/lib/python3.12/asyncio/selector_events.py", line 691, in _sock_connect_cb
+publisher-1  |     raise OSError(err, f'Connect call failed {address}')
+publisher-1  | ConnectionRefusedError: [Errno 111] Connect call failed ('192.168.16.2', 5672)
+publisher-1  | 
+publisher-1  | The above exception was the direct cause of the following exception:
+publisher-1  | 
+publisher-1  | Traceback (most recent call last):
+rabbitmq-1   | [38;5;87m2026-12-09 13:21:54.261786+00:00 [notice] <0.251.0> WAL: ra_log_wal init, mem-tables table name: ra_log_open_mem_tables[0m
+postgres-1   | 
+postgres-1   |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+postgres-1   | 
+postgres-1   | waiting for server to start....2026-12-09 13:21:48.731 UTC [49] LOG:  starting PostgreSQL 17.6 (Debian 17.6-2.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+postgres-1   | 2026-12-09 13:21:48.734 UTC [49] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+rabbitmq-1   | 2026-12-09 13:21:54.266994+00:00 [info] <0.253.0> ra_system_recover: ra system 'quorum_queues' server recovery strategy rabbit_quorum_queue:system_recover[0m
+postgres-1   | 2026-12-09 13:21:48.746 UTC [52] LOG:  database system was shut down at 2026-12-09 13:21:47 UTC
+publisher-1  |   File "/app/publisher.py", line 96, in main
+rabbitmq-1   | 2026-12-09 13:21:54.267191+00:00 [info] <0.253.0> [rabbit_quorum_queue:system_recover/1] rabbit not booted, skipping queue recovery[0m
+rabbitmq-1   | 2026-12-09 13:21:54.267771+00:00 [info] <0.216.0> ra: starting system coordination[0m
+postgres-1   | 2026-12-09 13:21:48.764 UTC [49] LOG:  database system is ready to accept connections
+postgres-1   |  done
+postgres-1   | server started
+postgres-1   | CREATE DATABASE
+postgres-1   | 
+publisher-1  |     connection = await aio_pika.connect_robust(os.environ["AMQP_URL"], timeout=5)
+publisher-1  |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+publisher-1  |   File "/usr/local/lib/python3.12/site-packages/aio_pika/robust_connection.py", line 334, in connect_robust
+publisher-1  |     await connection.connect(timeout=timeout)
+publisher-1  |   File "/usr/local/lib/python3.12/site-packages/aio_pika/robust_connection.py", line 180, in connect
+publisher-1  |     await self.__fail_fast_future
+publisher-1  |   File "/usr/local/lib/python3.12/site-packages/aio_pika/robust_connection.py", line 135, in __connection_factory
+rabbitmq-1   | 2026-12-09 13:21:54.267878+00:00 [info] <0.216.0> starting Ra system: coordination in directory: /var/lib/rabbitmq/mnesia/rabbit@rabbitmq/coordination/rabbit@rabbitmq[0m
+rabbitmq-1   | [38;5;87m2026-12-09 13:21:54.593666+00:00 [notice] <0.255.0> RabbitMQ metadata store: candidate -> leader in term: 1 machine version: 1, last applied 0[0m
+rabbitmq-1   | 2026-12-09 13:21:55.075350+00:00 [info] <0.216.0> [0m
+rabbitmq-1   | 2026-12-09 13:21:55.075350+00:00 [info] <0.216.0>  Starting RabbitMQ 4.1.0 on Erlang 27.3.4 [jit][0m
+postgres-1   | 
+publisher-1  |     await Connection.connect(self, self.__connect_timeout)
+postgres-1   | /usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/001-schema.sql
+rabbitmq-1   | 2026-12-09 13:21:55.075350+00:00 [info] <0.216.0>  Copyright (c) 2007-2025 Broadcom Inc and/or its subsidiaries[0m
+postgres-1   | CREATE TABLE
+rabbitmq-1   | 2026-12-09 13:21:55.075350+00:00 [info] <0.216.0>  Licensed under the MPL 2.0. Website: https://rabbitmq.com[0m
+rabbitmq-1   | 
+rabbitmq-1   |   ##  ##      RabbitMQ 4.1.0
+rabbitmq-1   |   ##  ##
+publisher-1  |   File "/usr/local/lib/python3.12/site-packages/aio_pika/connection.py", line 125, in connect
+publisher-1  |     self.transport = await UnderlayConnection.connect(
+publisher-1  |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+publisher-1  |   File "/usr/local/lib/python3.12/site-packages/aio_pika/abc.py", line 679, in connect
+publisher-1  |     connection = await cls.make_connection(
+publisher-1  |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+publisher-1  |   File "/usr/local/lib/python3.12/site-packages/aio_pika/abc.py", line 667, in make_connection
+publisher-1  |     connection: aiormq.abc.AbstractConnection = await asyncio.wait_for(
+postgres-1   | CREATE INDEX
+postgres-1   | CREATE TABLE
+postgres-1   | CREATE INDEX
+postgres-1   | 
+publisher-1  |                                                 ^^^^^^^^^^^^^^^^^^^^^^^
+publisher-1  |   File "/usr/local/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+publisher-1  |     return await fut
+postgres-1   | 
+postgres-1   | waiting for server to shut down...2026-12-09 13:21:49.117 UTC [49] LOG:  received fast shutdown request
+rabbitmq-1   |   ##########  Copyright (c) 2007-2025 Broadcom Inc and/or its subsidiaries
+rabbitmq-1   |   ######  ##
+rabbitmq-1   |   ##########  Licensed under the MPL 2.0. Website: https://rabbitmq.com
+publisher-1  |            ^^^^^^^^^
+publisher-1  |   File "/usr/local/lib/python3.12/site-packages/aiormq/connection.py", line 920, in connect
+publisher-1  |     await connection.connect(client_properties or {})
+publisher-1  |   File "/usr/local/lib/python3.12/site-packages/aiormq/base.py", line 164, in wrap
+publisher-1  |     return await self.create_task(func(self, *args, **kwargs))
+postgres-1   | .2026-12-09 13:21:49.121 UTC [49] LOG:  aborting any active transactions
+postgres-1   | 2026-12-09 13:21:49.124 UTC [49] LOG:  background worker "logical replication launcher" (PID 55) exited with exit code 1
+postgres-1   | 2026-12-09 13:21:49.125 UTC [50] LOG:  shutting down
+postgres-1   | 2026-12-09 13:21:49.127 UTC [50] LOG:  checkpoint starting: shutdown immediate
+publisher-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+publisher-1  |   File "/usr/local/lib/python3.12/site-packages/aiormq/abc.py", line 44, in __inner
+publisher-1  |     return await self.task
+publisher-1  |            ^^^^^^^^^^^^^^^
+rabbitmq-1   | 
+publisher-1  |   File "/usr/local/lib/python3.12/site-packages/aiormq/connection.py", line 464, in connect
+rabbitmq-1   |   Erlang:      27.3.4 [jit]
+publisher-1  |     raise AMQPConnectionError(*e.args) from e
+postgres-1   | 2026-12-09 13:21:49.327 UTC [50] LOG:  checkpoint complete: wrote 936 buffers (2.9%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.041 s, sync=0.153 s, total=0.203 s; sync files=315, longest=0.013 s, average=0.001 s; distance=4322 kB, estimate=4322 kB; lsn=0/191D9E8, redo lsn=0/191D9E8
+publisher-1  | aiormq.exceptions.AMQPConnectionError: [Errno 111] Connect call failed ('192.168.16.2', 5672)
+publisher-1  | INFO:publisher:Publisher ready
+rabbitmq-1   |   TLS Library: OpenSSL - OpenSSL 3.3.3 11 Feb 2025
+rabbitmq-1   |   Release series support status: see https://www.rabbitmq.com/release-information
+postgres-1   | 2026-12-09 13:21:49.343 UTC [49] LOG:  database system is shut down
+rabbitmq-1   | 
+postgres-1   |  done
+postgres-1   | server stopped
+rabbitmq-1   |   Doc guides:  https://www.rabbitmq.com/docs
+rabbitmq-1   |   Support:     https://www.rabbitmq.com/docs/contact
+rabbitmq-1   |   Tutorials:   https://www.rabbitmq.com/tutorials
+rabbitmq-1   |   Monitoring:  https://www.rabbitmq.com/docs/monitoring
+rabbitmq-1   |   Upgrading:   https://www.rabbitmq.com/docs/upgrade
+rabbitmq-1   | 
+postgres-1   | 
+postgres-1   | PostgreSQL init process complete; ready for start up.
+postgres-1   | 
+rabbitmq-1   |   Logs: <stdout>
+rabbitmq-1   | 
+postgres-1   | 2026-12-09 13:21:49.480 UTC [1] LOG:  starting PostgreSQL 17.6 (Debian 17.6-2.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+rabbitmq-1   |   Config file(s): /etc/rabbitmq/conf.d/10-defaults.conf
+postgres-1   | 2026-12-09 13:21:49.480 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+postgres-1   | 2026-12-09 13:21:49.481 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+rabbitmq-1   | 
+rabbitmq-1   |   Starting broker...2026-12-09 13:21:55.078918+00:00 [info] <0.216.0> [0m
+rabbitmq-1   | 2026-12-09 13:21:55.078918+00:00 [info] <0.216.0>  node           : rabbit@rabbitmq[0m
+rabbitmq-1   | 2026-12-09 13:21:55.078918+00:00 [info] <0.216.0>  home dir       : /var/lib/rabbitmq[0m
+rabbitmq-1   | 2026-12-09 13:21:55.078918+00:00 [info] <0.216.0>  config file(s) : /etc/rabbitmq/conf.d/10-defaults.conf[0m
+postgres-1   | 2026-12-09 13:21:49.486 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgres-1   | 2026-12-09 13:21:49.497 UTC [74] LOG:  database system was shut down at 2026-12-09 13:21:49 UTC
+postgres-1   | 2026-12-09 13:21:49.508 UTC [1] LOG:  database system is ready to accept connections
+rabbitmq-1   | 2026-12-09 13:21:55.078918+00:00 [info] <0.216.0>  cookie hash    : wvi5cXN8PUld5u/eSR7d+w==[0m
+rabbitmq-1   | 2026-12-09 13:21:55.078918+00:00 [info] <0.216.0>  log(s)         : <stdout>[0m
+rabbitmq-1   | 2026-12-09 13:21:55.078918+00:00 [info] <0.216.0>  data dir       : /var/lib/rabbitmq/mnesia/rabbit@rabbitmq[0m
+rabbitmq-1   | 2026-12-09 13:21:56.182760+00:00 [info] <0.216.0> Running boot step pre_boot defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.182911+00:00 [info] <0.216.0> Running boot step rabbit_global_counters defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.183799+00:00 [info] <0.216.0> Running boot step rabbit_osiris_metrics defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.184085+00:00 [info] <0.216.0> Running boot step rabbit_core_metrics defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.187573+00:00 [info] <0.216.0> Running boot step rabbit_alarm defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.219148+00:00 [info] <0.285.0> Memory high watermark set to 6822 MiB (7153591910 bytes) of 11370 MiB (11922653184 bytes) total[0m
+rabbitmq-1   | 2026-12-09 13:21:56.226224+00:00 [info] <0.287.0> Enabling free disk space monitoring (disk free space: 992642011136, total memory: 11922653184)[0m
+rabbitmq-1   | 2026-12-09 13:21:56.226463+00:00 [info] <0.287.0> Disk free limit set to 50MB[0m
+rabbitmq-1   | 2026-12-09 13:21:56.231417+00:00 [info] <0.216.0> Running boot step code_server_cache defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.231654+00:00 [info] <0.216.0> Running boot step file_handle_cache defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.247987+00:00 [info] <0.290.0> Limiting to approx 1048479 file handles (943629 sockets)[0m
+rabbitmq-1   | 2026-12-09 13:21:56.248345+00:00 [info] <0.291.0> FHC read buffering: OFF[0m
+rabbitmq-1   | 2026-12-09 13:21:56.248521+00:00 [info] <0.291.0> FHC write buffering: ON[0m
+rabbitmq-1   | 2026-12-09 13:21:56.249958+00:00 [info] <0.216.0> Running boot step worker_pool defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.250165+00:00 [info] <0.272.0> Will use 16 processes for default worker pool[0m
+rabbitmq-1   | 2026-12-09 13:21:56.250259+00:00 [info] <0.272.0> Starting worker pool 'worker_pool' with 16 processes in it[0m
+rabbitmq-1   | 2026-12-09 13:21:56.253204+00:00 [info] <0.216.0> Running boot step rabbit_registry defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.254109+00:00 [info] <0.216.0> Running boot step database defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.255098+00:00 [info] <0.216.0> Peer discovery: configured backend: rabbit_peer_discovery_classic_config[0m
+rabbitmq-1   | [38;5;87m2026-12-09 13:21:56.258008+00:00 [notice] <0.273.0> Feature flags: attempt to enable `rabbitmq_4.0.0`...[0m
+rabbitmq-1   | [38;5;87m2026-12-09 13:21:56.275012+00:00 [notice] <0.273.0> Feature flags: `rabbitmq_4.0.0` enabled[0m
+rabbitmq-1   | [38;5;87m2026-12-09 13:21:56.275147+00:00 [notice] <0.273.0> Feature flags: attempt to enable `rabbitmq_4.1.0`...[0m
+rabbitmq-1   | [38;5;87m2026-12-09 13:21:56.298792+00:00 [notice] <0.273.0> Feature flags: `rabbitmq_4.1.0` enabled[0m
+rabbitmq-1   | [38;5;87m2026-12-09 13:21:56.298918+00:00 [notice] <0.273.0> Feature flags: attempt to enable `quorum_queue_non_voters`...[0m
+rabbitmq-1   | [38;5;87m2026-12-09 13:21:56.321206+00:00 [notice] <0.273.0> Feature flags: `quorum_queue_non_voters` enabled[0m
+rabbitmq-1   | [38;5;87m2026-12-09 13:21:56.321457+00:00 [notice] <0.273.0> Feature flags: attempt to enable `detailed_queues_endpoint`...[0m
+rabbitmq-1   | [38;5;87m2026-12-09 13:21:56.342370+00:00 [notice] <0.273.0> Feature flags: `detailed_queues_endpoint` enabled[0m
+rabbitmq-1   | [38;5;87m2026-12-09 13:21:56.342469+00:00 [notice] <0.273.0> Feature flags: attempt to enable `rabbit_exchange_type_local_random`...[0m
+rabbitmq-1   | [38;5;87m2026-12-09 13:21:56.366322+00:00 [notice] <0.273.0> Feature flags: `rabbit_exchange_type_local_random` enabled[0m
+rabbitmq-1   | [38;5;87m2026-12-09 13:21:56.366470+00:00 [notice] <0.273.0> Feature flags: attempt to enable `message_containers_deaths_v2`...[0m
+rabbitmq-1   | [38;5;87m2026-12-09 13:21:56.380438+00:00 [notice] <0.273.0> Feature flags: `message_containers_deaths_v2` enabled[0m
+rabbitmq-1   | 2026-12-09 13:21:56.380672+00:00 [info] <0.216.0> DB: virgin node -> run peer discovery[0m
+rabbitmq-1   | [38;5;214m2026-12-09 13:21:56.380823+00:00 [warning] <0.216.0> Classic peer discovery backend: list of nodes does not contain the local node [][0m
+rabbitmq-1   | [38;5;87m2026-12-09 13:21:56.400194+00:00 [notice] <0.45.0> Application mnesia exited with reason: stopped[0m
+rabbitmq-1   | 2026-12-09 13:21:56.729524+00:00 [info] <0.216.0> Waiting for Mnesia tables for 30000 ms, 9 retries left[0m
+rabbitmq-1   | 2026-12-09 13:21:56.729809+00:00 [info] <0.216.0> Successfully synced tables from a peer[0m
+rabbitmq-1   | 2026-12-09 13:21:56.730013+00:00 [info] <0.216.0> Waiting for Mnesia tables for 30000 ms, 9 retries left[0m
+rabbitmq-1   | 2026-12-09 13:21:56.730240+00:00 [info] <0.216.0> Successfully synced tables from a peer[0m
+rabbitmq-1   | 2026-12-09 13:21:56.742883+00:00 [info] <0.216.0> Waiting for Mnesia tables for 30000 ms, 9 retries left[0m
+rabbitmq-1   | 2026-12-09 13:21:56.743205+00:00 [info] <0.216.0> Successfully synced tables from a peer[0m
+rabbitmq-1   | 2026-12-09 13:21:56.743515+00:00 [info] <0.216.0> Running boot step tracking_metadata_store defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.743708+00:00 [info] <0.500.0> Setting up a table for connection tracking on this node: tracked_connection[0m
+rabbitmq-1   | 2026-12-09 13:21:56.743818+00:00 [info] <0.500.0> Setting up a table for per-vhost connection counting on this node: tracked_connection_per_vhost[0m
+rabbitmq-1   | 2026-12-09 13:21:56.743969+00:00 [info] <0.500.0> Setting up a table for per-user connection counting on this node: tracked_connection_per_user[0m
+rabbitmq-1   | 2026-12-09 13:21:56.744046+00:00 [info] <0.500.0> Setting up a table for channel tracking on this node: tracked_channel[0m
+rabbitmq-1   | 2026-12-09 13:21:56.744130+00:00 [info] <0.500.0> Setting up a table for channel tracking on this node: tracked_channel_per_user[0m
+rabbitmq-1   | 2026-12-09 13:21:56.744244+00:00 [info] <0.216.0> Running boot step networking_metadata_store defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.744366+00:00 [info] <0.216.0> Running boot step feature_flags defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.744694+00:00 [info] <0.216.0> Running boot step codec_correctness_check defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.744775+00:00 [info] <0.216.0> Running boot step external_infrastructure defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.744895+00:00 [info] <0.216.0> Running boot step rabbit_event defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.745399+00:00 [info] <0.216.0> Running boot step rabbit_auth_mechanism_amqplain defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.745626+00:00 [info] <0.216.0> Running boot step rabbit_auth_mechanism_anonymous defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.745761+00:00 [info] <0.216.0> Running boot step rabbit_auth_mechanism_cr_demo defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.745858+00:00 [info] <0.216.0> Running boot step rabbit_auth_mechanism_plain defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.745925+00:00 [info] <0.216.0> Running boot step rabbit_exchange_type_direct defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.746033+00:00 [info] <0.216.0> Running boot step rabbit_exchange_type_fanout defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.746148+00:00 [info] <0.216.0> Running boot step rabbit_exchange_type_headers defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.746229+00:00 [info] <0.216.0> Running boot step rabbit_exchange_type_local_random defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.746315+00:00 [info] <0.216.0> Running boot step rabbit_exchange_type_topic defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.746427+00:00 [info] <0.216.0> Running boot step rabbit_priority_queue defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.746527+00:00 [info] <0.216.0> Priority queues enabled, real BQ is rabbit_variable_queue[0m
+rabbitmq-1   | 2026-12-09 13:21:56.746639+00:00 [info] <0.216.0> Running boot step kernel_ready defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.746686+00:00 [info] <0.216.0> Running boot step pg_local_amqp_connection defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.765224+00:00 [info] <0.216.0> Running boot step pg_local_amqp_session defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.765523+00:00 [info] <0.216.0> Running boot step rabbit_sysmon_minder defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.765785+00:00 [info] <0.216.0> Running boot step rabbit_epmd_monitor defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.767384+00:00 [info] <0.509.0> epmd monitor knows us, inter-node communication (distribution) port: 25672[0m
+rabbitmq-1   | 2026-12-09 13:21:56.767628+00:00 [info] <0.216.0> Running boot step guid_generator defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.772278+00:00 [info] <0.216.0> Running boot step rabbit_node_monitor defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.772900+00:00 [info] <0.513.0> Starting rabbit_node_monitor (in ignore mode)[0m
+rabbitmq-1   | 2026-12-09 13:21:56.773158+00:00 [info] <0.216.0> Running boot step delegate_sup defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.773936+00:00 [info] <0.216.0> Running boot step rabbit_fifo_dlx_sup defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.774124+00:00 [info] <0.216.0> Running boot step core_initialized defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.774269+00:00 [info] <0.216.0> Running boot step rabbit_channel_tracking_handler defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.774732+00:00 [info] <0.216.0> Running boot step rabbit_classic_queue defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.775229+00:00 [info] <0.216.0> Running boot step rabbit_connection_tracking_handler defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.775385+00:00 [info] <0.216.0> Running boot step rabbit_definitions_hashing defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:56.775530+00:00 [info] <0.216.0> Running boot step rabbit_exchange_parameters defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:57.216120+00:00 [info] <0.216.0> Running boot step rabbit_policies defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:57.217020+00:00 [info] <0.216.0> Running boot step rabbit_policy defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:57.217167+00:00 [info] <0.216.0> Running boot step rabbit_quorum_memory_manager defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:57.217307+00:00 [info] <0.216.0> Running boot step rabbit_quorum_queue defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:57.217551+00:00 [info] <0.216.0> Running boot step rabbit_stream_coordinator defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:57.217790+00:00 [info] <0.216.0> Running boot step rabbit_vhost_limit defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:57.217981+00:00 [info] <0.216.0> Running boot step rabbit_mgmt_reset_handler defined by app rabbitmq_management[0m
+rabbitmq-1   | 2026-12-09 13:21:57.218107+00:00 [info] <0.216.0> Running boot step rabbit_mgmt_db_handler defined by app rabbitmq_management_agent[0m
+rabbitmq-1   | 2026-12-09 13:21:57.218160+00:00 [info] <0.216.0> Management plugin: using rates mode 'basic'[0m
+rabbitmq-1   | 2026-12-09 13:21:57.218821+00:00 [info] <0.216.0> Running boot step recovery defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:57.239249+00:00 [info] <0.216.0> Running boot step empty_db_check defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:57.239400+00:00 [info] <0.216.0> Will seed default virtual host and user...[0m
+rabbitmq-1   | 2026-12-09 13:21:57.239539+00:00 [info] <0.216.0> Adding vhost '/' (description: 'Default virtual host', tags: [])[0m
+rabbitmq-1   | 2026-12-09 13:21:57.259949+00:00 [info] <0.556.0> Making sure data directory '/var/lib/rabbitmq/mnesia/rabbit@rabbitmq/msg_stores/vhosts/628WB79CIFDYO9LJI6DKMI09L' for vhost '/' exists[0m
+rabbitmq-1   | 2026-12-09 13:21:57.262385+00:00 [info] <0.556.0> Setting segment_entry_count for vhost '/' with 0 queues to '2048'[0m
+rabbitmq-1   | 2026-12-09 13:21:57.280581+00:00 [info] <0.556.0> Starting message stores for vhost '/'[0m
+rabbitmq-1   | 2026-12-09 13:21:57.284186+00:00 [info] <0.556.0> Started message store of type transient for vhost '/'[0m
+rabbitmq-1   | [38;5;214m2026-12-09 13:21:57.285749+00:00 [warning] <0.570.0> Message store "628WB79CIFDYO9LJI6DKMI09L/msg_store_persistent": rebuilding indices from scratch[0m
+rabbitmq-1   | 2026-12-09 13:21:57.287628+00:00 [info] <0.556.0> Started message store of type persistent for vhost '/'[0m
+rabbitmq-1   | 2026-12-09 13:21:57.288036+00:00 [info] <0.556.0> Recovering 0 queues of type rabbit_classic_queue took 24ms[0m
+rabbitmq-1   | 2026-12-09 13:21:57.288108+00:00 [info] <0.556.0> Recovering 0 queues of type rabbit_quorum_queue took 0ms[0m
+rabbitmq-1   | 2026-12-09 13:21:57.288299+00:00 [info] <0.556.0> Recovering 0 queues of type rabbit_stream_queue took 0ms[0m
+rabbitmq-1   | 2026-12-09 13:21:57.296998+00:00 [info] <0.216.0> Created user 'notify'[0m
+rabbitmq-1   | 2026-12-09 13:21:57.299651+00:00 [info] <0.216.0> Successfully set user tags for user 'notify' to [administrator][0m
+rabbitmq-1   | 2026-12-09 13:21:57.302473+00:00 [info] <0.216.0> Successfully set permissions for user 'notify' in virtual host '/' to '.*', '.*', '.*'[0m
+rabbitmq-1   | 2026-12-09 13:21:57.302646+00:00 [info] <0.216.0> Running boot step rabbit_observer_cli defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:57.302821+00:00 [info] <0.216.0> Running boot step rabbit_core_metrics_gc defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:57.303011+00:00 [info] <0.216.0> Running boot step background_gc defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:57.303329+00:00 [info] <0.216.0> Running boot step routing_ready defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:57.303387+00:00 [info] <0.216.0> Running boot step pre_flight defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:57.303498+00:00 [info] <0.216.0> Running boot step notify_cluster defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:57.303576+00:00 [info] <0.216.0> Running boot step networking defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:57.303603+00:00 [info] <0.216.0> Running boot step rabbit_quorum_queue_periodic_membership_reconciliation defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:57.303894+00:00 [info] <0.216.0> Running boot step definition_import_worker_pool defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:57.303986+00:00 [info] <0.272.0> Starting worker pool 'definition_import_pool' with 16 processes in it[0m
+rabbitmq-1   | 2026-12-09 13:21:57.304656+00:00 [info] <0.216.0> Running boot step cluster_name defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:57.304774+00:00 [info] <0.216.0> Initialising internal cluster ID to 'rabbitmq-cluster-id-_Tp1_9-kskAawvcUHhvrJA'[0m
+rabbitmq-1   | 2026-12-09 13:21:57.307011+00:00 [info] <0.216.0> Running boot step virtual_host_reconciliation defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:57.307419+00:00 [info] <0.216.0> Running boot step direct_client defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:57.307604+00:00 [info] <0.216.0> Running boot step cluster_tags defined by app rabbit[0m
+rabbitmq-1   | 2026-12-09 13:21:57.310601+00:00 [info] <0.216.0> Running boot step rabbit_management_load_definitions defined by app rabbitmq_management[0m
+rabbitmq-1   | 2026-12-09 13:21:57.310891+00:00 [info] <0.619.0> Resetting node maintenance status[0m
+rabbitmq-1   | [38;5;214m2026-12-09 13:21:57.653162+00:00 [warning] <0.641.0> Deprecated features: `management_metrics_collection`: Feature `management_metrics_collection` is deprecated.[0m
+rabbitmq-1   | [38;5;214m2026-12-09 13:21:57.653162+00:00 [warning] <0.641.0> By default, this feature can still be used for now.[0m
+rabbitmq-1   | [38;5;214m2026-12-09 13:21:57.653162+00:00 [warning] <0.641.0> Its use will not be permitted by default in a future minor RabbitMQ version and the feature will be removed from a future major RabbitMQ version; actual versions to be determined.[0m
+rabbitmq-1   | [38;5;214m2026-12-09 13:21:57.653162+00:00 [warning] <0.641.0> To continue using this feature when it is not permitted by default, set the following parameter in your configuration:[0m
+rabbitmq-1   | [38;5;214m2026-12-09 13:21:57.653162+00:00 [warning] <0.641.0>     "deprecated_features.permit.management_metrics_collection = true"[0m
+rabbitmq-1   | [38;5;214m2026-12-09 13:21:57.653162+00:00 [warning] <0.641.0> To test RabbitMQ as if the feature was removed, set this in your configuration:[0m
+rabbitmq-1   | [38;5;214m2026-12-09 13:21:57.653162+00:00 [warning] <0.641.0>     "deprecated_features.permit.management_metrics_collection = false"[0m
+rabbitmq-1   | 2026-12-09 13:21:57.735423+00:00 [info] <0.677.0> Management plugin: HTTP (non-TLS) listener started on port 15672[0m
+rabbitmq-1   | 2026-12-09 13:21:57.735735+00:00 [info] <0.705.0> Statistics database started.[0m
+rabbitmq-1   | 2026-12-09 13:21:57.735902+00:00 [info] <0.704.0> Starting worker pool 'management_worker_pool' with 3 processes in it[0m
+rabbitmq-1   | 2026-12-09 13:21:57.770239+00:00 [info] <0.716.0> Prometheus metrics: HTTP (non-TLS) listener started on port 15692[0m
+rabbitmq-1   | 2026-12-09 13:21:57.770470+00:00 [info] <0.619.0> Ready to start client connection listeners[0m
+rabbitmq-1   | 2026-12-09 13:21:58.930252+00:00 [info] <0.760.0> started TCP listener on [::]:5672[0m
+rabbitmq-1   |  completed with 4 plugins.
+rabbitmq-1   | 2026-12-09 13:22:00.913277+00:00 [info] <0.619.0> Server startup complete; 4 plugins started.[0m
+rabbitmq-1   | 2026-12-09 13:22:00.913277+00:00 [info] <0.619.0>  * rabbitmq_prometheus[0m
+rabbitmq-1   | 2026-12-09 13:22:00.913277+00:00 [info] <0.619.0>  * rabbitmq_management[0m
+rabbitmq-1   | 2026-12-09 13:22:00.913277+00:00 [info] <0.619.0>  * rabbitmq_management_agent[0m
+rabbitmq-1   | 2026-12-09 13:22:00.913277+00:00 [info] <0.619.0>  * rabbitmq_web_dispatch[0m
+rabbitmq-1   | 2026-12-09 13:22:00.956384+00:00 [info] <0.765.0> accepting AMQP connection 192.168.16.7:44376 -> 192.168.16.2:5672[0m
+rabbitmq-1   | 2026-12-09 13:22:00.973818+00:00 [info] <0.765.0> connection 192.168.16.7:44376 -> 192.168.16.2:5672: user 'notify' authenticated and granted access to vhost '/'[0m
+rabbitmq-1   | 2026-12-09 13:22:01.070551+00:00 [info] <0.10.0> Time to start RabbitMQ: 11698 ms[0m

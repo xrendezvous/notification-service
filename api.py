@@ -23,6 +23,50 @@ if LIMIT < 1:
     raise ValueError("MAX_QUEUED must be positive")
 
 
+_db_timing_last = {}
+@asynccontextmanager
+async def timed_db_context(label, context):
+    started = time.perf_counter()
+    entered = None
+    body_finished = None
+    error = None
+
+    try:
+        async with context as resource:
+            entered = time.perf_counter()
+            try:
+                yield resource
+            finally:
+                body_finished = time.perf_counter()
+    except BaseException as exc:
+        error = type(exc).__name__
+        raise
+
+    finally:
+        finished = time.perf_counter()
+        total_ms = (finished - started) * 1000
+        if (total_ms >= 100 and finished - _db_timing_last.get(label, 0) >= 1):
+            _db_timing_last[label] = finished
+
+            record = {
+                "instance": INSTANCE,
+                "stage": label,
+                "entered": entered is not None,
+                "enter_ms": round(((entered if entered is not None else finished) - started) * 1000, 2),
+                "body_ms": (
+                    round((body_finished - entered) * 1000, 2)
+                    if entered is not None and body_finished is not None
+                    else None
+                ),
+                "exit_ms": (
+                    round((finished - body_finished) * 1000, 2)
+                    if body_finished is not None
+                    else None
+                ),
+                "total_ms": round(total_ms, 2),
+                "error": error,
+            }
+            log.warning("DB_TIMING %s", json.dumps(record))
 class NotificationIn(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
     user_id: str = Field(min_length=1, max_length=64, pattern=r"\S")
@@ -85,7 +129,8 @@ async def instance_header(request: Request, call_next):
 
 
 async def database_error(request, exc):
-    log.error("Database operation failed: %s", type(exc).__name__)
+    log.error("Database operation failed: %s; method=%s; path=%s", type(exc).__name__, request.method,
+              request.url.path, exc_info=(type(exc), exc, exc.__traceback__))
     return JSONResponse(status_code=503, content={"detail": "Database unavailable"}, headers={"Retry-After": "2"})
 
 
@@ -119,7 +164,7 @@ async def create_notification(body: NotificationIn, response: Response, idempote
     canonical = json.dumps(values, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
     digest = hashlib.sha256(canonical.encode()).hexdigest()
 
-    async with app.state.pool.acquire(timeout=3) as conn:
+    async with timed_db_context("pool", app.state.pool.acquire(timeout=3)) as conn:
         blocked = (not app.state.accepting or time.monotonic() - app.state.sampled_at > 5)
         if blocked:
             row = await conn.fetchrow(
@@ -133,7 +178,7 @@ async def create_notification(body: NotificationIn, response: Response, idempote
 
             raise HTTPException(503, "Admission temporarily paused", headers={"Retry-After": "2"})
 
-        async with conn.transaction(isolation="read_committed"):
+        async with timed_db_context("transaction", conn.transaction(isolation="read_committed")):
             row = await conn.fetchrow(
                 """
                 INSERT INTO notifications (id, idempotency_key, request_hash, user_id, channel, message)

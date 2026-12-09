@@ -1,198 +1,209 @@
 {
-  "idempotency_key": "smoke-5becb6e39c604748b6f914feac5350b8",
-  "notification_id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
+  "idempotency_key": "smoke-bedea8bcd4584bae94c4341689e01e8f",
+  "notification_id": "b2ac2cdd-2ed8-482f-95af-4c808711fa5d",
   "responses": [
     [
       202,
       {
-        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
-        "status": "queued",
+        "id": "b2ac2cdd-2ed8-482f-95af-4c808711fa5d",
+        "status": "sent",
         "replayed": true
       },
-      "737146f5df35"
+      "b9ac6fd141ef"
     ],
     [
       202,
       {
-        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
-        "status": "queued",
+        "id": "b2ac2cdd-2ed8-482f-95af-4c808711fa5d",
+        "status": "sent",
         "replayed": true
       },
-      "f64653e88fec"
+      "02fdc96dd311"
     ],
     [
       202,
       {
-        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
-        "status": "queued",
+        "id": "b2ac2cdd-2ed8-482f-95af-4c808711fa5d",
+        "status": "sent",
         "replayed": true
       },
-      "737146f5df35"
+      "02fdc96dd311"
     ],
     [
       202,
       {
-        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
-        "status": "queued",
+        "id": "b2ac2cdd-2ed8-482f-95af-4c808711fa5d",
+        "status": "sent",
         "replayed": true
       },
-      "eb26f0589f82"
+      "b9ac6fd141ef"
     ],
     [
       202,
       {
-        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
-        "status": "queued",
+        "id": "b2ac2cdd-2ed8-482f-95af-4c808711fa5d",
+        "status": "sent",
         "replayed": true
       },
-      "737146f5df35"
+      "b9ac6fd141ef"
     ],
     [
       202,
       {
-        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
-        "status": "queued",
-        "replayed": true
-      },
-      "737146f5df35"
-    ],
-    [
-      202,
-      {
-        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
-        "status": "queued",
-        "replayed": true
-      },
-      "eb26f0589f82"
-    ],
-    [
-      202,
-      {
-        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
-        "status": "queued",
-        "replayed": true
-      },
-      "737146f5df35"
-    ],
-    [
-      202,
-      {
-        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
-        "status": "queued",
-        "replayed": true
-      },
-      "737146f5df35"
-    ],
-    [
-      202,
-      {
-        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
-        "status": "queued",
-        "replayed": true
-      },
-      "eb26f0589f82"
-    ],
-    [
-      202,
-      {
-        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
-        "status": "queued",
-        "replayed": true
-      },
-      "f64653e88fec"
-    ],
-    [
-      202,
-      {
-        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
+        "id": "b2ac2cdd-2ed8-482f-95af-4c808711fa5d",
         "status": "queued",
         "replayed": false
       },
-      "f64653e88fec"
+      "b9ac6fd141ef"
     ],
     [
       202,
       {
-        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
-        "status": "queued",
+        "id": "b2ac2cdd-2ed8-482f-95af-4c808711fa5d",
+        "status": "sent",
         "replayed": true
       },
-      "eb26f0589f82"
+      "02fdc96dd311"
     ],
     [
       202,
       {
-        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
-        "status": "queued",
+        "id": "b2ac2cdd-2ed8-482f-95af-4c808711fa5d",
+        "status": "sent",
         "replayed": true
       },
-      "f64653e88fec"
+      "02fdc96dd311"
     ],
     [
       202,
       {
-        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
-        "status": "queued",
+        "id": "b2ac2cdd-2ed8-482f-95af-4c808711fa5d",
+        "status": "sent",
         "replayed": true
       },
-      "eb26f0589f82"
+      "b9ac6fd141ef"
     ],
     [
       202,
       {
-        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
-        "status": "queued",
+        "id": "b2ac2cdd-2ed8-482f-95af-4c808711fa5d",
+        "status": "sent",
         "replayed": true
       },
-      "f64653e88fec"
+      "02fdc96dd311"
     ],
     [
       202,
       {
-        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
-        "status": "queued",
+        "id": "b2ac2cdd-2ed8-482f-95af-4c808711fa5d",
+        "status": "sent",
         "replayed": true
       },
-      "eb26f0589f82"
+      "b9ac6fd141ef"
     ],
     [
       202,
       {
-        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
-        "status": "queued",
+        "id": "b2ac2cdd-2ed8-482f-95af-4c808711fa5d",
+        "status": "sent",
         "replayed": true
       },
-      "f64653e88fec"
+      "b9ac6fd141ef"
     ],
     [
       202,
       {
-        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
-        "status": "queued",
+        "id": "b2ac2cdd-2ed8-482f-95af-4c808711fa5d",
+        "status": "sent",
         "replayed": true
       },
-      "737146f5df35"
+      "02fdc96dd311"
     ],
     [
       202,
       {
-        "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
-        "status": "queued",
+        "id": "b2ac2cdd-2ed8-482f-95af-4c808711fa5d",
+        "status": "sent",
         "replayed": true
       },
-      "f64653e88fec"
+      "b9ac6fd141ef"
+    ],
+    [
+      202,
+      {
+        "id": "b2ac2cdd-2ed8-482f-95af-4c808711fa5d",
+        "status": "sent",
+        "replayed": true
+      },
+      "02fdc96dd311"
+    ],
+    [
+      202,
+      {
+        "id": "b2ac2cdd-2ed8-482f-95af-4c808711fa5d",
+        "status": "sent",
+        "replayed": true
+      },
+      "02fdc96dd311"
+    ],
+    [
+      202,
+      {
+        "id": "b2ac2cdd-2ed8-482f-95af-4c808711fa5d",
+        "status": "sent",
+        "replayed": true
+      },
+      "02fdc96dd311"
+    ],
+    [
+      202,
+      {
+        "id": "b2ac2cdd-2ed8-482f-95af-4c808711fa5d",
+        "status": "sent",
+        "replayed": true
+      },
+      "02fdc96dd311"
+    ],
+    [
+      202,
+      {
+        "id": "b2ac2cdd-2ed8-482f-95af-4c808711fa5d",
+        "status": "sent",
+        "replayed": true
+      },
+      "b9ac6fd141ef"
+    ],
+    [
+      202,
+      {
+        "id": "b2ac2cdd-2ed8-482f-95af-4c808711fa5d",
+        "status": "sent",
+        "replayed": true
+      },
+      "b9ac6fd141ef"
     ]
   ],
   "notification": {
-    "id": "2281c596-ad88-4f07-b2d9-972429b56b5a",
+    "id": "b2ac2cdd-2ed8-482f-95af-4c808711fa5d",
     "user_id": "user-1",
     "channel": "email",
     "message": "Test notification",
-    "status": "queued",
-    "attempts": 0,
+    "status": "sent",
+    "attempts": 1,
     "last_error": null,
-    "created_at": "2026-12-06T15:49:03.766001+00:00",
-    "updated_at": "2026-12-06T15:49:03.766001+00:00",
-    "completed_at": null
+    "created_at": "2026-12-09T13:13:57.700413+00:00",
+    "updated_at": "2026-12-09T13:13:57.912435+00:00",
+    "completed_at": "2026-12-09T13:13:57.912435+00:00"
+  },
+  "e2e": {
+    "count": 61,
+    "elapsed_s": 3.11,
+    "statuses": {
+      "sent": 61
+    },
+    "attempts": {
+      "1": 57,
+      "2": 4
+    }
   }
 }
