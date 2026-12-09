@@ -1,0 +1,1 @@
+Docker Compose version v2.34.0-desktop.1

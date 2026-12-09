@@ -1,0 +1,23 @@
+[
+  {
+    "api_replicas": 2,
+    "workers": 5,
+    "runs": 3,
+    "all_runs_met_target": false,
+    "all_e2e_counts_ok": true,
+    "all_e2e_ok": null,
+    "median_accepted_rps": 499.34186899859463,
+    "median_p50_ms": 2.0410205,
+    "median_p95_ms": 110.08434824999979,
+    "median_p99_ms": 268.62089189999983,
+    "median_error_rate": 0,
+    "median_dropped_iterations": 9,
+    "median_backlog_after_load": 7611,
+    "median_drain_seconds": 49.74,
+    "median_drain_rate_per_s": 150.53,
+    "median_e2e_rps": 278.9,
+    "median_e2e_p50_ms": 10070.3,
+    "median_e2e_p95_ms": 33080.8,
+    "median_e2e_p99_ms": 59393.6
+  }
+]

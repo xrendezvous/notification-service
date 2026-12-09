@@ -1,0 +1,3 @@
+NAME                                                  IMAGE                  COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+notifybench-20261208t235604-a8fbe3-r1-api2-w5-api-1   notification-lab:0.2   "uvicorn api:app --h…"   api       39 seconds ago   Up 34 seconds (healthy)   
+notifybench-20261208t235604-a8fbe3-r1-api2-w5-api-2   notification-lab:0.2   "uvicorn api:app --h…"   api       39 seconds ago   Up 34 seconds (healthy)   

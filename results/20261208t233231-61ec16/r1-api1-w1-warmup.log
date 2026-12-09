@@ -1,0 +1,97 @@
+ k6 Pulling 
+ d8a7917261f1 Pulling fs layer 
+ 0152682790bb Pulling fs layer 
+ 4f4fb700ef54 Pulling fs layer 
+ 4a78d8ea0572 Pulling fs layer 
+ 4f4fb700ef54 Already exists 
+ 4f4fb700ef54 Pull complete 
+ 4a78d8ea0572 Downloading  2.097MB/29.21MB
+ 4a78d8ea0572 Downloading  2.097MB/29.21MB
+ 4a78d8ea0572 Downloading  3.146MB/29.21MB
+ 4a78d8ea0572 Downloading  4.194MB/29.21MB
+ 4a78d8ea0572 Downloading  4.194MB/29.21MB
+ 4a78d8ea0572 Downloading  5.243MB/29.21MB
+ 4a78d8ea0572 Downloading   7.34MB/29.21MB
+ 0152682790bb Downloading  1.049MB/4.091MB
+ 4a78d8ea0572 Downloading  8.389MB/29.21MB
+ 0152682790bb Downloading  1.049MB/4.091MB
+ d8a7917261f1 Download complete 
+ 4a78d8ea0572 Downloading  8.389MB/29.21MB
+ 0152682790bb Downloading  1.049MB/4.091MB
+ 0152682790bb Downloading  1.049MB/4.091MB
+ 4a78d8ea0572 Downloading  9.437MB/29.21MB
+ 4a78d8ea0572 Downloading  10.49MB/29.21MB
+ 0152682790bb Downloading  1.049MB/4.091MB
+ 4a78d8ea0572 Downloading  11.53MB/29.21MB
+ 0152682790bb Downloading  2.097MB/4.091MB
+ 4a78d8ea0572 Downloading  12.58MB/29.21MB
+ 0152682790bb Downloading  2.097MB/4.091MB
+ 4a78d8ea0572 Downloading  13.63MB/29.21MB
+ 0152682790bb Downloading  2.097MB/4.091MB
+ 4a78d8ea0572 Downloading  13.63MB/29.21MB
+ 0152682790bb Downloading  2.097MB/4.091MB
+ 4a78d8ea0572 Downloading  14.68MB/29.21MB
+ 0152682790bb Downloading  2.097MB/4.091MB
+ 4a78d8ea0572 Downloading  14.68MB/29.21MB
+ 0152682790bb Downloading  2.097MB/4.091MB
+ 4a78d8ea0572 Downloading  15.73MB/29.21MB
+ 0152682790bb Downloading  3.146MB/4.091MB
+ 4a78d8ea0572 Downloading  16.78MB/29.21MB
+ 0152682790bb Downloading  3.146MB/4.091MB
+ 4a78d8ea0572 Downloading  17.83MB/29.21MB
+ 0152682790bb Downloading  3.146MB/4.091MB
+ 4a78d8ea0572 Downloading  17.83MB/29.21MB
+ 0152682790bb Downloading  3.146MB/4.091MB
+ 4a78d8ea0572 Downloading  18.87MB/29.21MB
+ 0152682790bb Downloading  4.091MB/4.091MB
+ 4a78d8ea0572 Downloading  19.92MB/29.21MB
+ 0152682790bb Download complete 
+ d8a7917261f1 Pull complete 
+ 0152682790bb Pull complete 
+ 4a78d8ea0572 Downloading  20.97MB/29.21MB
+ 4a78d8ea0572 Downloading  22.02MB/29.21MB
+ 4a78d8ea0572 Downloading  22.02MB/29.21MB
+ 4a78d8ea0572 Downloading  23.07MB/29.21MB
+ 4a78d8ea0572 Downloading  24.12MB/29.21MB
+ 4a78d8ea0572 Downloading  25.17MB/29.21MB
+ 4a78d8ea0572 Downloading  26.21MB/29.21MB
+ 4a78d8ea0572 Downloading  27.64MB/29.21MB
+ 4a78d8ea0572 Downloading  29.21MB/29.21MB
+ 4a78d8ea0572 Download complete 
+ 4a78d8ea0572 Extracting 1 s
+ 4a78d8ea0572 Extracting 1 s
+ 4a78d8ea0572 Pull complete 
+ k6 Pulled 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/load.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 50 max VUs, 20s max duration (incl. graceful stop):
+              * arrivals: 100.00 iterations/s for 5s (maxVUs: 50, gracefulStop: 15s)
+
+
+running (01.0s), 00/50 VUs, 99 complete and 0 interrupted iterations
+arrivals   [  20% ] 00/50 VUs  1.0s/5s  100.00 iters/s
+
+running (02.0s), 00/50 VUs, 199 complete and 0 interrupted iterations
+arrivals   [  40% ] 00/50 VUs  2.0s/5s  100.00 iters/s
+
+running (03.0s), 00/50 VUs, 299 complete and 0 interrupted iterations
+arrivals   [  60% ] 00/50 VUs  3.0s/5s  100.00 iters/s
+
+running (04.0s), 00/50 VUs, 399 complete and 0 interrupted iterations
+arrivals   [  80% ] 00/50 VUs  4.0s/5s  100.00 iters/s
+
+running (05.0s), 00/50 VUs, 499 complete and 0 interrupted iterations
+arrivals   [ 100% ] 00/50 VUs  5.0s/5s  100.00 iters/s
+{"test_id":"20261208t233231-61ec16-r1-api1-w1-warmup","requests":501,"request_rps":100.15028533826792,"accepted":501,"accepted_rps":100.15028533826792,"error_rate":0,"target_rps":100,"scheduled_seconds":5,"p50_ms":1.899792,"p95_ms":3.336667,"p99_ms":40.175292,"accepted_p95_ms":4,"dropped_iterations":0,"statuses":{"0":0,"202":501,"400":0,"404":0,"409":0,"422":0,"429":0,"500":0,"502":0,"503":0,"504":0,"other":0}}
+
+running (05.0s), 00/50 VUs, 501 complete and 0 interrupted iterations
+arrivals ✓ [ 100% ] 00/50 VUs  5s  100.00 iters/s

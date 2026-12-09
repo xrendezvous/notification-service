@@ -164,6 +164,9 @@ services:
     cpus: 2.0
     mem_limit: 2g
 
+    environment:
+      K6_NO_USAGE_REPORT: "true"
+
     volumes:
       - ./load.js:/scripts/load.js:ro
       - ./results:/results

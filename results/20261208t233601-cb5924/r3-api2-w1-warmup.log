@@ -1,0 +1,33 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/load.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 100 max VUs, 20s max duration (incl. graceful stop):
+              * arrivals: 300.00 iterations/s for 5s (maxVUs: 100, gracefulStop: 15s)
+
+
+running (01.0s), 007/100 VUs, 288 complete and 0 interrupted iterations
+arrivals   [  20% ] 008/100 VUs  1.0s/5s  300.00 iters/s
+
+running (02.0s), 003/100 VUs, 590 complete and 0 interrupted iterations
+arrivals   [  40% ] 003/100 VUs  2.0s/5s  300.00 iters/s
+
+running (03.0s), 001/100 VUs, 892 complete and 0 interrupted iterations
+arrivals   [  60% ] 001/100 VUs  3.0s/5s  300.00 iters/s
+
+running (04.0s), 001/100 VUs, 1193 complete and 0 interrupted iterations
+arrivals   [  80% ] 001/100 VUs  4.0s/5s  300.00 iters/s
+
+running (05.0s), 001/100 VUs, 1493 complete and 0 interrupted iterations
+arrivals   [ 100% ] 001/100 VUs  5.0s/5s  300.00 iters/s
+{"test_id":"20261208t233601-cb5924-r3-api2-w1-warmup","requests":1501,"request_rps":300.0695220900155,"accepted":1501,"accepted_rps":300.0695220900155,"error_rate":0,"target_rps":300,"scheduled_seconds":5,"p50_ms":1.47,"p95_ms":95.90525,"p99_ms":247.209167,"accepted_p95_ms":96,"dropped_iterations":0,"statuses":{"0":0,"202":1501,"400":0,"404":0,"409":0,"422":0,"429":0,"500":0,"502":0,"503":0,"504":0,"other":0}}
+
+running (05.0s), 000/100 VUs, 1501 complete and 0 interrupted iterations
+arrivals ✓ [ 100% ] 000/100 VUs  5s  300.00 iters/s

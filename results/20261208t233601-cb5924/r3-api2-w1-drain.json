@@ -1,0 +1,275 @@
+[
+  {
+    "t": 2.53,
+    "queued": 7409,
+    "outbox_pending": 6,
+    "messages_ready": 7342,
+    "messages_unacknowledged": 12
+  },
+  {
+    "t": 5.82,
+    "queued": 7165,
+    "outbox_pending": 8,
+    "messages_ready": 7044,
+    "messages_unacknowledged": 12
+  },
+  {
+    "t": 8.57,
+    "queued": 6881,
+    "outbox_pending": 10,
+    "messages_ready": 6808,
+    "messages_unacknowledged": 12
+  },
+  {
+    "t": 11.72,
+    "queued": 6640,
+    "outbox_pending": 7,
+    "messages_ready": 6525,
+    "messages_unacknowledged": 12
+  },
+  {
+    "t": 14.46,
+    "queued": 6345,
+    "outbox_pending": 4,
+    "messages_ready": 6281,
+    "messages_unacknowledged": 12
+  },
+  {
+    "t": 17.81,
+    "queued": 6099,
+    "outbox_pending": 9,
+    "messages_ready": 5984,
+    "messages_unacknowledged": 12
+  },
+  {
+    "t": 20.6,
+    "queued": 5807,
+    "outbox_pending": 7,
+    "messages_ready": 5739,
+    "messages_unacknowledged": 12
+  },
+  {
+    "t": 23.8,
+    "queued": 5570,
+    "outbox_pending": 7,
+    "messages_ready": 5460,
+    "messages_unacknowledged": 12
+  },
+  {
+    "t": 26.55,
+    "queued": 5286,
+    "outbox_pending": 13,
+    "messages_ready": 5214,
+    "messages_unacknowledged": 12
+  },
+  {
+    "t": 29.74,
+    "queued": 5050,
+    "outbox_pending": 9,
+    "messages_ready": 4941,
+    "messages_unacknowledged": 12
+  },
+  {
+    "t": 32.64,
+    "queued": 4767,
+    "outbox_pending": 11,
+    "messages_ready": 4679,
+    "messages_unacknowledged": 12
+  },
+  {
+    "t": 36.0,
+    "queued": 4510,
+    "outbox_pending": 7,
+    "messages_ready": 4397,
+    "messages_unacknowledged": 12
+  },
+  {
+    "t": 38.8,
+    "queued": 4235,
+    "outbox_pending": 9,
+    "messages_ready": 4164,
+    "messages_unacknowledged": 12
+  },
+  {
+    "t": 42.32,
+    "queued": 3992,
+    "outbox_pending": 9,
+    "messages_ready": 3864,
+    "messages_unacknowledged": 12
+  },
+  {
+    "t": 45.21,
+    "queued": 3700,
+    "outbox_pending": 16,
+    "messages_ready": 3617,
+    "messages_unacknowledged": 12
+  },
+  {
+    "t": 48.24,
+    "queued": 3454,
+    "outbox_pending": 8,
+    "messages_ready": 3363,
+    "messages_unacknowledged": 12
+  },
+  {
+    "t": 51.24,
+    "queued": 3200,
+    "outbox_pending": 6,
+    "messages_ready": 3121,
+    "messages_unacknowledged": 12
+  },
+  {
+    "t": 54.01,
+    "queued": 2935,
+    "outbox_pending": 11,
+    "messages_ready": 2864,
+    "messages_unacknowledged": 12
+  },
+  {
+    "t": 56.81,
+    "queued": 2697,
+    "outbox_pending": 13,
+    "messages_ready": 2620,
+    "messages_unacknowledged": 12
+  },
+  {
+    "t": 59.8,
+    "queued": 2455,
+    "outbox_pending": 6,
+    "messages_ready": 2368,
+    "messages_unacknowledged": 12
+  },
+  {
+    "t": 62.66,
+    "queued": 2196,
+    "outbox_pending": 13,
+    "messages_ready": 2116,
+    "messages_unacknowledged": 12
+  },
+  {
+    "t": 65.85,
+    "queued": 1947,
+    "outbox_pending": 5,
+    "messages_ready": 1849,
+    "messages_unacknowledged": 12
+  },
+  {
+    "t": 68.73,
+    "queued": 1680,
+    "outbox_pending": 11,
+    "messages_ready": 1608,
+    "messages_unacknowledged": 8
+  },
+  {
+    "t": 71.51,
+    "queued": 1496,
+    "outbox_pending": 8,
+    "messages_ready": 1444,
+    "messages_unacknowledged": 8
+  },
+  {
+    "t": 74.65,
+    "queued": 1336,
+    "outbox_pending": 16,
+    "messages_ready": 1258,
+    "messages_unacknowledged": 8
+  },
+  {
+    "t": 77.62,
+    "queued": 1142,
+    "outbox_pending": 9,
+    "messages_ready": 1079,
+    "messages_unacknowledged": 8
+  },
+  {
+    "t": 80.76,
+    "queued": 959,
+    "outbox_pending": 13,
+    "messages_ready": 889,
+    "messages_unacknowledged": 8
+  },
+  {
+    "t": 83.74,
+    "queued": 769,
+    "outbox_pending": 10,
+    "messages_ready": 730,
+    "messages_unacknowledged": 4
+  },
+  {
+    "t": 86.55,
+    "queued": 662,
+    "outbox_pending": 13,
+    "messages_ready": 623,
+    "messages_unacknowledged": 5
+  },
+  {
+    "t": 89.3,
+    "queued": 565,
+    "outbox_pending": 11,
+    "messages_ready": 532,
+    "messages_unacknowledged": 4
+  },
+  {
+    "t": 92.1,
+    "queued": 474,
+    "outbox_pending": 16,
+    "messages_ready": 434,
+    "messages_unacknowledged": 4
+  },
+  {
+    "t": 94.86,
+    "queued": 375,
+    "outbox_pending": 8,
+    "messages_ready": 346,
+    "messages_unacknowledged": 4
+  },
+  {
+    "t": 97.64,
+    "queued": 282,
+    "outbox_pending": 10,
+    "messages_ready": 252,
+    "messages_unacknowledged": 4
+  },
+  {
+    "t": 100.36,
+    "queued": 195,
+    "outbox_pending": 9,
+    "messages_ready": 160,
+    "messages_unacknowledged": 4
+  },
+  {
+    "t": 103.23,
+    "queued": 100,
+    "outbox_pending": 16,
+    "messages_ready": 60,
+    "messages_unacknowledged": 4
+  },
+  {
+    "t": 106.32,
+    "queued": 12,
+    "outbox_pending": 11,
+    "messages_ready": 0,
+    "messages_unacknowledged": 0
+  },
+  {
+    "t": 109.55,
+    "queued": 4,
+    "outbox_pending": 3,
+    "messages_ready": 0,
+    "messages_unacknowledged": 0
+  },
+  {
+    "t": 112.63,
+    "queued": 3,
+    "outbox_pending": 3,
+    "messages_ready": 0,
+    "messages_unacknowledged": 0
+  },
+  {
+    "t": 116.04,
+    "queued": 0,
+    "outbox_pending": 0,
+    "messages_ready": 0,
+    "messages_unacknowledged": 0
+  }
+]

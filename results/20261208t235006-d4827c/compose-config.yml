@@ -1,0 +1,233 @@
+name: notifications
+services:
+  api:
+    build:
+      context: /Users/macbookpro/Downloads/final_project/notification-service
+      dockerfile: Dockerfile
+    cpus: 2
+    depends_on:
+      postgres:
+        condition: service_healthy
+        required: true
+    environment:
+      AMQP_URL: amqp://notify:notify_dev_only@rabbitmq:5672/
+      DATABASE_URL: postgresql://notify:notify_dev_only@postgres:5432/notifications
+      DB_POOL_SIZE: "20"
+      MAX_QUEUED: "100"
+      PUBLISH_BATCH_SIZE: "100"
+      QUEUE_MAX_LENGTH: "30"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)
+      timeout: 3s
+      interval: 5s
+      retries: 20
+    image: notification-lab:0.2
+    init: true
+    mem_limit: "402653184"
+    networks:
+      default: null
+    restart: unless-stopped
+  nginx:
+    cpus: 1
+    depends_on:
+      api:
+        condition: service_healthy
+        required: true
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - wget -q -O /dev/null http://127.0.0.1/health
+      timeout: 3s
+      interval: 5s
+      retries: 20
+    image: nginx:1.28.0-alpine
+    mem_limit: "134217728"
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 80
+        published: "18080"
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /Users/macbookpro/Downloads/final_project/notification-service/nginx.conf
+        target: /etc/nginx/nginx.conf
+        read_only: true
+        bind:
+          create_host_path: true
+  postgres:
+    cpus: 2
+    command:
+      - postgres
+      - -c
+      - max_connections=150
+      - -c
+      - shared_buffers=256MB
+    environment:
+      POSTGRES_DB: notifications
+      POSTGRES_PASSWORD: notify_dev_only
+      POSTGRES_USER: notify
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -h 127.0.0.1 -U notify -d notifications
+      timeout: 3s
+      interval: 3s
+      retries: 30
+    image: postgres:17.6-bookworm
+    mem_limit: "2147483648"
+    networks:
+      default: null
+    restart: unless-stopped
+    volumes:
+      - type: volume
+        source: pg_data
+        target: /var/lib/postgresql/data
+        volume: {}
+      - type: bind
+        source: /Users/macbookpro/Downloads/final_project/notification-service/schema.sql
+        target: /docker-entrypoint-initdb.d/001-schema.sql
+        read_only: true
+        bind:
+          create_host_path: true
+  publisher:
+    build:
+      context: /Users/macbookpro/Downloads/final_project/notification-service
+      dockerfile: Dockerfile
+    cpus: 1
+    command:
+      - python
+      - publisher.py
+    depends_on:
+      postgres:
+        condition: service_healthy
+        required: true
+      rabbitmq:
+        condition: service_healthy
+        required: true
+    environment:
+      AMQP_URL: amqp://notify:notify_dev_only@rabbitmq:5672/
+      DATABASE_URL: postgresql://notify:notify_dev_only@postgres:5432/notifications
+      DB_POOL_SIZE: "20"
+      MAX_QUEUED: "100"
+      PUBLISH_BATCH_SIZE: "100"
+      QUEUE_MAX_LENGTH: "30"
+    image: notification-lab:0.2
+    init: true
+    mem_limit: "402653184"
+    networks:
+      default: null
+    restart: unless-stopped
+  rabbitmq:
+    cpus: 1
+    environment:
+      RABBITMQ_DEFAULT_PASS: notify_dev_only
+      RABBITMQ_DEFAULT_USER: notify
+    hostname: rabbitmq
+    healthcheck:
+      test:
+        - CMD
+        - rabbitmq-diagnostics
+        - -q
+        - ping
+      timeout: 5s
+      interval: 5s
+      retries: 30
+    image: rabbitmq:4.1.0-management
+    mem_limit: "1073741824"
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 15672
+        published: "25672"
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: volume
+        source: rabbit_data
+        target: /var/lib/rabbitmq
+        volume: {}
+  worker:
+    build:
+      context: /Users/macbookpro/Downloads/final_project/notification-service
+      dockerfile: Dockerfile
+    cpus: 1
+    command:
+      - python
+      - worker.py
+    depends_on:
+      postgres:
+        condition: service_healthy
+        required: true
+      rabbitmq:
+        condition: service_healthy
+        required: true
+    environment:
+      AMQP_URL: amqp://notify:notify_dev_only@rabbitmq:5672/
+      BUSY_REQUEUE_DELAY: "0.5"
+      DATABASE_URL: postgresql://notify:notify_dev_only@postgres:5432/notifications
+      DB_POOL_SIZE: "20"
+      EMAIL_FAIL_RATE: "0.05"
+      EMAIL_LATENCY_MS: "50"
+      EMULATION_SEED: "20261208"
+      LEASE_SECONDS: "30"
+      LOG_DELIVERIES: "0"
+      MAX_ATTEMPTS: "4"
+      MAX_QUEUED: "100"
+      PUBLISH_BATCH_SIZE: "100"
+      PUSH_FAIL_RATE: "0.02"
+      PUSH_LATENCY_MS: "20"
+      QUEUE_MAX_LENGTH: "30"
+      RETRY_BASE_DELAY: "2"
+      SHUTDOWN_WAIT: "20"
+      SMS_FAIL_RATE: "0.10"
+      SMS_LATENCY_MS: "100"
+      WORKER_CHANNELS: email,sms,push
+      WORKER_CONCURRENCY: "5"
+      WORKER_DB_POOL: "5"
+      WORKER_PREFETCH: "4"
+    image: notification-lab:0.2
+    init: true
+    mem_limit: "402653184"
+    networks:
+      default: null
+    restart: unless-stopped
+    stop_grace_period: 30s
+networks:
+  default:
+    name: notifications_default
+volumes:
+  pg_data:
+    name: notifications_pg_data
+  rabbit_data:
+    name: notifications_rabbit_data
+x-app:
+  build: .
+  cpus: 1
+  environment:
+    AMQP_URL: amqp://notify:notify_dev_only@rabbitmq:5672/
+    DATABASE_URL: postgresql://notify:notify_dev_only@postgres:5432/notifications
+    DB_POOL_SIZE: "20"
+    MAX_QUEUED: "100"
+    PUBLISH_BATCH_SIZE: "100"
+    QUEUE_MAX_LENGTH: "30"
+  image: notification-lab:0.2
+  init: true
+  mem_limit: 384m
+  restart: unless-stopped
+x-env:
+  AMQP_URL: amqp://notify:notify_dev_only@rabbitmq:5672/
+  DATABASE_URL: postgresql://notify:notify_dev_only@postgres:5432/notifications
+  DB_POOL_SIZE: "20"
+  MAX_QUEUED: "100"
+  PUBLISH_BATCH_SIZE: "100"
+  QUEUE_MAX_LENGTH: "30"

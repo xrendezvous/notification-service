@@ -1,0 +1,37 @@
+panic: assignment to entry in nil map
+
+goroutine 1 [running]:
+github.com/compose-spec/compose-go/v2/types.MappingWithEquals.OverrideBy(...)
+	github.com/compose-spec/compose-go/v2@v2.4.9/types/mapping.go:49
+github.com/docker/compose/v2/pkg/compose.applyRunOptions(0x140004e4c60, _, {0x14000418700, 0x0, {0x0, 0x0}, {0x16bb73089, 0x2}, {0x0, 0x0, ...}, ...})
+	github.com/docker/compose/v2/pkg/compose/run.go:154 +0x4d4
+github.com/docker/compose/v2/pkg/compose.(*composeService).prepareRun(0x140005ac2c0, {_, _}, _, {0x14000418700, 0x0, {0x0, 0x0}, {0x16bb73089, 0x2}, ...})
+	github.com/docker/compose/v2/pkg/compose/run.go:66 +0xe0
+github.com/docker/compose/v2/pkg/compose.(*composeService).RunOneOffContainer(0x140005ac2c0, {_, _}, _, {0x14000418700, 0x0, {0x0, 0x0}, {0x16bb73089, 0x2}, ...})
+	github.com/docker/compose/v2/pkg/compose/run.go:35 +0x64
+github.com/docker/compose/v2/cmd/compose.runRun({_, _}, {_, _}, _, {0x1400016cec0, {0x16bb73089, 0x2}, {0x0, 0x0, ...}, ...}, ...)
+	github.com/docker/compose/v2/cmd/compose/run.go:329 +0x7e0
+github.com/docker/compose/v2/cmd/compose.runCommand.func2({0x1069e2c00, 0x1400044c190}, {0x1042d4930?, 0x14000486360?, 0x140000021c0?})
+	github.com/docker/compose/v2/cmd/compose/run.go:197 +0x1e8
+github.com/docker/compose/v2/cmd/compose.runCommand.Adapt.func5({0x1069e2c00?, 0x1400044c190?}, 0x2?, {0x140005b2280?, 0xd365ae?, 0xc2be428522018160?})
+	github.com/docker/compose/v2/cmd/compose/compose.go:138 +0x3c
+github.com/docker/compose/v2/cmd/compose.runCommand.Adapt.AdaptCmd.func7(0x140002a6008, {0x140005b2280, 0x1, 0x14})
+	github.com/docker/compose/v2/cmd/compose/compose.go:122 +0x10c
+github.com/docker/cli/cli-plugins/plugin.RunPlugin.func1.1.2(0x140002a6008, {0x140005b2280, 0x1, 0x14})
+	github.com/docker/cli@v28.0.1+incompatible/cli-plugins/plugin/plugin.go:65 +0x68
+github.com/docker/compose/v2/cmd/cmdtrace.Setup.wrapRunE.func2(0x140002a6008?, {0x140005b2280?, 0x1?, 0x14?})
+	github.com/docker/compose/v2/cmd/cmdtrace/cmd_span.go:85 +0x58
+github.com/spf13/cobra.(*Command).execute(0x140002a6008, {0x1400041b540, 0x14, 0x14})
+	github.com/spf13/cobra@v1.9.1/command.go:1015 +0x82c
+github.com/spf13/cobra.(*Command).ExecuteC(0x140003af508)
+	github.com/spf13/cobra@v1.9.1/command.go:1148 +0x350
+github.com/spf13/cobra.(*Command).Execute(...)
+	github.com/spf13/cobra@v1.9.1/command.go:1071
+github.com/docker/cli/cli-plugins/plugin.RunPlugin(0x140005b2000, 0x14000424c08, {{0x105ea2929, 0x5}, {0x105eac90c, 0xb}, {0x106263880, 0x11}, {0x0, 0x0}, ...})
+	github.com/docker/cli@v28.0.1+incompatible/cli-plugins/plugin/plugin.go:80 +0x138
+github.com/docker/cli/cli-plugins/plugin.Run(0x1069ab2d8, {{0x105ea2929, 0x5}, {0x105eac90c, 0xb}, {0x106263880, 0x11}, {0x0, 0x0}, {0x0, ...}})
+	github.com/docker/cli@v28.0.1+incompatible/cli-plugins/plugin/plugin.go:95 +0x124
+main.pluginMain()
+	github.com/docker/compose/v2/cmd/main.go:38 +0x98
+main.main()
+	github.com/docker/compose/v2/cmd/main.go:98 +0x1a4
