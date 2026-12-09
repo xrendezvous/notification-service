@@ -240,7 +240,7 @@ def main():
 
         created = create_batch(0, 10)
         event('before_api_crash', accepted=len(created))
-        run('docker', 'stop', '-t', '0', api[0])  # hard stop, keeps instance down
+        run('docker', 'stop', '-t', '0', api[0])
         if running(api[0]) or not running(api[1]):
             raise RuntimeError('API instance failure was not isolated')
         healthy()
