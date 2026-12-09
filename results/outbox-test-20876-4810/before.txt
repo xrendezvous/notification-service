@@ -1,0 +1,5 @@
+                  id                  |    idempotency_key     | status | attempts | completed_at | last_error | attempt_no | published_at | publish_attempts 
+--------------------------------------+------------------------+--------+----------+--------------+------------+------------+--------------+------------------
+ 618e6bc1-a22c-4e2f-a7b9-5a5957b9110e | outbox-test-20876-4810 | queued |        0 |              |            |          1 |              |                0
+(1 row)
+

@@ -1,0 +1,6 @@
+ Container notifications-postgres-1  Waiting
+ Container notifications-rabbitmq-1  Waiting
+ Container notifications-postgres-1  Healthy
+ Container notifications-rabbitmq-1  Healthy
+ Container notifications-publisher-1  Starting
+ Container notifications-publisher-1  Started

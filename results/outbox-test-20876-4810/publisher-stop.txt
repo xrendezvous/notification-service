@@ -1,0 +1,2 @@
+ Container notifications-publisher-1  Stopping
+ Container notifications-publisher-1  Stopped

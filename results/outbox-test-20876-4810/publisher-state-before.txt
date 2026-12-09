@@ -1,0 +1,2 @@
+NAME                        IMAGE                  COMMAND                 SERVICE     CREATED         STATUS                     PORTS
+notifications-publisher-1   notification-lab:0.2   "python publisher.py"   publisher   6 minutes ago   Exited (0) 5 seconds ago   

@@ -1,0 +1,10 @@
+HTTP/1.1 202 Accepted
+Server: nginx/1.28.0
+Date: Wed, 09 Dec 2026 20:50:36 GMT
+Content-Type: application/json
+Content-Length: 80
+Connection: keep-alive
+location: /notifications/618e6bc1-a22c-4e2f-a7b9-5a5957b9110e
+x-api-instance: 29d675367805
+
+{"id":"618e6bc1-a22c-4e2f-a7b9-5a5957b9110e","status":"queued","replayed":false}
